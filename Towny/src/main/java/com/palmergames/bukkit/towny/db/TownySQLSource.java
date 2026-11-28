@@ -20,6 +20,7 @@ import com.palmergames.bukkit.towny.object.Resident;
 import com.palmergames.bukkit.towny.object.Town;
 import com.palmergames.bukkit.towny.object.TownBlock;
 import com.palmergames.bukkit.towny.object.TownyWorld;
+import com.palmergames.bukkit.towny.object.WorldCoord;
 import com.palmergames.bukkit.towny.object.jail.Jail;
 import com.palmergames.bukkit.towny.tasks.CooldownTimerTask;
 import com.palmergames.bukkit.util.NameValidation;
@@ -733,7 +734,19 @@ public final class TownySQLSource extends TownyDatabaseHandler {
 			Map<String, Map<String, String>> tableMap = new ConcurrentHashMap<>();
 			int total = 0;
 			while (rs.next()) {
-				String key = rs.getString(type.primaryKey);
+				String key;
+				if (type.equals(TownyDBTableType.TOWNBLOCK)) {
+					String worldName = rs.getString("world");
+					int x = rs.getInt("x");
+					int z = rs.getInt("z");
+
+					if (!universe.hasTownyWorld(worldName))
+						continue;
+
+					key = townBlockKey.apply(universe.getTownBlock(new WorldCoord(worldName, x, z)));
+				} else {
+					key = rs.getString(type.primaryKey);
+				}
 				tableMap.put(key, loadResultSetIntoMap(rs));
 				total++;
 			}
