@@ -394,25 +394,4 @@ public class BukkitTools {
 			return Registry.ENTITY_TYPE;
 		}
 	}
-
-	@ApiStatus.Internal
-	public static Registry<Material> materialTypeRegistry() {
-		if (MinecraftVersion.CURRENT_VERSION.isNewerThan(MinecraftVersion.MINECRAFT_1_20_5)) {
-			Class<Material> matClass;
-			try {
-				matClass = (Class<Material>) Class.forName("org.bukkit.Material");
-			} catch (ClassNotFoundException e) {
-				Towny.getPlugin().getLogger().warning("Unabled to retrieve Material class when returning a Material Type Registry. Falling back to Registry.MATERIAL.");
-				return Registry.MATERIAL;
-			}
-			Registry<Material> registry = RegistryAccess.registryAccess().getRegistry(matClass);
-			if (registry == null) {
-				Towny.getPlugin().getLogger().warning("RegistryAccess returned null for matClass. Falling back to Registry.MATERIAL.");
-				return Registry.MATERIAL;
-			}
-			return registry;
-		} else {
-			return Registry.MATERIAL;
-		}
-	}
 }
