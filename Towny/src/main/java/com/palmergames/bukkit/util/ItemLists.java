@@ -31,7 +31,7 @@ import static org.bukkit.NamespacedKey.minecraft;
 @SuppressWarnings("unused")
 public class ItemLists extends AbstractRegistryList<Material> {
 	private ItemLists(Collection<Material> taggedMaterials) {
-		super(Registry.MATERIAL, taggedMaterials);
+		super(BukkitTools.materialTypeRegistry(), taggedMaterials);
 	}
 	
 	public boolean contains(@NotNull ItemStack itemStack) {
