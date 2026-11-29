@@ -1,10 +1,13 @@
 package com.palmergames.bukkit.towny.object;
 
+import com.palmergames.bukkit.towny.test.BukkitMockExtension;
 import com.palmergames.bukkit.util.ItemLists;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@ExtendWith(BukkitMockExtension.class)
 public class RegistryListTests {
 	
 	@Test
