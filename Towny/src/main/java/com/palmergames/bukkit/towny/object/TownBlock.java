@@ -185,7 +185,6 @@ public class TownBlock extends TownyObject {
 			this.town.getTownBlockTypeCache().removeTownBlockOfTypeResidentOwned(this);
 			new ArrayList<>(this.getTrustedResidents()).forEach(this::removeTrustedResident);
 		}
-		this.resident = resident;
 		if (resident != null && !resident.hasTownBlock(this)) {
 			try {
 				resident.addTownBlock(this);
@@ -200,6 +199,7 @@ public class TownBlock extends TownyObject {
 		if (unclaim && callEvent)
 			BukkitTools.fireEvent(new PlotUnclaimEvent(this.resident, resident, this));
 		
+		this.resident = resident;
 		permissionOverrides = null;
 		
 		return true;
