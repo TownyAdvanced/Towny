@@ -4677,7 +4677,7 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 				}
 				
 				if (!resident.getAccount().withdraw(town.getForSalePrice(), "Town purchase cost.")) {
-					TownyMessaging.sendErrorMsg(sender, Translatable.of("msg_err_you_need_x_to_pay", TownyEconomyHandler.getFormattedBalance(town.getForSalePrice())));
+					TownyMessaging.sendErrorMsg(sender, Translatable.of("msg_err_you_need_x_to_pay", prettyMoney(town.getForSalePrice())));
 					return;
 				}
 				
