@@ -1369,12 +1369,12 @@ towny_prices_town_merge: '<yellow>[Merging] <dark_green>基础价格：<green>%s
 msg_err_nation_not_allied_with: '<red>你的国家未与%s结盟。'
 msg_err_nation_not_enemies_with: '<red>你的国家不是%s的敌人。'
 msg_err_nation_already_enemies_with: '<red>你的国家已与%s是敌人。'
-msg_err_ally_already_requested: '<red>你已经向%s发出过了结盟邀请。'
+msg_err_ally_already_requested: '<red>你已经向%s发出过结盟邀请了。'
 msg_err_nation_not_allied_with_2: '<red>%s未与%s结盟。'
 msg_err_nation_not_enemies_with_2: '<red>%s和%s不是敌人。'
 msg_err_nation_already_allied_with_2: '<red>%s已经与%s结盟了。'
 msg_err_nation_already_enemies_with_2: '<red>%s已是%s的敌人。'
-msg_ta_allies_enemies_updated: '<aqua>已更新%s的敌友状态。'
+msg_ta_allies_enemies_updated: '<aqua>已更新%s的结盟/敌对状态。'
 towny_map_detailed_information: '<dark_green>点击查看土地详细信息。'
 msg_err_nation_capital_too_many_residents: '<red>当前首都居民过多，无法迁至%s。'
 msg_deleting_nation_will_result_in_losing_residents: '<red>警告：删除你的国家将会导致你的城镇超过居民上限%d，导致移除%d名居民。'
@@ -1411,16 +1411,16 @@ jail_sing: '监狱'
 msg_resident_has_not_played_long_enough_to_be_jailed: '%s游玩的时间太短，无法被监禁，请再等待%s'
 msg_town_not_peaceful: '<aqua>城镇的和平已被打破。'
 msg_town_already_peaceful: '<aqua>城镇已处于和平状态。'
-msg_town_already_not_peaceful: '<aqua>城镇已不再和平。'
+msg_town_already_not_peaceful: '<aqua>城镇已不再处于和平状态。'
 msg_town_cant_peaceful: '<aqua>城镇支付不起转变为和平城镇的费用。你必须能够每天支付%s的费用。'
-msg_town_paid_for_neutral_status: '<aqua>你的城镇支付了%s以保持中立。'
-msg_nation_paid_for_neutral_status: '<aqua>你的国家支付了%s以保持中立。'
+msg_town_paid_for_neutral_status: '<aqua>你的城镇支付了%s以保持和平状态。'
+msg_nation_paid_for_neutral_status: '<aqua>你的国家支付了%s以保持和平状态。'
 your_town_has_been_invited_to_join_nation: '你的城镇被邀请加入国家：%s'
 msg_err_no_one_to_purge: '<aqua>没有不活跃成员可清理。'
 msg_purging_will_remove_the_following_residents: '<aqua>请确定你要清理以下居民：%s'
 msg_purge_complete_x_removed: '<aqua>清理完毕，已移除%s名居民。'
-msg_purge_complete_x_removed_from_towns: '<aqua>清理完成，已从城镇中移除 %s 名不活跃的居民。'
-msg_purge_reached_50_residents: '<aqua>已清理50次，为减少刷屏，后续居民清理记录将不再显示。'
+msg_purge_complete_x_removed_from_towns: '<aqua>清理完成，已从城镇中移除%s名不活跃的居民。'
+msg_purge_reached_50_residents: '<aqua>已清理50次，为减少刷屏后续居民清理记录将不再显示。'
 msg_err_days_must_be_greater_than_0: '天数必须大于0。'
 msg_err_outlawed_players_no_teleport: '<dark_red>你被你所在的城镇列为被放逐者了！你现在不能传送了。'
 msg_err_you_cannot_use_command_while_in_outlaw_town: '<dark_red>你不能在把你列为被放逐者的城镇里使用此命令。'
@@ -1455,7 +1455,7 @@ msg_you_must_join_this_town_to_claim_this_plot: '要购买此土地，你必须�
 msg_legacy_economy_detected: "<aqua>Your 城镇的经济实现设置为兼容模式，建议您让城镇更新自己使用现代实现方法。 这将提高与更多经济插件的兼容性。"
 msg_click_to_convert_to_modern_economy: "<aqua>点击此处将您的城镇经济实现从旧版转换为现代版。"
 status_trustedlist: '已信任'
-msg_click_to_edit: '<aqua>点击编辑。'
+msg_click_to_edit: '<gold>点击以编辑。'
 permission_gui_header: 'Towny权限面板'
 msg_last_edited: '<gray><italic>上一次更改于%s，由%s更改。'
 #Last %s is either town or townblock
@@ -1958,7 +1958,7 @@ msg_town_buytown_already_mayor: "您已经是 %s的市长了"
 msg_town_buytown_confirmation: "购买 %s 将消耗 %s 并将您从您目前可能属于的任何城镇中移除。您确定要继续吗？"
 msg_town_buytown_not_forsale: "指定城镇没有出售"
 msg_town_buytown_ruined: "已沦为废墟的城镇无法被购买。"
-msg_resident_about_reset: "<aqua>重置居民简介"
+msg_resident_about_reset: "<aqua>重置居民简介。"
 msg_err_invalid_string_about_not_set: "无效字符串，居民公告栏设置失败"
 msg_set_about: "%s的内容被设置为 %s"
 msg_clear_about: "%s的内容已被清除"
