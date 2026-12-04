@@ -253,7 +253,7 @@ world_toggle_help_1: "开启/关闭 Towny是否在该世界启用。"
 world_toggle_help_2: "开启/关闭 在该世界上的战争。"
 world_toggle_help_3: "开启/关闭 在该世界上的pvp或强制pvp。"
 world_toggle_help_4: "切换此世界是否启用对好友的战斗状态。"
-world_toggle_help_5: "切换此世界是否启用，或者强制爆炸。"
+world_toggle_help_5: "切换此世界是否启用或强制开启爆炸。"
 world_toggle_help_6: "切换此世界是否启用，或者强制火焰蔓延。"
 world_toggle_help_7: "切换此世界各种怪物是否生成的设置。"
 world_toggle_help_8: "打开/关闭这个世界中的不可恢复功能"
@@ -301,7 +301,7 @@ townyadmin_town_help_18: "解除一个城镇的征服状态"
 townyadmin_town_toggle_help_0: "切换城镇PVP状态"
 townyadmin_town_toggle_help_1: "切换城镇的强制PVP，以防止市长关闭PVP。"
 townyadmin_town_toggle_help_2: "切换城镇的公共状态，允许非居民向城镇传送"
-townyadmin_town_toggle_help_3: "切换城镇的爆炸设置"
+townyadmin_town_toggle_help_3: "切换城镇的爆炸设置。"
 townyadmin_town_toggle_help_4: "切换城镇的火焰蔓延设置"
 townyadmin_town_toggle_help_5: "切换城镇的怪物(生成) 设置"
 townyadmin_town_toggle_help_6: "切换城镇的税率设置"
@@ -408,11 +408,11 @@ plot_group_help_11: "打开区块权限设置界面"
 plot_group_help_12: "添加一个玩家到区块权限GUI"
 plot_group_help_13: "从区块权限GUI中移除一个玩家"
 plot_toggle_help_0: "切换区块中的PVP"
-plot_toggle_help_1: "切换区块中的爆炸"
+plot_toggle_help_1: "切换区块中的爆炸。"
 plot_toggle_help_2: "切换区块中的火焰蔓延"
 plot_toggle_help_3: "切换区块中的怪物生成"
 plot_group_toggle_help_0: "切换区块组中的PVP"
-plot_group_toggle_help_1: "切换区块组中的爆炸"
+plot_group_toggle_help_1: "切换区块组中的爆炸。"
 plot_group_toggle_help_2: "切换你所在的区块组的火焰蔓延"
 plot_group_toggle_help_3: "切换你所在的区块组的怪物生成"
 plot_group_toggle_help_4: "切换你所在的区块组的收税状态"
@@ -444,7 +444,7 @@ msg_buy: '<aqua>你花费%3$s购买了%1$d个%2$s。'
 msg_buy_resident_plot: '<aqua>%1$s花费%3$s购买了%2$s的土地！'
 msg_buy_resident_plot_group: '<aqua>%1$s花费%3$s购买了%2$s的地皮组！'
 msg_couldnt_pay_taxes: '<aqua>%s 因为交不起税而被踢出了 %s。'
-msg_couldnt_pay_plot_taxes: '<aqua>%s 交不起税而失去了他的土地所有权。'
+msg_couldnt_pay_plot_taxes: '<aqua>%s 因交不起税而失去其地皮所有权。'
 msg_you_couldnt_pay_plot_tax: '<aqua>你无法支付 %s 的地块税所以失去了对%s地块的所有权。'
 msg_you_couldnt_pay_town_tax: '<aqua>你无法支付 %s 的市政税，因此已经从 %s 中被移除。'
 msg_you_paid_town_tax: '<aqua>你向你的城镇支付了%s的税款。'
@@ -544,7 +544,7 @@ msg_town_set_name: '<aqua>%s 将城镇重命名为 %s。'
 msg_nation_set_name: '<aqua>%s 将国家重命名为 %s。'
 msg_changed_pvp: '<red>%s PVP状态变更为 %s。'
 msg_changed_public: '<red>城镇的公开状态变更为 %s。'
-msg_changed_expl: '<red>%s 中的允许爆炸变更为 %s。'
+msg_changed_expl: '<red>%s 中的爆炸生效变更为 %s。'
 msg_changed_fire: '<red>%s 中的火势蔓延变更为 %s。'
 msg_changed_mobs: '<red>%s 中的怪物生成变更为 %s。'
 msg_the_plot_group: '地皮组'
@@ -743,7 +743,7 @@ msg_you_gained_money_for_killing: '你获得了 %s 元，因为你杀死了 %s�
 msg_err_ender_pearls_disabled: '<dark_red>末影珍珠已禁用！'
 msg_err_no_sleep_in_enemy_inn: '<dark_red>你不能在敌国的旅馆内休息。'
 msg_err_cant_use_bed: '<dark_red>这张床所在的土地不属于你，并且这块土地不是旅馆（Inn）。'
-msg_town_plots_revenue_disclaimer: '<green>显示的收入是预计的，并且地皮的所有者是否可以支付是一个因素'
+msg_town_plots_revenue_disclaimer: '<green>显示的收入为估计值，且地皮所有者是否有能力支付也是一个需要考虑的因素。'
 msg_town_set_perm_syntax_error: '此命令使用了无效的词语组合。请查看“/town set perm ?”来了解正确的命令语法。'
 msg_plot_set_perm_syntax_error: '此命令使用了无效的词语组合。请查看“/plot set perm ?”来了解正确的命令语法。'
 msg_err_townadmintownrank_wrong_town: '那个居民不属于这个城镇。'
@@ -803,7 +803,7 @@ nation_ally_help_6: '拒绝成为盟国的请求'
 nation_ally_help_7: '撤销结盟请求'
 msg_player_denied_all_invites: "已拒绝你收到的所有邀请。"
 msg_err_player_no_invites: '<red>你没有任何邀请！'
-msg_err_player_has_multiple_invites: '<red>你有多个邀请，请注明！'
+msg_err_player_has_multiple_invites: '<red>你收到了多个邀请，请指定具体的一个邀请！'
 msg_err_player_has_too_many_invites: '%s 有太多邀请，请他拒绝一些邀请，然后再进行邀请。'
 msg_err_player_already_invited: '<aqua>你已经邀请过 %s 加入你的城镇了！'
 msg_err_town_no_invites: '<aqua>城镇没有任何邀请！'
@@ -862,16 +862,16 @@ tc_channel_list_out: '退出'
 tc_err_you_dont_have_perm_mute_list: '你没有权限查看禁言列表'
 tc_err_you_dont_have_unmute_perm: '你没有解除禁言的权限'
 tc_err_no_channel_called_channel: '没有频道名为<white>%s'
-tc_err_no_muted_players_in_channel_players: '<dark_red>在 <white>%s <dark_red>中没有玩家被禁言'
-tc_players_muted_in_channel: '[TownyChat] <white>%n<dark_green>名玩家在<white> %s <dark_green>频道中被禁言，为：<white>%s'
-tc_err_no_online_players_with_name: '没有名为<white>%s的在线玩家'
+tc_err_no_muted_players_in_channel_players: '在<white>%s<white>频道中没有玩家被禁言'
+tc_players_muted_in_channel: '[TownyChat] <white>%n<dark_green>名玩家在<white> %s <dark_green>频道中被禁言，分别为：<white>%s'
+tc_err_no_online_players_with_name: '没有名为<white>%s<white>的在线玩家'
 tc_err_you_dont_have_mute_perms: '你没有禁言权限'
 tc_err_you_cant_mute_admin: '你不能禁言一个Towny管理员。'
 tc_err_you_cant_mute_chat_mod: '你不能禁言聊天管理者。'
-tc_player_already_muted_in_channel: '[TownyChat] <white>玩家已在 <white>%s <white>频道内被禁言'
-tc_player_is_now_muted_in_channel: '[TownyChat] <white>%s <dark_green>已在 <white>%s <dark_green>中被禁言'
-tc_player_is_not_muted_in_channel: '[TownyChat] <white>玩家在 <white>%s <white>频道内未被禁言'
-tc_player_is_now_unmuted_in_channel: '[TownyChat] <white>%s <dark_green>已在 <white>%s <dark_green>中解除禁言'
+tc_player_already_muted_in_channel: '[TownyChat] 玩家已在 <white>%s<white> 频道内被禁言'
+tc_player_is_now_muted_in_channel: '[TownyChat] <white>%s <dark_green>已在 <white>%s 频道中被禁言'
+tc_player_is_not_muted_in_channel: '[TownyChat] 玩家未在 <white>%s<white> 频道中被禁言'
+tc_player_is_now_unmuted_in_channel: '[TownyChat] <white>%s <dark_green>已在 <white>%s<white> 频道中被解除禁言'
 tc_err_you_are_currently_muted_in_channel: '你目前在 <white>%s<red> 处于禁言状态！'
 tc_err_you_cannot_leave_channel: '你不能离开 <white>%s'
 tc_you_already_left_channel: '[TownyChat] 你已经离开了 <white>%s'
@@ -976,9 +976,9 @@ msg_err_cant_afford_tp_nation: '<red>无法传送到 %s。'
 msg_err_nationspawn_has_not_been_set: '<red>国家传送点尚未设置。'
 msg_err_spawn_not_within_nationtowns: '<red>国家传送点必须设置在本国的一个城镇内。'
 msg_err_spawn_not_within_capital: '<red>国家传送点必须设置在国家首都。'
-msg_err_nation_spawn_war: '<red>战争期间不允许在国家首都间传送。'
+msg_err_nation_spawn_war: '<red>&国家传送点在战争期间不开放。'
 msg_err_nation_not_public: '<red>这个国家不是公开的。'
-msg_nation_toggle_public: '<green>成功开放国家。'
+msg_nation_toggle_public: '<green>成功将国家设置为公开状态。'
 status_yes: '<green>是'
 status_no: '<red>否'
 msg_err_unable_to_use_bank_outside_bank_plot: '你不能在银行（bank）或中心区块以外使用这个命令。可以使用/plot set bank设置银行（bank）区块。'
@@ -1073,7 +1073,7 @@ msg_admin_has_given_you_a_plot: '管理员为你声明了一块土地: %s'
 msg_town_forcemobs_setting_set_to: '城镇%s将强制生物生成设为了%s'
 msg_town_forcepvp_setting_set_to: '城镇 %s 的强制PVP设置为 %s'
 msg_town_forcedisabledpvp_setting_set_to: '城镇 %s 的强制管理员禁用PVP设置为 %s'
-msg_nation_changed_open: '<red>国家的公开状态为 %s。'
+msg_nation_changed_open: '<red>国家的开放状态现在为 %s。'
 msg_err_already_in_a_nation: '你的城镇已经加入了一个国家。'
 msg_err_nation_not_open: '<red>国家 %s 的大门并不是对所有人敞开的。如需加入，请询问国家领导者或其助手。'
 msg_err_nation_homeblock_in_another_world: '<red>你的城镇中心区块与国家首都不处于同一个世界内。'
@@ -1188,9 +1188,9 @@ msg_already_ally: '你的国家已与%s结盟。'
 msg_you: '你'
 msg_click_town_info: '<green>点击查看城镇状态屏幕。'
 msg_click_nation_info: '<green>点击查看国家状态屏幕。'
-msg_click_spawn: '<green>点击传送到:<yellow>%s'
+msg_click_spawn: '<green>点击传送到: <yellow>%s'
 msg_click_spawn_brief: '<green>[传送]'
-msg_spawn_cost: '<green>传送价格=<yellow>%s'
+msg_spawn_cost: '<green>传送价格为<yellow>%s'
 msg_reload_error: '重载Towny时出错。'
 msg_reloaded_config: '<dark_green>成功重载配置。'
 msg_reloaded_perms: '<dark_green>成功重载权限。'
@@ -1227,7 +1227,7 @@ msg_err_plot_belongs_to_group_toggle: '这片土地属于一个组，请使用/p
 msg_set_perms_reset_single: '<aqua>成功地重置了这块地皮的权限设置。'
 status_bank_bankrupt: '（破产）'
 msg_warning_bankrupt: '<dark_red>*** 警告，由于 %s 的资金不足，这个城镇将在下一天破产！ ***'
-msg_town_bankrupt_by_upkeep: '<aqua>城镇%s因为不能维持日常开支而破产了。'
+msg_town_bankrupt_by_upkeep: '<aqua>城镇 %s 因不能支付日常开支而破产。'
 msg_town_bankrupt_by_upkeep_multiple: '<aqua>以下城镇因无力维持开支而破产： '
 msg_town_bankrupt_by_nation_tax: '<aqua>城镇%s因无力付清%s税而破产了。'
 msg_town_bankrupt_by_nation_tax_multiple: '<aqua>以下城镇因无力上缴国税而破产： '
@@ -1242,7 +1242,7 @@ msg_your_town_payed_upkeep: '你的城镇支付了%s的日常开支。'
 msg_your_nation_payed_upkeep: '你的国家支付了%s的日常开支。'
 msg_your_town_couldnt_pay_upkeep: '<aqua>你的城镇因无力维持%s的日常开支而被解散。'
 msg_your_nation_couldnt_pay_upkeep: '<aqua>你的国家因无力维持%s的日常开支而被解散。'
-msg_town_reached_debtcap_and_is_disbanded: '<aqua>城镇%s因无力维护开支并达到了负债上限而解散。'
+msg_town_reached_debtcap_and_is_disbanded: '<aqua>城镇 %s 因无力支付维护开支且达到负债上限而解散。'
 msg_town_reached_debtcap_and_is_disbanded_multiple: '<aqua>以下城镇因无力维护开支并达到了负债上限而解散： '
 msg_unable_to_deposit_x: '无法将%s存入城镇银行。'
 msg_unable_to_withdraw_x: '无法从城镇银行中取出%s。'
@@ -1303,7 +1303,7 @@ towny_prices_claiming_townblock: '<yellow>[扩张] <dark_green>城镇区块：<g
 towny_prices_claiming_townblock_increase: ' <dark_gray>| <dark_green>每城镇区块增加：<green>+%s'
 towny_prices_claiming_outposts: '<yellow>[扩张] <dark_green>前哨：<green>%s'
 towny_prices_outposts_upkeept: '<gray>前哨每天都有一个额外的站岗位，每个前哨的维护费用：<green>%s'
-towny_prices_upkeep_based_on: '<gray>城镇的日常开支基于<green>%s'
+towny_prices_upkeep_based_on: '<gray>城镇的维护开支基于<green>%s'
 towny_prices_upkeep_num_plots: '地皮数量。'
 towny_prices_upkeep_town_level: '城镇等级（居民人数）。'
 towny_prices_overclaimed_based_on: '<gray>过度圈地的维护开支基于<green>%s %s'
@@ -1375,7 +1375,7 @@ msg_err_nation_not_enemies_with_2: '<red>%s和%s不是敌人。'
 msg_err_nation_already_allied_with_2: '<red>%s已经与%s结盟了。'
 msg_err_nation_already_enemies_with_2: '<red>%s已是%s的敌人。'
 msg_ta_allies_enemies_updated: '<aqua>已更新%s的结盟/敌对状态。'
-towny_map_detailed_information: '<dark_green>点击查看土地详细信息。'
+towny_map_detailed_information: '<dark_green>点击查看地皮的详细信息。'
 msg_err_nation_capital_too_many_residents: '<red>当前首都居民过多，无法迁至%s。'
 msg_deleting_nation_will_result_in_losing_residents: '<red>警告: 删除你的国家将会导致你的城镇超过居民上限%d，导致移除%d名居民。'
 msg_command_blocked_inside_towns: '<red>你不能在城镇中使用此命令。'
@@ -1621,7 +1621,7 @@ msg_changed_nationzone: '城镇的国域现在是%s'
 #Error message shown when a town tries to toggle their nationzone which doesn't exist.
 msg_err_your_town_has_no_nationzone_to_toggle: '你的城镇没有国域可以设置！'
 #Shown in /towny prices, describing what controls nation upkeep.
-towny_prices_nation_upkeep_based_on: '<gray>国家维持费用基于<green>%s'
+towny_prices_nation_upkeep_based_on: '<gray>国家的维护开支基于<green>%s'
 #Shown in /towny prices, describing what controls nation upkeep when it is per town.
 towny_prices_upkeep_num_towns: '城镇数量。'
 #Shown in /towny prices, describing that controls nation upkeep when it is per resident.
@@ -1637,7 +1637,7 @@ msg_jailed_handbook_1: '看起来你因%s而被监禁。'
 #Jail handbook messages
 msg_jailed_handbook_2: '很遗憾，但你该当如何？这些小贴士或许有用，看一看吧。'
 #Jail handbook messages
-msg_jailed_handbook_3.1: '你已被监禁了%s，服刑后你将自由。'
+msg_jailed_handbook_3.1: '你已被监禁%s，服刑后你将获得自由。'
 #Jail handbook messages
 msg_jailed_handbook_4_can: '你可使用“/town leave”离开城镇来逃离监狱。'
 #Jail handbook messages
@@ -1720,7 +1720,7 @@ msg_a_town_you_are_outlawed_in: '你在这个城镇是放逐者。'
 #Message shown when TownyRTP could not find any towns to teleport to.
 msg_err_could_not_find_any_towns_to_rtp: '找不到任何拥有可出售地块的开放、公开城镇来随机传送。'
 #Message showing payment for RTP.
-msg_cost_spawn_rtp: '<aqua>你被收取了%s来随机传送到一个出售的城镇地皮。'
+msg_cost_spawn_rtp: '<aqua>你被收取了%s来随机传送到一个出售中的城镇地皮。'
 #Message shown to a player when they use the town rtp command.
 msg_you_are_about_to_be_teleported_to_a_plot: '你将被传送到%s中出售的地块，这会让你加入它。到达后，可使用"/plot claim "声明你的地块。'
 #Shown in TownyRTP when a player joins a town and is prompted to be TPd to some land to buy.
@@ -1948,8 +1948,8 @@ msg_err_world_not_loaded: "<red>世界未加载。"
 #Message shown when denying a cross world teleport
 msg_err_world_not_same_cant_teleport: "<red>你不能使用此命令传送到不同的世界。"
 #Message shown when a mayor toggles a plots taxed status.
-msg_changed_plot_taxed: '<red>此区块已将其税收状态设置为 %s'
-msg_changed_plotgroup_taxed: '<red>此区块组已将其税收状态设置为 %s'
+msg_changed_plot_taxed: '<red>此地皮已将其税收状态设置为 %s。'
+msg_changed_plotgroup_taxed: '<red>此地皮组已将其税收状态设置为 %s。'
 status_forsale: "<green>(出售中: %s)"
 msg_town_forsale: "%s 已被设置为在 %s 出售"
 msg_town_notforsale: "%s不再出售。"
