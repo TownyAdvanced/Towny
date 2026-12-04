@@ -61,7 +61,7 @@ town_help_1: '你的城镇的状态'
 town_help_2: '[城主]'
 town_help_3: '所选城镇的状态'
 town_help_4: '快速查看当前位置城镇的状态。'
-town_help_5: '传送去城镇出生点'
+town_help_5: '传送至城镇传送点。'
 town_help_6: '新建一个城镇，城主是你。'
 town_help_7: '新建一个城镇，并且选定一个玩家作为城主。'
 town_help_8: '列出城主可以使用的命令'
@@ -1710,7 +1710,7 @@ this_will_reset_your_config: '这条指令会将你的 config。yml 恢复成初
 #Message shown when an admin is setting a new king or capital and would override the config by doing so
 msg_warn_overriding_server_config: '这样做会覆盖服务器的城镇居民上限配置，你确定要继续吗？'
 #Message shown when invalid outpost spawns are removed using the /ta commands.
-msg_removed_x_invalid_outpost_spawns: '删除了%d个无效的前哨出生点。'
+msg_removed_x_invalid_outpost_spawns: '删除了%d个无效的前哨传送点。'
 #Message shown when a player logs in and their town is bankrupt.
 msg_your_town_is_bankrupt: '你的城镇破产了，使用 /town deposit {amount} 存入资金。'
 #Message shown when a player cannot do something because they have a town.
@@ -2124,10 +2124,10 @@ msg_town_plots_trustlist_town_title: "%s 受信任地皮列表"
 msg_list_plotgroups_trustlist_component: " ( 由%s个地皮组成的地皮组)"
 msg_list_trusted_hover: "已信任：%s"
 msg_err_no_ruined_town_here: "当你不是居民时，你必须站在城镇废墟里才能重新声明它。"
-msg_err_cannot_claim_outpost_in_claimed_world: "你不能在这个世界上创建一个前哨，因为你的城镇已经在这里创建了一个。"
+msg_err_cannot_claim_outpost_in_claimed_world: "你不能在这个世界上创建一个前哨，因为你的城镇已经在这里拥有地皮。"
 msg_claim_resident_plot: '<aqua>%s声明了位于 %s 的地皮。'
 msg_set_min_adj_chunks: '<aqua>成功将%s的最少相邻区块设置为%s。'
-status_min_adjacency: '最小附加值: '
+status_min_adjacency: '最少相邻区块数量:'
 msg_err_cannot_list_outposts_because_town_ruined: "你不能检查这个城镇的前哨，因为该镇已沦为废墟。"
 msg_jail_bossbar_duration: '%s你被监禁在 <red>%s</red> <gray>|</gray> 剩余时间： <aqua>%s</aqua>'
 msg_jail_bossbar_duration_bail: '%s你被监禁在 <red>%s</red> <gray>|</gray> 剩余时间： <aqua>%s</aqua> <gray>|</gray> 保释金设定为 <green>%s</green> <gray>(使用 </gray>/res jail paybail 来支付<gray>)</gray>'
