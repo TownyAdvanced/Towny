@@ -1161,7 +1161,7 @@ msg_err_plot_belongs_to_group_set: '这片属于一个土地组，请使用/plot
 msg_plot_group_set_for_sale: '土地组 %s 出售中！'
 msg_err_plot_already_belongs_to_a_group: '这片土地已属于一个土地组: %s，请先移除组内的城镇区块再进行操作。'
 msg_err_you_must_specify_a_group_name: '你必须指定一个土地组名。'
-msg_plot_was_put_into_group_x: '土地 <blue>(%s,%s) <dark_green>被放入了土地组 %s 内'
+msg_plot_was_put_into_group_x: '土地 <blue>(%s,%s) <dark_green>被划入了土地组 %s'
 msg_err_plot_not_associated_with_a_group: '这片土地不属于任何一个土地组。'
 msg_plot_was_removed_from_group_x: '土地 <blue>(%s,%s) <dark_green>被移出了 %s 土地组'
 msg_plot_renamed_from_x_to_y: '土地 %s 已重命名为 %s。'
@@ -1302,7 +1302,7 @@ towny_prices_overclaimed_upkeep: '<yellow>[过度圈地维护] <dark_green>城�
 towny_prices_claiming_townblock: '<yellow>[扩张] <dark_green>城镇区块：<green>%s'
 towny_prices_claiming_townblock_increase: ' <dark_gray>| <dark_green>每城镇区块增加：<green>+%s'
 towny_prices_claiming_outposts: '<yellow>[扩张] <dark_green>前哨：<green>%s'
-towny_prices_outposts_upkeept: '<gray>前哨每天都有一个额外的站岗位，每个前哨的维护费用：<green>%s'
+towny_prices_outposts_upkeept: '<gray>前哨每天都有额外的维护费用，每个前哨的维护费用：<green>%s'
 towny_prices_upkeep_based_on: '<gray>城镇的维护开支基于<green>%s'
 towny_prices_upkeep_num_plots: '地皮数量。'
 towny_prices_upkeep_town_level: '城镇等级（居民人数）。'
@@ -1365,7 +1365,7 @@ msg_town_merge_success: '<aqua>%2$s拥有的城镇%1$s已成功地与城镇%3$s�
 #Reasons for withdrawing/depositing for the bankhistory book.
 msg_town_merge_cost_withdraw: '城镇合并金额'
 msg_town_merge_transaction_reason: '城镇合并'
-towny_prices_town_merge: '<yellow>[Merging] <dark_green>基础价格：<green>%s <dark_gray>| <dark_green>每块土地价格：<green>%s<dark_green>'
+towny_prices_town_merge: '<yellow>[Merging] <dark_green>基础价格：<green>%s <dark_gray>| <dark_green>每块地皮价格：<green>%s'
 msg_err_nation_not_allied_with: '<red>你的国家未与%s结盟。'
 msg_err_nation_not_enemies_with: '<red>你的国家不是%s的敌人。'
 msg_err_nation_already_enemies_with: '<red>你的国家已与%s是敌人。'
@@ -2129,8 +2129,8 @@ msg_claim_resident_plot: '<aqua>%s声明了位于 %s 的地皮。'
 msg_set_min_adj_chunks: '<aqua>成功将%s的最少相邻区块设置为%s。'
 status_min_adjacency: '最少相邻区块数量:'
 msg_err_cannot_list_outposts_because_town_ruined: "你不能检查这个城镇的前哨，因为该镇已沦为废墟。"
-msg_jail_bossbar_duration: '%s你被监禁在 <red>%s</red> <gray>|</gray> 剩余时间： <aqua>%s</aqua>'
-msg_jail_bossbar_duration_bail: '%s你被监禁在 <red>%s</red> <gray>|</gray> 剩余时间： <aqua>%s</aqua> <gray>|</gray> 保释金设定为 <green>%s</green> <gray>(使用 </gray>/res jail paybail 来支付<gray>)</gray>'
+msg_jail_bossbar_duration: '%s你被监禁在 <red>%s</red> <gray>|</gray> 剩余时间：<aqua>%s</aqua>'
+msg_jail_bossbar_duration_bail: '%s你被监禁在 <red>%s</red> <gray>|</gray> 剩余时间：<aqua>%s</aqua> <gray>|</gray> 保释金被设定为 <green>%s</green> <gray>(使用 </gray>/res jail paybail 来支付<gray>)</gray>'
 msg_err_you_cannot_trust_more_residents: "你不能信任%s个以上的居民。"
 msg_new_town_can_join_nations: "<green>你的新城镇可以加入以下其位于加入范围内的国家：<aqua>%s"
 msg_new_town_can_join_nations_line: "%s (加成: %d)"
