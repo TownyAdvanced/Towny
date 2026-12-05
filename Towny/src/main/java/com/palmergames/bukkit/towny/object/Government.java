@@ -50,6 +50,7 @@ public abstract class Government extends TownyObject implements BankEconomyHandl
 	private double spawnCost = TownySettings.getSpawnTravelCost();
 	protected double taxes;
 	protected String mapColorHexCode = "";
+	protected String mapBorderColorHexCode = "";
 	private final AccountAuditor accountAuditor = new GovernmentAccountAuditor();
 	private boolean hasActiveWar = false;
 	
@@ -334,9 +335,13 @@ public abstract class Government extends TownyObject implements BankEconomyHandl
 	public String getMapColorHexCode() {
 		return mapColorHexCode;
 	}
+	
+	public String getMapBorderColorHexCode() {
+		return mapBorderColorHexCode;
+	}
 
 	/**
-	 * Gets the map color of a government if it has one.
+	 * Gets the map fill color of the government if it has one.
 	 *
 	 * @return The {@link Color} this object is in.
 	 */
@@ -348,11 +353,29 @@ public abstract class Government extends TownyObject implements BankEconomyHandl
 			return null;
 		}
 	}
-	
+
+	/**
+	 * Gets the map border color of the government if it has one.                                                                                                              
+	 *
+	 * @return The {@link Color} of the map border.                                                                                                                 
+	 */
+	@Nullable
+	public Color getMapBorderColor() {
+		try {
+			return Color.decode("#" + getMapBorderColorHexCode());
+		} catch (NumberFormatException e) {
+			return null;
+		}
+	}
+
 	public void setMapColorHexCode(String mapColorHexCode) {
 		this.mapColorHexCode = mapColorHexCode;
 	}
 
+	public void setMapBorderColorHexCode(String mapBorderColorHexCode) {
+		this.mapBorderColorHexCode = mapBorderColorHexCode;
+	}
+	
 	public abstract Collection<TownBlock> getTownBlocks();
 
 	public boolean hasActiveWar() {

@@ -21,6 +21,8 @@ import com.palmergames.bukkit.towny.event.town.TownAddAlliedTownEvent;
 import com.palmergames.bukkit.towny.event.town.TownAddEnemiedTownEvent;
 import com.palmergames.bukkit.towny.event.town.TownConqueredEvent;
 import com.palmergames.bukkit.towny.event.town.TownIsTownOverClaimedEvent;
+import com.palmergames.bukkit.towny.event.town.TownMapBorderColourLocalCalculationEvent;
+import com.palmergames.bukkit.towny.event.town.TownMapBorderColourNationalCalculationEvent;
 import com.palmergames.bukkit.towny.event.town.TownMapColourLocalCalculationEvent;
 import com.palmergames.bukkit.towny.event.town.TownMapColourNationalCalculationEvent;
 import com.palmergames.bukkit.towny.event.town.TownMayorChangedEvent;
@@ -1655,7 +1657,7 @@ public class Town extends Government implements TownBlockOwner {
 	}
 
 	/**
-	 * Used by Dynmap-Towny to get the town's *local* map-colour.
+	 * Used by map plugins to get the town's *local* map-fill-colour.
 	 * 
 	 * @return String value of hex code or null.
 	 */
@@ -1669,7 +1671,21 @@ public class Town extends Government implements TownBlockOwner {
 	}
 
 	/**
-	 * Used by Dynmap-Towny to get the town's *national* map colour.
+	 * Used by map plugins to get the town's *local* map-border-colour.
+	 *
+	 * @return String value of hex code or null.
+	 */
+	@Override
+	@Nullable
+	public String getMapBorderColorHexCode() {
+		String rawMapBorderColorHexCode = super.getMapBorderColorHexCode();
+		TownMapBorderColourLocalCalculationEvent event = new TownMapBorderColourLocalCalculationEvent(this, rawMapBorderColorHexCode);
+		BukkitTools.fireEvent(event);
+		return event.getMapBorderColorHexCode();
+	}
+	
+	/**
+	 * Used by map plugins to get the town's *national* map colour.
 	 *
 	 * @return String value of hex code or null.
 	 */
@@ -1680,6 +1696,19 @@ public class Town extends Government implements TownBlockOwner {
 		BukkitTools.fireEvent(event);
 		return event.getMapColorHexCode();
 	}
+
+	/**
+	 * Used by map plugins to get the town's *national* map border colour.
+	 *
+	 * @return String value of hex code or null.
+	 */
+	@Nullable
+	public String getNationMapBorderColorHexCode() {
+		String rawMapBorderColorHexCode = hasNation() ? nation.getMapBorderColorHexCode() : null;
+		TownMapBorderColourNationalCalculationEvent event = new TownMapBorderColourNationalCalculationEvent(this, rawMapBorderColorHexCode);
+		BukkitTools.fireEvent(event);
+		return event.getMapBorderColorHexCode();
+	}	
 
 	@Override
 	public void save() {
@@ -1732,6 +1761,7 @@ public class Town extends Government implements TownBlockOwner {
 			twn_hm.put("registered", getRegistered());
 			twn_hm.put("spawnCost", getSpawnCost());
 			twn_hm.put("mapColorHexCode", getMapColorHexCode());
+			twn_hm.put("mapBorderColorHexCode", mapBorderColorHexCode);
 			twn_hm.put("conqueredDays", getConqueredDays());
 			twn_hm.put("conquered", isConquered());
 			twn_hm.put("ruined", isRuined());
@@ -1847,6 +1877,7 @@ public class Town extends Government implements TownBlockOwner {
 			setRegistered(getOrDefault(dataAsMap, "registered", 0l));
 			setSpawnCost(getOrDefault(dataAsMap, "spawnCost", TownySettings.getSpawnTravelCost()));
 			setMapColorHexCode(dataAsMap.getOrDefault("mapColorHexCode", MapUtil.generateRandomTownColourAsHexCode()));
+			setMapBorderColorHexCode(dataAsMap.getOrDefault("mapBorderColorHexCode", MapUtil.generateRandomTownColourAsHexCode()));
 			setConqueredDays(getOrDefault(dataAsMap, "conqueredDays", 0));
 			setConquered(getOrDefault(dataAsMap, "conquered", false));
 			setRuined(getOrDefault(dataAsMap, "ruined", false));

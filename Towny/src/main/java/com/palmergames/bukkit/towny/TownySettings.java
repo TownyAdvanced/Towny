@@ -3734,7 +3734,14 @@ public class TownySettings {
 			return MapUtil.generateRandomNationColourAsHexCode();
 		return getNationColorsMap().get(colorName);
 	}
-
+	
+	public static String getDefaultNationMapBorderColor() {
+		String colorName = getString(ConfigNodes.NATION_DEF_MAP_BORDER_COLOR);
+		if (colorName.isEmpty() || !getNationColorsMap().containsKey(colorName))
+			return MapUtil.generateRandomNationColourAsHexCode();
+		return getNationColorsMap().get(colorName);
+	}
+	
 	public static String getDefaultTownMapColor() {
 		String colorName = getString(ConfigNodes.TOWN_DEF_MAP_COLOR);
 		if (colorName.isEmpty() || !getTownColorsMap().containsKey(colorName))
@@ -3742,6 +3749,13 @@ public class TownySettings {
 		return getTownColorsMap().get(colorName);
 	}
 
+	public static String getDefaultTownMapBorderColor() {
+		String colorName = getString(ConfigNodes.TOWN_DEF_MAP_BORDER_COLOR);
+		if (colorName.isEmpty() || !getTownColorsMap().containsKey(colorName))
+			return MapUtil.generateRandomTownColourAsHexCode();
+		return getTownColorsMap().get(colorName);
+	}
+	
 	public static boolean isTownBankruptcyEnabled() {
 		return getBoolean(ConfigNodes.ECO_BANKRUPTCY_ENABLED);
 	}
