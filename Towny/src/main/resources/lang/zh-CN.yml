@@ -743,7 +743,7 @@ msg_you_gained_money_for_killing: '你获得了 %s 元，因为你杀死了 %s�
 msg_err_ender_pearls_disabled: '<dark_red>末影珍珠已禁用！'
 msg_err_no_sleep_in_enemy_inn: '<dark_red>你不能在敌国的旅馆内休息。'
 msg_err_cant_use_bed: '<dark_red>这张床所在的土地不属于你，并且这块土地不是旅馆（Inn）。'
-msg_town_plots_revenue_disclaimer: '<green>显示的收入为估计值，且地皮所有者是否有能力支付也是一个需要考虑的因素。'
+msg_town_plots_revenue_disclaimer: '<green>显示的收入为估计值，且地皮所有者是否具有支付能力也是一个需要考虑的因素。'
 msg_town_set_perm_syntax_error: '此命令使用了无效的词语组合。请查看“/town set perm ?”来了解正确的命令语法。'
 msg_plot_set_perm_syntax_error: '此命令使用了无效的词语组合。请查看“/plot set perm ?”来了解正确的命令语法。'
 msg_err_townadmintownrank_wrong_town: '那个居民不属于这个城镇。'
