@@ -1113,8 +1113,8 @@ public class NationCommand extends BaseCommand implements CommandExecutor {
 		Town town = getTownFromResidentOrThrow(resident); 
 		Nation nation = getNationFromResidentOrThrow(resident);
 
-		if (town.isCapital() && TownyEconomyHandler.isActive() && TownySettings.getNationCapitalChangeCost() > 0) {
-			throw new TownyException(Translatable.of("msg_err_cant_leave_nation_as_capital"));
+		if (town.isCapital()) {
+			throw new TownyException(Translatable.of("msg_leader_abandon"));
 		}
 	
 		BukkitTools.ifCancelledThenThrow(new NationPreTownLeaveEvent(nation, town));

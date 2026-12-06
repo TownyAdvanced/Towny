@@ -2633,4 +2633,4 @@ msg_err_you_cannot_trust_more_residents: "You cannot trust more residents than %
 msg_new_town_can_join_nations: "<green>Your new town can join the following nations in range: <aqua>%s"
 msg_new_town_can_join_nations_line: "%s (Bonus: %d)"
 
-msg_err_cant_leave_nation_as_capital: "Your town cannot leave the nation as it is the capital, and changing the capital has a cost. Use /n set capital to change the capital first, or /n delete to delete the nation."
+msg_leader_abandon: "A ruler must not abandon their people. If you're sure, set a new capital with /n set capital, or delete the nation with /n delete"
