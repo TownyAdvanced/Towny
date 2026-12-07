@@ -218,6 +218,7 @@ res_toggle_help_13: "切换当你切换区块的时候标题显示"
 res_toggle_help_14: "切换是否取消认领你所走过的地方的能力"
 res_toggle_help_15: "切换使用信息工具学习正确的方块/实体名称的功能"
 res_toggle_help_16: "切换禁用管理员特权的资格"
+res_toggle_help_17: "切换忽略邀请的能力。"
 res_jail_help_0: "支付保释金以出狱"
 res_set_help_0: "设置你的居民的简历/生平"
 res_set_help_1: "设置居民在区块内的默认权限"
@@ -335,7 +336,7 @@ ta_resident_help_0: "重命名一个居民。"
 ta_resident_help_1: "添加或移除一个好友"
 ta_resident_help_2: "列出或清除好友列表"
 ta_resident_help_3: "从数据库中删除一个居民"
-ta_resident_help_4: "删除一位玩家的“About”行。"
+ta_resident_help_4: "清除一位玩家的个人简介。"
 ta_resident_help_5: "设置一个居民最后在线时间或注册时间的时间戳。"
 ta_toggle_help_0: "开启/关闭 所有世界的野外功能"
 ta_toggle_help_1: "开启/关闭所有世界的再生功能"
@@ -445,7 +446,7 @@ msg_buy_resident_plot: '<aqua>%1$s花费%3$s购买了%2$s的土地！'
 msg_buy_resident_plot_group: '<aqua>%1$s花费%3$s购买了%2$s的地皮组！'
 msg_couldnt_pay_taxes: '<aqua>%s 因为交不起税而被踢出了 %s。'
 msg_couldnt_pay_plot_taxes: '<aqua>%s 因交不起税而失去其地皮所有权。'
-msg_you_couldnt_pay_plot_tax: '<aqua>你无法支付 %s 的地块税所以失去了对%s地块的所有权。'
+msg_you_couldnt_pay_plot_tax: '<aqua>你因无法支付 %s 的地块税而失去对位于 %s 的地块的所有权。'
 msg_you_couldnt_pay_town_tax: '<aqua>你无法支付 %s 的市政税，因此已经从 %s 中被移除。'
 msg_you_paid_town_tax: '<aqua>你向你的城镇支付了%s的税款。'
 msg_you_paid_plottax_to_town: '<aqua>你向 %2$s 支付了总计%1$s的地皮税。'
@@ -1355,10 +1356,10 @@ msg_town_merge_err_too_many_residents: '<red>合并失败：合并后居民数�
 msg_town_merge_err_too_many_townblocks: '<red>合并失败：合并后的城镇大小超过限制(%d)'
 msg_town_merge_err_too_many_outposts: '<red>合并失败：合并后前哨数量超过限制 (%d)'
 msg_town_merge_err_not_enough_money: '<red>合并失败：金额不足。(%s/%s)'
-msg_town_merge_err_too_many_purchased_townblocks: '<red>合并失败：城镇区块太多(%d)'
-msg_town_merge_warning: '<red>警告：如果接受与城镇%s合并将花费%s。'
+msg_town_merge_err_too_many_purchased_townblocks: '<red>合并失败：城镇区块过多(%d)'
+msg_town_merge_warning: '<red>警告：如果接受与城镇 %s 合并将花费%s。'
 msg_town_merge_debt_warning: '<red>警告：城镇%s目前正负债，在接受后债务也将会继承。'
-msg_town_merge_cost_breakdown: '<aqua>费用明细：基础费用：%s，城镇区块费用：%s，破产花费：%s，加成区块费用：%s'
+msg_town_merge_cost_breakdown: '<aqua>费用明细：基础费用：%s，城镇区块费用：%s，破产成本：%s，加成区块费用：%s'
 msg_town_merge_failed: '<red>合并失败。'
 msg_town_merge_cancelled: '<red>合并已取消。'
 msg_town_merge_success: '<aqua>%2$s拥有的城镇%1$s已成功地与城镇%3$s合并。'
