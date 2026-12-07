@@ -695,7 +695,7 @@ msg_town_not_enough_residents_left_nation: '<aqua>城镇 %s 被赶出了国家�
 msg_nation_disbanded_town_not_enough_residents: '<aqua>城镇 %s 没有足够的居民数来维持其作为一个国家以至于国家灭亡。'
 msg_not_enough_residents_refunded: '<aqua>你的国家由于居民数不足而灭亡了，因此你获得了$%s。'
 msg_not_enough_residents_capital: '<aqua>城镇 %s 没有足够的居民来使其作为首都。'
-list_page: '<aqua>第%s/%s页'
+list_page: '<aqua>第%s页，共%s页'
 list_err_not_enough_pages: '<red>仅%s页可用'
 msg_err_tax_minimum_not_met: '你设置的城镇税不能低于 %s。'
 msg_unknown_rank_available_ranks: '未知头衔 %s。 可用的头衔有 %s。'
@@ -1007,11 +1007,11 @@ owner_status: '所有者'
 towny_map_header: '城镇地图 '
 towny_map_unclaimed: '未声明'
 towny_map_claimed: '已声明'
-towny_map_forsale: '待售价'
+towny_map_forsale: '出售中'
 towny_map_yourtown: '你的城镇'
 towny_map_yourplot: '你的地皮'
 towny_map_ally: '盟国'
-towny_map_enemy: '敌人'
+towny_map_enemy: '敌国'
 enabled: '启用'
 disabled: '禁用'
 forced: '强制'
@@ -1335,7 +1335,7 @@ msg_ruin_town: '<aqua>城镇%s沦为废墟！'
 gui_title_select_plot_type: '选择地皮类型'
 gui_title_no_restrictions: '此地皮类型没有限制。'
 gui_title_towny_allowedblocks: '%s 允许方块列表'
-gui_title_towny_wildsblocks: 'Towny荒地区块列表'
+gui_title_towny_wildsblocks: 'Towny荒地方块列表'
 gui_title_towny_itemuse: 'Towny物品使用权限列表'
 gui_title_towny_switch: 'Towny交互权限列表'
 gui_title_towny_plotclear: 'Towny土地清除列表'
@@ -1956,7 +1956,7 @@ msg_town_notforsale: "%s不再出售。"
 msg_town_sell_confirmation: "这将把你的城镇以%s的价格出售 ，你确定要继续吗？"
 msg_town_buytown_already_mayor: "你已经是 %s的市长了"
 msg_town_buytown_confirmation: "购买 %s 将消耗 %s 并将你从你目前可能属于的任何城镇中移除。你确定要继续吗？"
-msg_town_buytown_not_forsale: "指定城镇没有出售"
+msg_town_buytown_not_forsale: "指定城镇未在出售中。"
 msg_town_buytown_ruined: "已沦为废墟的城镇无法被购买。"
 msg_resident_about_reset: "<aqua>重置居民简介。"
 msg_err_invalid_string_about_not_set: "无效字符串，居民公告栏设置失败"
