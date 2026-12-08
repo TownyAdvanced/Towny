@@ -53,7 +53,7 @@ towny_help_2: "显示经济使用的价格"
 towny_help_3: "显示得分"
 towny_help_4: "显示距离新的一天开始的时间"
 towny_help_5: "显示统计信息"
-towny_help_6: "显示 Towny 的版本"
+towny_help_6: "显示Towny的版本"
 towny_top_help_0: "依据子命令列出居民数最高的城镇。"
 towny_top_help_1: "依据子命令列出拥有土地数最多的居民。"
 towny_top_help_2: "基于子命令列出最富有的列表。"
@@ -204,21 +204,26 @@ res_toggle_help_0: "切换你区块的PvP状态。"
 res_toggle_help_1: "切换你区块的火焰蔓延状态。"
 res_toggle_help_2: "切换你区块的生物生成状态。"
 res_toggle_help_3: "切换你区块的爆炸状态。"
-res_toggle_help_4: "切换查看地皮边界的能力。"
-res_toggle_help_5: "切换显示恒定的地皮边界的能力。"
-res_toggle_help_6: "切换查看城镇边界的能力。"
-res_toggle_help_7: "切换能否查看地皮通知的能力。"
-res_toggle_help_8: "切换是否认领你所走过的地方的能力"
-res_toggle_help_9: "切换当你更改地皮时查看地图的能力。"
+res_toggle_help_4: "切换能否查看地皮边界。"
+res_toggle_help_5: "切换是否显示恒定地皮边界。"
+res_toggle_help_6: "切换能否查看城镇边界。"
+res_toggle_help_7: "切换能否查看地皮通知。"
+res_toggle_help_8: "切换是否自动声明你所走过的区块。"
+res_toggle_help_9: "切换能否在更改地皮时查看地图。"
 res_toggle_help_10: "移除所有模式。"
 res_toggle_help_10.5: "移除所有模式并重新应用你的默认设置。"
 res_toggle_help_11: "窃听该聊天频道"
 res_toggle_help_12: "切换向你创建的区块组中添加区块的资格"
 res_toggle_help_13: "切换当你切换区块的时候标题显示"
-res_toggle_help_14: "切换是否取消认领你所走过的地方的能力"
+res_toggle_help_14: "切换是否自动取消对于你走过的区块的声明。"
 res_toggle_help_15: "切换使用信息工具学习正确的方块/实体名称的功能"
 res_toggle_help_16: "切换禁用管理员特权的资格"
-res_toggle_help_17: "切换忽略邀请的能力。"
+res_toggle_help_17: "切换是否忽略城镇邀请。"
+res_toggle_help_18: "切换是否忽略不关注的聊天频道。"
+res_toggle_help_19: "切换是否将床而非城镇传送点视为重生点。"
+res_toggle_help_20: "切换能否向你创建的分区中添加地皮。"
+res_toggle_help_21: "切换能否在更改地皮时查看地皮权限。"
+res_toggle_help_22: "切换开发人员能否查看调试信息以找到漏洞。"
 res_jail_help_0: "支付保释金以出狱"
 res_set_help_0: "设置你的居民的简历/生平"
 res_set_help_1: "设置居民在区块内的默认权限"
@@ -459,7 +464,7 @@ msg_you_paid: '<aqua>你花费了%s来设置和平状态。'
 msg_nation_set_peace: '<aqua>成功改变国家状态。'
 msg_nation_allow_peaceful: '<aqua>现在国家保持和平的权限为：%s'
 msg_mobremoval_world: '<aqua>阻止世界怪物生成: %s'
-msg_mobremoval_town: '<aqua>阻止城镇怪物生成: %s'
+msg_mobremoval_town: '<aqua>允许阻止城镇怪物生成: %s'
 msg_nation_peaceful: '<aqua>你的国家现在'
 msg_tax_exempt: '<aqua>城镇管理人员免税。'
 msg_del_nation: '<aqua>国家 %s 已分崩离析！'
@@ -989,13 +994,13 @@ msg_err_nation_spawn_forbidden_peace: '<red>战争期间禁止国家传送。'
 msg_err_nation_spawn_ally_forbidden: '<red>国家禁止向盟国传送游行。'
 msg_err_nation_spawn_nation_forbidden_war: '<red>战争期间，只允许传送到其他盟国。'
 msg_err_nation_spawn_nation_forbidden_peace: '<red>战争期间禁止传送到其他盟国。'
-msg_err_public_nation_spawn_forbidden: '<red>公开传送到其他国家是禁止的。'
-msg_err_public_nation_spawn_forbidden_war: '<red>只有在战争期间才能禁止传送到开放的国家。'
-msg_err_public_nation_spawn_forbidden_peace: '<red>在战争期间禁止传送到开放的国家。'
-msg_spawn_cost_set_to: '<aqua>%s 将使用 /%s spawn 的价格设置为 %s。'
+msg_err_public_nation_spawn_forbidden: '<red>禁止公开传送至其他国家。'
+msg_err_public_nation_spawn_forbidden_war: '<red>仅在战争期间才能传送到公开的国家。'
+msg_err_public_nation_spawn_forbidden_peace: '<red>战争期间禁止传送到公开的国家。'
+msg_spawn_cost_set_to: '<aqua>%s 将使用 /%s spawn 的价格设置为%s'
 msg_spawn_fail_safe_teleport: '<red>传送失败，位置不安全，请联系你城镇的市长更改传送地点。'
 msg_err_cannot_set_spawn_cost_more_than: '<red>你不能把传送费用设置到%s以上'
-msg_err_ally_isnt_public: '<red>你的盟国，%s，没有启用公共传送点。 传送已被取消。'
+msg_err_ally_isnt_public: '<red>你的盟国%s没有启用公开传送， 传送已被取消。'
 msg_nation_changed_public: '<red>国家公开状态变更为 %s。'
 status_plot_type: '地皮类型：'
 msg_no_self_jailing: '你不能监禁自己。'
@@ -1017,8 +1022,8 @@ enabled: '启用'
 disabled: '禁用'
 forced: '强制'
 adjustable: '可调整'
-msg_no_funds_new_town2: '<red>%s不能在这里建立一个新城镇，因为这需要花费%s。'
-msg_no_funds_new_nation2: '<red>这个城镇的国库不足够强大到足以建立一个新的国家，建国需要花费 %s。'
+msg_no_funds_new_town2: '<red>%s 不能在这里建立一个新城镇，因为这需要花费%s。'
+msg_no_funds_new_nation2: '<red>这个城镇的银行存款不足以建立一个新的国家，建国需要花费%s。'
 msg_no_funds_claim2: '<red>城镇需要花费%2$s来声明这%1$s个城镇区块。请使用/t deposit %4$s向你的城镇银行存入%3$s'
 msg_err_cant_afford_blocks2: '<red>城镇需要花费%2$s来声明这%1$s个城镇区块。请使用/t deposit %4$s向你的城镇银行存入%3$s'
 msg_err_not_enough_variables: '<red>变量不足: '
@@ -2120,8 +2125,8 @@ status_join_town: '加入城镇'
 msg_click_join_town_hover: '<green>点击加入城镇 <aqua>%s'
 msg_err_resident_has_no_trusted_plots: "%s 在城镇 %s 的所有地皮上均未被信任。"
 msg_err_town_has_no_trusted_plots: "你的城镇中，没有地皮有已信任的居民。"
-msg_town_plots_trustlist_resident_title: "%s 受信任地皮列表 (%s)"
-msg_town_plots_trustlist_town_title: "%s 受信任地皮列表"
+msg_town_plots_trustlist_resident_title: "%s 地皮信任列表 (%s)"
+msg_town_plots_trustlist_town_title: "%s 地皮信任列表"
 msg_list_plotgroups_trustlist_component: " ( 由%s个地皮组成的地皮组)"
 msg_list_trusted_hover: "已信任：%s"
 msg_err_no_ruined_town_here: "当你不是居民时，你必须站在城镇废墟里才能重新声明它。"
@@ -2133,5 +2138,5 @@ msg_err_cannot_list_outposts_because_town_ruined: "你不能检查这个城镇�
 msg_jail_bossbar_duration: '%s你被监禁在 <red>%s</red> <gray>|</gray> 剩余时间：<aqua>%s</aqua>'
 msg_jail_bossbar_duration_bail: '%s你被监禁在 <red>%s</red> <gray>|</gray> 剩余时间：<aqua>%s</aqua> <gray>|</gray> 保释金被设定为 <green>%s</green> <gray>(使用 </gray>/res jail paybail 来支付<gray>)</gray>'
 msg_err_you_cannot_trust_more_residents: "你不能信任%s个以上的居民。"
-msg_new_town_can_join_nations: "<green>你的新城镇可以加入以下其位于加入范围内的国家：<aqua>%s"
-msg_new_town_can_join_nations_line: "%s (加成: %d)"
+msg_new_town_can_join_nations: "<green>你的新城镇可以加入以下位于其加入范围内的国家：<aqua>%s"
+msg_new_town_can_join_nations_line: "%s (加成：%d)"
