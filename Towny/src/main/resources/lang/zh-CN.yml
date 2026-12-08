@@ -31,7 +31,7 @@ default_towny_prefix: '<gold>[Towny] <aqua>'
 default_town_prefix: '<gold>[%s] <aqua>'
 default_nation_prefix: '<gold>[%s] <gold>'
 unclaimed_plot_name: '无主之地'
-unclaimed_zone_name: '荒郊野地'
+unclaimed_zone_name: '荒郊野外'
 ############################################################
 #+------------------------------------------------------+ #
 #|help messages                                         | #
@@ -576,7 +576,7 @@ msg_set_title: '<aqua>%s 获得了头衔 “%s<aqua>”。'
 msg_set_surname: '<aqua>%s 获得了后缀 “%s<aqua>”。'
 msg_clear_title_surname: '<aqua>%2$s的%1$s被清除了。'
 msg_clear_plot_material: '<aqua>这块地皮已经被清除了 %s 的区块类型。'
-msg_set_perms: '<aqua>成功将权限设置为:'
+msg_set_perms: '<aqua>成功将权限设置为：'
 msg_set_claim: '<aqua>成功改变 %s 的可声明状态为 %s'
 msg_set_perms_reset: '<aqua>成功重置 %s 的所有土地的权限。'
 msg_usedefault: '<aqua>世界 (%s) 现在将使用默认全局设置。'
@@ -1332,7 +1332,7 @@ msg_comptype_bankrupt: '破产状态'
 msg_ruined: '<red>（废墟）'
 msg_bankrupt: '<red>（已破产）'
 msg_del_town2: '<aqua>城镇 %s 已删除！'
-msg_ruin_town: '<aqua>城镇%s沦为废墟！'
+msg_ruin_town: '<aqua>城镇 %s 沦为废墟！'
 gui_title_select_plot_type: '选择地皮类型'
 gui_title_no_restrictions: '此地皮类型没有限制。'
 gui_title_towny_allowedblocks: '%s 允许方块列表'
@@ -1348,10 +1348,10 @@ msg_ta_removed_all_titles_and_surnames_removed: '所有居民的头衔与称谓�
 msg_err_homeblock_already_set_here: '这个位置已经在你的城镇中心区块内了。'
 msg_town_merge_err_mayor_only: '<red>只有城主才能进行合并操作。'
 msg_town_merge_err_not_close: '<red>城镇%s的中心区块离你的城镇中心区块太远了，需要在%d个城镇区块以内。'
-msg_town_merge_request_sent: '<aqua>合并请求已发送给城镇%s的城主。'
-msg_town_merge_request_received: '<aqua>城镇%s的城主%s请求与你的城镇合并。这将转移所有城镇区块、居民和城镇银行储蓄至%s。'
+msg_town_merge_request_sent: '<aqua>合并请求已发送给城镇 %s 的城主。'
+msg_town_merge_request_received: '<aqua>城镇 %s 的城主 %s 请求与你的城镇合并。这将转移所有城镇区块、居民和城镇银行储蓄至 %s。'
 msg_town_merge_request_denied: '<red>合并请求被拒绝。'
-msg_town_merge_other_offline: '<red>城镇%s的城主%s目前不在线，合并失败。'
+msg_town_merge_other_offline: '<red>城镇 %s 的城主 %s 目前不在线，合并失败。'
 msg_town_merge_err_too_many_residents: '<red>合并失败：合并后居民数量超过限制 (%d)'
 msg_town_merge_err_too_many_townblocks: '<red>合并失败：合并后的城镇大小超过限制(%d)'
 msg_town_merge_err_too_many_outposts: '<red>合并失败：合并后前哨数量超过限制 (%d)'
@@ -1465,8 +1465,8 @@ msg_already_trusted: '<aqua>%s 已被此%s信任。'
 msg_cannot_trust_your_own_town: '<aqua>你不能信任你自己的城镇'
 #Last %s is the town name or worldcoord.
 msg_trusted_added_2: '<aqua>%s将你列入了%s%s的信任列表中。'
-msg_not_trusted: '<aqua>%s未受此%s的信任。'
-msg_trusted_removed: '<aqua>%s不再受此%s的信任。'
+msg_not_trusted: '<aqua>%s 未受此%s的信任。'
+msg_trusted_removed: '<aqua>%s 不再受此%s的信任。'
 msg_trusted_removed_2: '<aqua>%s取消了你在%s%s的信任。'
 msg_overrides_removed: '<aqua>取消了覆盖在%s上的权限。'
 msg_overrides_added: '<aqua>添加了覆盖在%s上的默认权限。'
@@ -2022,7 +2022,7 @@ trusted_in: "信任于"
 msg_warning_town_deposit_hint: "使用/town deposit [amount]把钱存入城镇银行。"
 msg_warning_nation_deposit_hint: "使用/nation deposit [amount]把钱存入国家银行。"
 teleport_warmup_title_dont_move: "<gold>不要移动！"
-teleport_warmup_subtitle_seconds_remaining: "<gray>离开始传送还有<red>%s<gray>秒。"
+teleport_warmup_subtitle_seconds_remaining: "<gray>距离开始传送还有<red>%s<gray>秒。"
 msg_ruined_town_plot_permissions_allowed_on_x_plots: "因为废墟状态，%s 的地皮权限行已被修改，不再提供保护。"
 console_msg_ruined_town_plot_permissions_allowed_on_x_plots: "因为废墟状态，%s 的%s个地皮权限行已被修改，不再提供保护：%s。"
 msg_err_town_cede_you_cannot_cede_a_plot_to_your_own_town: "你不能把一块地割让给自己的城镇。"
