@@ -1095,12 +1095,12 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 
 	private void parseTownWithdrawCommand(final Player player, String[] split) throws NoPermissionException {
 		checkPermOrThrow(player, PermissionNodes.TOWNY_COMMAND_TOWN_WITHDRAW.getNode());
-		TownyEconomyHandler.economyExecutor().execute(() -> townTransaction(player, StringMgmt.remFirstArg(split), true));
+		economyCommandResult(player, () -> townTransaction(player, StringMgmt.remFirstArg(split), true));
 	}
 
 	private void parseTownDepositCommand(final Player player, String[] split) throws NoPermissionException {
 		checkPermOrThrow(player, PermissionNodes.TOWNY_COMMAND_TOWN_DEPOSIT.getNode());
-		TownyEconomyHandler.economyExecutor().execute(() -> townTransaction(player, StringMgmt.remFirstArg(split), false));
+		economyCommandResult(player, () -> townTransaction(player, StringMgmt.remFirstArg(split), false));
 	}
 
 	private void townPlots(CommandSender sender, String[] args) throws TownyException {
@@ -3662,7 +3662,7 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 		vetTheTownCanPayIfRequired(player, town, outpost, selection);
 
 		// Begin the actual TownClaim task.
-		plugin.getScheduler().runAsync(new TownClaim(plugin, player, town, selection, outpost, true, false));
+		asyncCommandResult(player, new TownClaim(plugin, player, town, selection, outpost, true, false));
 	}
 
 	private static void catchBankruptTownWithLand(Town town) throws TownyException {
@@ -3884,14 +3884,14 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 					return;
 				}
 				// Set the area to unclaim
-				plugin.getScheduler().runAsync(new TownClaim(plugin, player, town, finalSelection, false, false, false));
+				asyncCommandResult(player, new TownClaim(plugin, player, town, finalSelection, false, false, false));
 			})
 			.setTitle(Translatable.of("confirmation_unclaiming_costs", prettyMoney(cost)))
 			.sendTo(player);
 			return;
 		}
 		// Set the area to unclaim without a unclaim refund.
-		plugin.getScheduler().runAsync(new TownClaim(plugin, player, town, selection, false, false, false));
+		asyncCommandResult(player, new TownClaim(plugin, player, town, selection, false, false, false));
 	}
 
 	private static void parseTownUnclaimAllCommand(Player player, Town town, Resident resident, TownyWorld world) throws TownyException {
@@ -3913,7 +3913,7 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 			return;
 		}
 		// No cost to unclaim the land.
-		plugin.getScheduler().runAsync(new TownClaim(plugin, player, town, null, false, false, false));
+		asyncCommandResult(player, new TownClaim(plugin, player, town, null, false, false, false));
 	}
 
 	private void parseTownTakeoverClaimCommand(Player player) throws TownyException {

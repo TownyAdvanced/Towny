@@ -564,7 +564,7 @@ public class NationCommand extends BaseCommand implements CommandExecutor {
 			break;
 		case "withdraw":
 			checkPermOrThrow(player, PermissionNodes.TOWNY_COMMAND_NATION_WITHDRAW.getNode());
-			TownyEconomyHandler.economyExecutor().execute(() -> nationTransaction(player, StringMgmt.remFirstArg(split), true));
+			economyCommandResult(player, () -> nationTransaction(player, StringMgmt.remFirstArg(split), true));
 			break;
 		case "leave":
 			checkPermOrThrow(player, PermissionNodes.TOWNY_COMMAND_NATION_LEAVE.getNode());
@@ -581,7 +581,7 @@ public class NationCommand extends BaseCommand implements CommandExecutor {
 			break;
 		case "deposit":
 			checkPermOrThrow(player, PermissionNodes.TOWNY_COMMAND_NATION_DEPOSIT.getNode());
-			TownyEconomyHandler.economyExecutor().execute(() -> nationTransaction(player, StringMgmt.remFirstArg(split), false));
+			economyCommandResult(player, () -> nationTransaction(player, StringMgmt.remFirstArg(split), false));
 			break;
 		case "rank":
 			/* Permission test is internal*/

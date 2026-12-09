@@ -40,6 +40,7 @@ import com.palmergames.bukkit.towny.tasks.TeleportWarmupTimerTask;
 import com.palmergames.bukkit.towny.utils.ChunkNotificationUtil;
 import com.palmergames.bukkit.towny.utils.CombatUtil;
 import com.palmergames.bukkit.towny.utils.EntityTypeUtil;
+import com.palmergames.bukkit.towny.utils.GUIUtils;
 import com.palmergames.bukkit.towny.utils.JailUtil;
 import com.palmergames.bukkit.towny.utils.MinecraftVersion;
 import com.palmergames.bukkit.towny.utils.ResidentUtil;
@@ -185,6 +186,7 @@ public class TownyPlayerListener implements Listener {
 	public void onPlayerQuit(PlayerQuitEvent event) {
 		plugin.deleteCache(event.getPlayer());
 		TownyPerms.removeAttachment(event.getPlayer().getName());
+		GUIUtils.unregisterPlayerUsingGUI(event.getPlayer());
 
 		if (plugin.isError())
 			return;
