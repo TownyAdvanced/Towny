@@ -1,8 +1,10 @@
 package com.palmergames.bukkit.towny.command;
 
+import com.palmergames.bukkit.towny.Towny;
 import com.palmergames.bukkit.towny.TownyAPI;
 import com.palmergames.bukkit.towny.TownyEconomyHandler;
 import com.palmergames.bukkit.towny.TownyUniverse;
+import com.palmergames.bukkit.towny.command.commandtrackers.RunnableTracker;
 import com.palmergames.bukkit.towny.exceptions.NoPermissionException;
 import com.palmergames.bukkit.towny.exceptions.ResidentNPCException;
 import com.palmergames.bukkit.towny.exceptions.TownyException;
@@ -396,5 +398,21 @@ public class BaseCommand implements TabCompleter{
 
 	public static String prettyMoney(double cost) {
 		return TownyEconomyHandler.getFormattedBalance(cost);
+	}
+
+	/**
+	 * Runs an async command, tracking the sender and executing thread.
+	 * This is important for correct functioning of GUI add-on plugins.
+	 */
+	public static void asyncCommandResult(CommandSender sender, Runnable task) {
+		Towny.getPlugin().getScheduler().runAsync(new RunnableTracker(sender, task));
+	}
+
+	/**
+	 * Runs an economy command, tracking the sender and executing thread
+	 * This is important for correct functioning of GUI add-on plugins.
+	 */
+	public static void economyCommandResult(CommandSender sender, Runnable task) {
+		TownyEconomyHandler.economyExecutor().execute(new RunnableTracker(sender, task));
 	}
 }

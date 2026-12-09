@@ -1,6 +1,7 @@
 package com.palmergames.bukkit.towny;
 
 import com.palmergames.bukkit.towny.confirmations.Confirmation;
+import com.palmergames.bukkit.towny.event.TownyMessageEvent;
 import com.palmergames.bukkit.towny.invites.Invite;
 import com.palmergames.bukkit.towny.object.Nation;
 import com.palmergames.bukkit.towny.object.PlotGroup;
@@ -17,6 +18,7 @@ import com.palmergames.bukkit.towny.object.resident.mode.DevmodeResidentMode;
 import com.palmergames.bukkit.towny.object.resident.mode.ResidentModeHandler;
 import com.palmergames.bukkit.towny.object.statusscreens.StatusScreen;
 import com.palmergames.bukkit.towny.permissions.PermissionNodes;
+import com.palmergames.bukkit.towny.utils.GUIUtils;
 import com.palmergames.bukkit.towny.utils.TownyComponents;
 import com.palmergames.bukkit.util.BukkitTools;
 import com.palmergames.bukkit.util.ChatTools;
@@ -251,12 +253,23 @@ public class TownyMessaging {
 			return;
 		
 		if (sender instanceof Player player) {
-			player.sendMessage(TownyComponents.miniMessage(line));
+			sendMessage(player, TownyComponents.miniMessage(line));
 		} else if (sender instanceof CommandSender commandSender) {
 			commandSender.sendPlainMessage(Colors.strip(line));
 		} else if (sender instanceof Resident resident) {
-			resident.sendMessage(TownyComponents.miniMessage(line));
+			sendMessage(resident, TownyComponents.miniMessage(line));
 		}
+	}
+
+	public static void sendMessage(Audience recipient, Component message) {
+		Player guiUserWithCommandInProgress = GUIUtils.getGUIUserWithCommandBeingExecutedByThisThread(recipient);
+		if (guiUserWithCommandInProgress != null)
+		{
+			TownyMessageEvent messageEvent = new TownyMessageEvent(guiUserWithCommandInProgress, message);
+			if(BukkitTools.isEventCancelled(messageEvent))
+				return;
+		}
+		recipient.sendMessage(message);
 	}
 
 	/**
