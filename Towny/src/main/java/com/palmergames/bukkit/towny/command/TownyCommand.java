@@ -296,7 +296,7 @@ public class TownyCommand extends BaseCommand implements CommandExecutor {
 								.hoverEvent(HoverEvent.showText(Component.text(buildInfo.message(), NamedTextColor.GREEN)))
 						).component(Translation.getLocale(sender));
 
-						sender.sendMessage(buildInfoMessage);
+						TownyMessaging.sendMessage(sender, buildInfoMessage);
 					} catch (IOException e) {
 						plugin.getLogger().log(Level.WARNING, "Could not retrieve build information", e);
 						TownyMessaging.sendErrorMsg(sender, Translatable.of("msg_version_build_info_failed"));
@@ -362,7 +362,7 @@ public class TownyCommand extends BaseCommand implements CommandExecutor {
 				TownyMessaging.sendErrorMsg(sender, Translatable.of("msg_err_invalid_sub"));
 		} else if (args[0].equalsIgnoreCase("balance")) {
 			checkPermOrThrow(sender, PermissionNodes.TOWNY_COMMAND_TOWNY_TOP_BALANCE.getNode());
-			plugin.getScheduler().runAsync(() -> {
+			asyncCommandResult(sender, () -> {
 				if (args.length == 1 || args[1].equalsIgnoreCase("all")) {
 					List<Government> list = new ArrayList<>();
 					list.addAll(universe.getTowns().stream().filter(Town::isVisibleOnTopLists).collect(Collectors.toList()));
