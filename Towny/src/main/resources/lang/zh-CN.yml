@@ -580,7 +580,7 @@ msg_set_outpost_spawn: '<aqua>已成功更改前哨传送点。'
 msg_set_title: '<aqua>%s 获得了头衔 “%s<aqua>”。'
 msg_set_surname: '<aqua>%s 获得了后缀 “%s<aqua>”。'
 msg_clear_title_surname: '<aqua>%2$s的%1$s被清除了。'
-msg_clear_plot_material: '<aqua>这块地皮已经被清除了 %s 的区块类型。'
+msg_clear_plot_material: '<aqua>这块地皮已清除 %s 的方块类型。'
 msg_set_perms: '<aqua>成功将权限设置为：'
 msg_set_claim: '<aqua>成功改变 %s 的可声明状态为 %s'
 msg_set_perms_reset: '<aqua>成功重置 %s 的所有土地的权限。'
@@ -901,7 +901,7 @@ msg_err_over_outposts_limit: '你无法传送到城镇前哨，已经超过你�
 outlaws: '被放逐者：'
 online: '<green>（在线）'
 #Used in mayor hover text in /town status screen.
-registered_last_online: '<dark_green>注册时间: <green>%s <dark_gray>| <dark_green>最后在线: <green>%s'
+registered_last_online: '<dark_green>注册时间：<green>%s <dark_gray>| <dark_green>最后在线：<green>%s'
 #Used on /plot perm, /res
 status_perm: '权限：'
 status_on: '<dark_red>开'
@@ -1169,7 +1169,7 @@ msg_err_plot_already_belongs_to_a_group: '这片土地已属于一个土地组: 
 msg_err_you_must_specify_a_group_name: '你必须指定一个土地组名。'
 msg_plot_was_put_into_group_x: '土地 <blue>(%s,%s) <dark_green>被划入了土地组 %s'
 msg_err_plot_not_associated_with_a_group: '这片土地不属于任何一个土地组。'
-msg_plot_was_removed_from_group_x: '土地 <blue>(%s,%s) <dark_green>被移出了 %s 土地组'
+msg_plot_was_removed_from_group_x: '地皮 <blue>（%s,%s）<dark_green>被移出了%s地皮组'
 msg_plot_renamed_from_x_to_y: '土地 %s 已重命名为 %s。'
 msg_err_plot_group_specify_price: '请设置价格，指令示例: /plot group fs [价格]'
 msg_player_put_group_up_for_sale_amount: '<aqua>%s将土地组%s挂牌出售，售价为%s！'
@@ -1609,7 +1609,7 @@ status_towny_map_town_line: '<dark_green>城镇：<green>%s <gray>| <dark_green>
 #Shown on /towny version
 msg_towny_version: '<dark_green>Towny版本：<green>%s'
 #Shown to admins and ops when a player has been blocked from logging into the server.
-msg_admin_blocked_login: '<dark_green>有玩家试图从IP：<red>%s<dark_green>使用玩家名%s登录，这可能会破坏服务器的经济系统。 此次登录已被Towny阻止。建议封禁此IP！'
+msg_admin_blocked_login: '<dark_green>有玩家试图从IP <red>%s<dark_green>使用玩家名 %s 登录，其可能会破坏服务器的经济系统。 此次登录已被Towny阻止，建议封禁此IP！'
 #Shown during resident purge
 msg_scanning_for_old_residents: '寻找旧居民中......'
 #Shown during resident purge
@@ -1814,8 +1814,8 @@ msg_plot_already_of_type: '此地皮已经是%s类型。'
 msg_town_board_reset: '<aqua>城镇公告栏已被重置。'
 msg_nation_board_reset: '<aqua>国家公告栏已被重置。'
 msg_town_has_no_jailslots: '城镇监狱已经满员。'
-msg_player_has_been_sent_to_jail_into_cell_number_x_for_x_duration_by_x_for_x_bail: '%1$s被%6$s送进%2$s的%3$s号牢房，时长%4$s，保释额为%5$s。'
-msg_player_has_been_sent_to_jail_into_cell_number_x_for_x_duration_by_x: '%1$s被%5$s送进%2$s的%3$s号牢房，时长%4$s。'
+msg_player_has_been_sent_to_jail_into_cell_number_x_for_x_duration_by_x_for_x_bail: '%s已被送进位于%s的%s号牢房，时长%s，保释额为%s，操作人%s。'
+msg_player_has_been_sent_to_jail_into_cell_number_x_for_x_duration_by_x: '%s已被送进位于%s的%s号牢房，时长%s，操作人%s。'
 msg_you_have_been_jailed_your_bail_is_x: '你已被监禁，你的保释金是%s。'
 msg_err_higher_than_max_allowed_bail_x: '你设定的保释金高于上限，上限为 %s。'
 msg_err_higher_than_max_allowed_hours_x: '你设定的小时数高于上限，上限为 %s。'
@@ -1830,11 +1830,11 @@ msg_err_x_in_unjailable_world: '%s 处于一个不可被监禁的世界中。'
 #Message shown in the confirmation for /ta resetbanks {amount}.
 confirmation_are_you_sure_you_want_to_reset_all_banks: '你确定要将所有城镇和国家的银行重置为 %s 吗？'
 #Message shown when a nation cannot add a town because of the max-residents-limit.
-msg_err_cannot_add_nation_over_resident_limit: '<red>你的国家内的居民已满，上限为: %s，因此无法添加%s。'
+msg_err_cannot_add_nation_over_resident_limit: '<red>你的国家居民数已满并达到%s的上限，因此无法添加 %s。'
 #Message shown to a town when they cannot join a nation because of the max-residents-limit.
-msg_err_cannot_join_nation_over_resident_limit: '<red>你不能加入这个国家，因为这样将使它超过国家居民人数限制 %s。'
+msg_err_cannot_join_nation_over_resident_limit: '<red>你不能加入这个国家，因为这样将使其超过值为%s的国家居民人数限制。'
 #Message shown to a town because the nation has hit their max-towns-limit.
-msg_err_cannot_join_nation_over_town_limit: '<red>你不能加入这个国家，因为它已经达到了每个国家允许的最大城镇数目： %s。'
+msg_err_cannot_join_nation_over_town_limit: '<red>你不能加入这个国家，因为国家已经达到值为%s的每个国家被允许的最大城镇数目。'
 #Message shown confirming /tw set usedefaults
 confirmation_are_you_sure_you_want_to_reset_this_worlds_settings: '你确定你想将这个世界的所有设置重置为配置文件中所设定的那样吗？'
 #Part of the /town plots output.
@@ -2037,8 +2037,8 @@ msg_err_town_no_longer_owns_this_plot: "%s不再拥有此区块。"
 msg_err_town_cede_town_cannot_cede_their_homeblock: "%s不能割让他们的中心区块。"
 msg_town_cede_plot_confirmation_give_plot: "你确定你要把这个区块给%s吗？"
 msg_town_cede_plot_confirmation_give_plot_cost: "你确定要把这块地皮给予 %s 吗？这将花费%s。"
-msg_town_cede_plot_err_not_enough_money: "资金不足（%2$s），无法将地皮割让给 %1$s！"
-msg_town_cede_plot_offer_sent: "成功将地皮%2$s赠予 %1$s"
+msg_town_cede_plot_err_not_enough_money: "资金不足，无法将地皮割让给%s！（%s）"
+msg_town_cede_plot_offer_sent: "%s 已被成功赠与地皮 %s"
 msg_town_cede_plot_confirmation_accept_plot: "%s想要将在%s的区块割让给你的城镇。你接受吗？"
 msg_town_cede_plot_accepted: "%s已接受你所割让的区块。"
 msg_town_cede_plot_denied: "%s 拒绝了你的报价。"
