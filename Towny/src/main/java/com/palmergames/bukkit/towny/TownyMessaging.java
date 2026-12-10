@@ -548,7 +548,7 @@ public class TownyMessaging {
 			.hoverEvent(HoverEvent.showText(translator.component("msg_confirmation_spigot_click_cancel", cancelline, "/" + cancelline)))
 			.clickEvent(ClickEvent.runCommand("/towny:" + cancelline));
 		
-		player.sendMessage(TownyComponents.USER_SAFE.deserialize(firstline).append(Component.newline())
+		player.sendMessage(TownyComponents.USER_SAFE.deserialize(Colors.translateLegacy(firstline)).append(Component.newline())
 			.append(confirmComponent).append(Component.space()).append(cancelComponent));
 	}
 	

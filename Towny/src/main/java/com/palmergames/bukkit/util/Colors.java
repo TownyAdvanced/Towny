@@ -2,6 +2,7 @@ package com.palmergames.bukkit.util;
 
 import com.palmergames.bukkit.towny.utils.TownyComponents;
 import org.bukkit.ChatColor;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -54,6 +55,7 @@ public class Colors {
 		return TownyComponents.stripTags(ChatColor.stripColor(line));
 	}
 
+	@ApiStatus.Obsolete
 	public static String translateColorCodes(String str) {
 		return StringMgmt.translateHexColors(ChatColor.translateAlternateColorCodes('&', str));
 	}
@@ -78,6 +80,15 @@ public class Colors {
 	 */
 	public static String translateLegacyHex(String input) {
 		return StringMgmt.translateHexColors(input, modernHexFunction);
+	}
+
+	/**
+	 * Translates both legacy section/ampersand formatting codes and legacy hex formats to MiniMessage's format.
+	 * @param input A string possibly containing legacy characters
+	 * @return A string with legacy replaced with MiniMessage's formatting
+	 */
+	public static String translateLegacy(final String input) {
+		return translateLegacyCharacters(translateLegacyHex(input));
 	}
 
 	/**
