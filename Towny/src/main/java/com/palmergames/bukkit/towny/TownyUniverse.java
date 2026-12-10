@@ -305,14 +305,7 @@ public class TownyUniverse {
 		if (TownySettings.isFakeResident(residentName))
 			return true;
 
-		String filteredName;
-		try {
-			filteredName = NameValidation.checkAndFilterPlayerName(residentName).toLowerCase(Locale.ROOT);
-		} catch (InvalidNameException ignored) {
-			return false;
-		}
-		
-		return residentNameMap.containsKey(filteredName);
+		return residentNameMap.containsKey(residentName.toLowerCase(Locale.ROOT));
 	}
 
 	/**
@@ -342,13 +335,7 @@ public class TownyUniverse {
 		if (residentName.isEmpty())
 			return null;
 
-		String filteredName = residentName;
-		try {
-			filteredName = NameValidation.checkAndFilterPlayerName(residentName).toLowerCase(Locale.ROOT);
-		} catch (InvalidNameException ignored) {
-		}
-		
-		Resident res = residentNameMap.get(filteredName);
+		Resident res = residentNameMap.get(residentName.toLowerCase(Locale.ROOT));
 
 		if (res == null && TownySettings.isFakeResident(residentName)) {
 			Resident npc = new Resident(residentName, JavaUtil.changeUUIDVersion(UUID.randomUUID(), 2));
@@ -555,15 +542,8 @@ public class TownyUniverse {
 		// Fast-fail
 		if (townName.isEmpty())
 			return false;
-		
-    	String formattedName;
-		try {
-			formattedName = NameValidation.checkAndFilterTownNameOrThrow(townName).toLowerCase(Locale.ROOT);
-		} catch (InvalidNameException e) {
-			return false;
-		}
-		
-		return townNameMap.containsKey(formattedName);
+
+		return townNameMap.containsKey(townName.toLowerCase(Locale.ROOT));
 	}
 	
 	public boolean hasTown(@NotNull UUID townUUID) {
@@ -579,15 +559,8 @@ public class TownyUniverse {
     	// Fast-fail empty names
     	if (townName.isEmpty())
     		return null;
-    	
-		String formattedName;
-		try {
-			formattedName = NameValidation.checkAndFilterTownNameOrThrow(townName).toLowerCase(Locale.ROOT);
-		} catch (InvalidNameException e) {
-			return null;
-		}
-		
-		return townNameMap.get(formattedName);
+
+		return townNameMap.get(townName.toLowerCase(Locale.ROOT));
 	}
 	
 	@Nullable
@@ -718,14 +691,7 @@ public class TownyUniverse {
 		if (nationName.isEmpty())
 			return false;
 
-		String filteredName;
-		try {
-			filteredName = NameValidation.checkAndFilterNationNameOrThrow(nationName).toLowerCase(Locale.ROOT);
-		} catch (InvalidNameException ignored) {
-			return false;
-		}
-
-		return nationNameMap.containsKey(filteredName);
+		return nationNameMap.containsKey(nationName.toLowerCase(Locale.ROOT));
 	}
 
 	/**
@@ -754,14 +720,7 @@ public class TownyUniverse {
 		if (nationName.isEmpty())
 			return null;
 
-		String filteredName;
-		try {
-			filteredName = NameValidation.checkAndFilterNationNameOrThrow(nationName).toLowerCase(Locale.ROOT);
-		} catch (InvalidNameException ignored) {
-			return null;
-		}
-		
-		return nationNameMap.get(filteredName);
+		return nationNameMap.get(nationName.toLowerCase(Locale.ROOT));
 	}
 
 	/**
