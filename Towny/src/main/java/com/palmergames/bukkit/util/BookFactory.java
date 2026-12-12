@@ -123,23 +123,23 @@ public class BookFactory {
 	}
 
 	/**
-	 * Builds a list of pages from the given raw text using a TextComponent.Builder to build each page.
+	 * Builds a list of pages from the given raw text.
 	 * 
 	 * @param rawText the raw text to be split into pages
 	 * @return a list of Components, each representing a page in the book
 	 */
-	private static List<Component> getPagesWithBuilder(String rawText) {
+	private static List<Component> getPages(String rawText) {
 		// Adding an empty line to take the place of the lines[0] which we will be skipping later on.
 		rawText = "\n" + rawText; 
 		List<Component> pages = new ArrayList<>();
 		List<Component> lines = getLines(rawText);
-		TextComponent.Builder pageText = Component.text();
+		ComponentWrapper pageText = new ComponentWrapper();
 		for (int i = 1; i < lines.size(); i++) {
 			pageText.append(lines.get(i));
 			// Dump every 14 lines into the pages Array (a MC book page can hold 14 lines.)
 			if (i != 1 && i % 14 == 0) {
 				pages.add(pageText.build());
-				pageText = Component.text();
+				pageText = new ComponentWrapper();
 			}
 		}
 
@@ -150,44 +150,35 @@ public class BookFactory {
 		return pages;
 	}
 	/**
-	 * Builds a list of pages from the given raw text without using TextComponent.Builder.
-	 * This is used for compatibility with Minecraft versions prior 26.2 which do not support TextComponent.Builder.
-	 * 
-	 * @param rawText the raw text to be split into pages
-	 * @return a list of Components, each representing a page in the book
+	 * A wrapper for handling Component creation in a version-compatible way.
 	 */
-	private static List<Component> getPagesWithoutBuilder(String rawText) {
-		// Adding an empty line to take the place of the lines[0] which we will be skipping later on.
-		rawText = "\n" + rawText;
-		List<Component> pages = new ArrayList<>();
-		List<Component> lines = getLines(rawText);
-		Component pageText = Component.empty();
-		for (int i = 1; i < lines.size(); i++) {
-			pageText = pageText.append(lines.get(i));
-			// Dump every 14 lines into the pages Array (a MC book page can hold 14 lines.)
-			if (i != 1 && i % 14 == 0) {
-				pages.add(pageText);
-				pageText = Component.empty();
+	private static class ComponentWrapper {
+		private final Component component;
+		private final TextComponent.Builder builder;
+		public ComponentWrapper() {
+			if (MinecraftVersion.CURRENT_VERSION.isNewerThanOrEquals(MinecraftVersion.MINECRAFT_26_2)) {
+				this.component = null;
+				this.builder = Component.text();
+			} else {
+				this.component = Component.empty();
+				this.builder = null;
 			}
 		}
-
-		if (!pageText.equals(Component.empty()))
-			pages.add(pageText);
-
-		return pages;
-	}
-	/**
-	 * A method to feed raw text out of which lines for pages and then pages are
-	 * made.
-	 * 
-	 * @param rawText
-	 * @return pages as a List of Strings.
-	 */
-	private static List<Component> getPages(String rawText) {
-		if (MinecraftVersion.CURRENT_VERSION.isNewerThanOrEquals(Version.fromString("26.2"))) {
-			return getPagesWithBuilder(rawText);
-		} else {
-			return getPagesWithoutBuilder(rawText);
+		public void append(Component component) {
+			if (this.component != null) {
+				this.component.append(component);
+			} else if (this.builder != null) {
+				this.builder.append(component);
+			}
+		}
+		public Component build() {
+			if (this.component != null) {
+				return this.component;
+			} else if (this.builder != null) {
+				return this.builder.build();
+			} else {
+				throw new IllegalStateException("Both component and builder are null"); // This should never happen
+			}
 		}
 	}
 }
