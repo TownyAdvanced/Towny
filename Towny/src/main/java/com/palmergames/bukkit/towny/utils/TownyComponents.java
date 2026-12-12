@@ -37,7 +37,7 @@ public class TownyComponents {
 		.build();
 	
 	public static Component miniMessage(@NotNull String string) {
-		return MiniMessage.miniMessage().deserialize(Colors.translateLegacyCharacters(Colors.translateLegacyHex(string)));
+		return MiniMessage.miniMessage().deserialize(Colors.translateLegacy(string));
 	}
 
 	public static String toMiniMessage(@NotNull Component component) {
