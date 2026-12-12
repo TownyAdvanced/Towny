@@ -2303,6 +2303,11 @@ public class TownySettings {
 		return getSeconds(ConfigNodes.JAIL_OUTLAW_JAIL_DURATION);
 	}
 
+	/**
+	 * @deprecated Jails times are no longer stored in hours, please use your own
+	 *             config setting instead.
+	 */
+	@Deprecated(since = "0.103.3.2")
 	public static int getJailedPOWJailHours() {
 		return getInt(ConfigNodes.JAIL_POW_JAIL_HOURS);
 	}

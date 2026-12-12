@@ -3367,7 +3367,8 @@ public enum ConfigNodes {
 			"jail.pow_jail_hours",
 			"5",
 			"",
-			"# How many hours an attacking enemy will be jailed for."),
+			"# How many hours an attacking enemy will be jailed for. This setting is not used in Towny.",
+			"# EventWar did use this setting but it has moved to the warconfig.yml as of EventWar version 0.0.181."),
 	JAIL_MAX_JAIL_HOURS(
 			"jail.maximum_jail_hours",
 			"5",
