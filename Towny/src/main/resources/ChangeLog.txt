@@ -11154,3 +11154,24 @@ c
   - Bump version for Release.
 0.103.3.1:
   - API: Add the ability for ProtectionRegenTasks to have a custom start delay.
+  - Added Map Border Colour to Towns & Nations, courtesy of Goosius with PR #8356.
+  - New Config Option: town.default_map_border_color
+    - Default: ""
+    - When set, all new Towns will have their map border color set to this color. You must use a colour listed
+      in the global_town_settings.allowed_map_colors setting below, ie aqua, azure, etc.
+  - New Config Option:nation.default_map_border_color
+    - Default: ""
+    - When set, all new Nations will have their map border color set to this color. You must use a colour listed
+      in the global_nation_settings.allowed_map_colors setting below, ie aqua, azure, etc.
+  - New Command: /t set mapbordercolor
+    - Sets the border colour for the town, shown in mapping plugins.
+  - New Command: /n set mapbordercolor
+    - Sets the border colour for the nation, shown in mapping plugins.
+  - Fix chunk notification task edge case, courtesy of Warriorrr with PR #8359.
+  - Fix invitation titles not having coloring parsed, courtesy of Warriorrr with PR #8360.
+  - Fix "You need x to pay" messages not having formatted balances, courtesy of Warriorrr with PR #8362.
+  - Prevent using /n leave if the town is a capital and changing capitals costs money, courtesy of Veyronity with PR #8363.
+  - Fix old and new residents being identical for PlotClaimEvent and PlotUnclaimEvent, courtesy of SulkyWhale with PR #8361.
+  - Bump org.apache.maven:apache-maven from 3.10.0 to 3.10.2.
+  - Bump org.mockito:mockito-core from 5.24.0 to 5.25.0.
+  - Bump net.milkbowl.vault:VaultUnlockedAPI from 2.15 to 2.20.
