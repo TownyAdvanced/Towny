@@ -281,18 +281,33 @@ public class TownyRegenAPI {
 	/*
 	 * Protection Regen follows
 	 */
-	
+
 	/**
 	 * Called from various explosion listeners.
 	 * 
-	 * @param block - {@link Block} which is being exploded.
-	 * @param count - int for setting the delay to do one block at a time.
-	 * @param world - {@link TownyWorld} for where the regen is being triggered.
-	 * @param event - The Bukkit Event causing this explosion.
+	 * @param block {@link Block} which is being exploded.
+	 * @param count int for setting the delay to do one block at a time.
+	 * @param world {@link TownyWorld} for where the regen is being triggered.
+	 * @param event The Bukkit Event causing this explosion.
 	 * 
 	 * @return true if the protectiontask was begun successfully. 
 	 */
 	public static boolean beginProtectionRegenTask(Block block, int count, TownyWorld world, Event event) {
+		return beginProtectionRegenTask(block, count, Math.toIntExact(world.getPlotManagementWildRevertDelay()), world, event);
+	}
+
+	/**
+	 * Creates a regeneration task with a configurable initial delay.
+	 * 
+	 * @param block {@link Block} which is being exploded.
+	 * @param count int for setting the additional delay to do one block at a time.
+	 * @param delay int for setting the delay before the block repears.
+	 * @param world {@link TownyWorld} for where the regen is being triggered.
+	 * @param event The Bukkit Event causing this explosion.
+	 * 
+	 * @return true if the protectiontask was begun successfully. 
+	 */
+	public static boolean beginProtectionRegenTask(Block block, int count, int delay, TownyWorld world, Event event) {
 		// Don't interfere with an existing regen task
 		if (!hasProtectionRegenTask(new BlockLocation(block.getLocation()))) {
 			// Piston extensions which are broken by explosions ahead of the base block
@@ -302,7 +317,7 @@ public class TownyRegenAPI {
 				block = block.getRelative(blockData.getFacing().getOppositeFace());
 			}
 			ProtectionRegenTask task = new ProtectionRegenTask(Towny.getPlugin(), block);
-			task.setTask(Towny.getPlugin().getScheduler().runLater(block.getLocation(), task, (world.getPlotManagementWildRevertDelay() + count) * 20));
+			task.setTask(Towny.getPlugin().getScheduler().runLater(block.getLocation(), task, (delay + count) * 20));
 			addProtectionRegenTask(task);
 
 			// If this was a TownyExplodingBlocksEvent we want to get the bukkit event from it first.

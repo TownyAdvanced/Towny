@@ -11152,3 +11152,5 @@ c
     - An event thrown to mark a town being removed from a nation due to range/proximity tests.
 0.103.3.0:
   - Bump version for Release.
+0.103.3.1:
+  - API: Add the ability for ProtectionRegenTasks to have a custom start delay.
