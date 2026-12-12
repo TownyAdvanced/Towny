@@ -32,7 +32,7 @@ If you do not agree with the terms of our license, do not contribute to the Town
 4. Do not make unnecessary changes.[^changes]
    - All IDEs are different, we do this to keep consistency in the codebase.
    - This keeps code differences in GitHub clean and simple.
-5. Do not use NMS (`net.minecraft.server`)[^nms], or reflection. We aim at only using the Spigot API.
+5. Do not use NMS (`net.minecraft.server`)[^nms], or reflection. We aim at only using the Paper API.
 6. Do not directly interact with the Minecraft protocol.
    - This includes the usage of ProtocolLib or Netty.
 
