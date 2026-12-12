@@ -3,9 +3,12 @@ package com.palmergames.bukkit.util;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.palmergames.bukkit.towny.utils.MinecraftVersion;
 import com.palmergames.bukkit.towny.utils.TownyComponents;
+
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
+
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.BookMeta;
@@ -120,24 +123,23 @@ public class BookFactory {
 	}
 
 	/**
-	 * A method to feed raw text out of which lines for pages and then pages are
-	 * made.
+	 * Builds a list of pages from the given raw text.
 	 * 
-	 * @param rawText
-	 * @return pages as a List of Strings.
+	 * @param rawText the raw text to be split into pages
+	 * @return a list of Components, each representing a page in the book
 	 */
 	private static List<Component> getPages(String rawText) {
 		// Adding an empty line to take the place of the lines[0] which we will be skipping later on.
 		rawText = "\n" + rawText; 
 		List<Component> pages = new ArrayList<>();
 		List<Component> lines = getLines(rawText);
-		TextComponent.Builder pageText = Component.text();
+		ComponentWrapper pageText = new ComponentWrapper();
 		for (int i = 1; i < lines.size(); i++) {
 			pageText.append(lines.get(i));
 			// Dump every 14 lines into the pages Array (a MC book page can hold 14 lines.)
 			if (i != 1 && i % 14 == 0) {
 				pages.add(pageText.build());
-				pageText = Component.text();
+				pageText = new ComponentWrapper();
 			}
 		}
 
@@ -146,5 +148,37 @@ public class BookFactory {
 			pages.add(finalPage);
 
 		return pages;
+	}
+	/**
+	 * A wrapper for handling Component creation in a version-compatible way.
+	 */
+	private static class ComponentWrapper {
+		private final Component component;
+		private final TextComponent.Builder builder;
+		public ComponentWrapper() {
+			if (MinecraftVersion.CURRENT_VERSION.isNewerThanOrEquals(MinecraftVersion.MINECRAFT_26_2)) {
+				this.component = null;
+				this.builder = Component.text();
+			} else {
+				this.component = Component.empty();
+				this.builder = null;
+			}
+		}
+		public void append(Component component) {
+			if (this.component != null) {
+				this.component.append(component);
+			} else if (this.builder != null) {
+				this.builder.append(component);
+			}
+		}
+		public Component build() {
+			if (this.component != null) {
+				return this.component;
+			} else if (this.builder != null) {
+				return this.builder.build();
+			} else {
+				throw new IllegalStateException("Both component and builder are null"); // This should never happen
+			}
+		}
 	}
 }
