@@ -5,10 +5,8 @@ import java.util.List;
 
 import com.palmergames.bukkit.towny.utils.MinecraftVersion;
 import com.palmergames.bukkit.towny.utils.TownyComponents;
-
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
-
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.BookMeta;
@@ -149,12 +147,14 @@ public class BookFactory {
 
 		return pages;
 	}
+
 	/**
 	 * A wrapper for handling Component creation in a version-compatible way.
 	 */
 	private static class ComponentWrapper {
 		private final Component component;
 		private final TextComponent.Builder builder;
+
 		public ComponentWrapper() {
 			if (MinecraftVersion.CURRENT_VERSION.isNewerThanOrEquals(MinecraftVersion.MINECRAFT_26_2)) {
 				this.component = null;
@@ -164,6 +164,7 @@ public class BookFactory {
 				this.builder = null;
 			}
 		}
+
 		public void append(Component component) {
 			if (this.component != null) {
 				this.component.append(component);
@@ -171,6 +172,7 @@ public class BookFactory {
 				this.builder.append(component);
 			}
 		}
+
 		public Component build() {
 			if (this.component != null) {
 				return this.component;
