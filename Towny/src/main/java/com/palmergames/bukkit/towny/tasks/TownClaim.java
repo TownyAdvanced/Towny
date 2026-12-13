@@ -5,6 +5,7 @@ import com.palmergames.bukkit.towny.TownyEconomyHandler;
 import com.palmergames.bukkit.towny.TownyMessaging;
 import com.palmergames.bukkit.towny.TownySettings;
 import com.palmergames.bukkit.towny.TownyUniverse;
+import com.palmergames.bukkit.towny.command.BaseCommand;
 import com.palmergames.bukkit.towny.confirmations.Confirmation;
 import com.palmergames.bukkit.towny.event.TownClaimEvent;
 import com.palmergames.bukkit.towny.event.town.TownPreUnclaimEvent;
@@ -18,6 +19,7 @@ import com.palmergames.bukkit.towny.object.Translation;
 import com.palmergames.bukkit.towny.object.WorldCoord;
 import com.palmergames.bukkit.towny.regen.PlotBlockData;
 import com.palmergames.bukkit.towny.regen.TownyRegenAPI;
+import com.palmergames.bukkit.towny.command.commandtrackers.RunnableTracker;
 import com.palmergames.bukkit.util.BukkitTools;
 import com.palmergames.util.TimeMgmt;
 
@@ -139,7 +141,7 @@ public class TownClaim implements Runnable {
 
 		// Handle refund-for-unclaiming rules.
 		if (!claim && selection.size() > 0 && runningRefund != 0.0)
-			TownyEconomyHandler.economyExecutor().execute(() -> refundForUnclaim(runningRefund, selection.size()));
+			BaseCommand.economyCommandResult(player, () -> refundForUnclaim(runningRefund, selection.size()));
 	}
 
 	private void runUnclaimAll() {
@@ -160,7 +162,7 @@ public class TownClaim implements Runnable {
 			// Handle refund-for-unclaiming rules, the townUnclaimAll will throw an
 			// exception if the Town is not able to afford its refund costs.
 			if (TownyEconomyHandler.isActive() && runningRefund != 0.0)
-				TownyEconomyHandler.economyExecutor().execute(() -> refundForUnclaim(runningRefund, town.getTownBlocks().size() - 1));
+				BaseCommand.economyCommandResult(player, () -> refundForUnclaim(runningRefund, town.getTownBlocks().size() - 1));
 
 			successfulRun = true;
 			TownyMessaging.sendMsg(player, Translatable.of("msg_you_have_unclaimed_everything_but_your_homeblock"));
