@@ -112,6 +112,8 @@ town_set_help_8: "设置你的城镇的名称。"
 town_set_help_9: "设置你的城镇的简称。"
 town_set_help_10: "设置一位居民的头衔或后缀。"
 town_set_help_11: "设置从每位居民征收的最高金额（按百分比）。"
+town_set_help_12: "设置地图插件中的地图颜色。"
+town_set_help_13: "设置地图插件中的地图边界颜色。"
 town_jail_help_0: "列出城镇的监狱。"
 town_jail_help_1: "在主监狱中将一名居民监禁。"
 town_jail_help_2: "在规定的时间内，在主监狱中将一名居民监禁。"
@@ -173,6 +175,7 @@ nation_set_help_7: "设置国家公告栏信息。"
 nation_set_help_8: "设置国家传送点。"
 nation_set_help_9: "设置使用/n spawn的费用。"
 nation_set_help_10: "设置地图插件中的地图颜色"
+nation_set_help_11: "设置地图插件中的地图边界颜色。"
 nation_toggle_help_0: "切换国家的和平状态"
 nation_toggle_help_1: "切换国家“公开”的状态，允许不是居民的玩家使用/n spawn。"
 nation_toggle_help_2: "切换国家的开放状态，允许没有被邀请的城镇加入。"
@@ -200,10 +203,10 @@ res_10: "查看/res jail ?以获得帮助。"
 res_11: "查看/res toggle ?以获得帮助。"
 res_12: "查看/res set ?以获得帮助。"
 res_13: "传送到你的城镇或你的床。"
-res_toggle_help_0: "切换你区块的PvP状态。"
-res_toggle_help_1: "切换你区块的火焰蔓延状态。"
-res_toggle_help_2: "切换你区块的生物生成状态。"
-res_toggle_help_3: "切换你区块的爆炸状态。"
+res_toggle_help_0: "切换你的地皮的PvP状态。"
+res_toggle_help_1: "切换你的地皮的火焰蔓延状态。"
+res_toggle_help_2: "切换你的地皮的生物生成状态。"
+res_toggle_help_3: "切换你的地皮的爆炸状态。"
 res_toggle_help_4: "切换能否查看地皮边界。"
 res_toggle_help_5: "切换是否显示恒定地皮边界。"
 res_toggle_help_6: "切换能否查看城镇边界。"
@@ -1210,6 +1213,7 @@ msg_cache_block_error_plot_outsiders: '外来者'
 msg_cache_block_error_plot_town_members: '城镇居民'
 msg_err_invalid_nation_map_color: '<red>未知的地图颜色。 可用颜色为%s。'
 msg_nation_map_color_changed: '<aqua>国家地图颜色已更改为%s。'
+msg_nation_map_border_color_changed: '<aqua>国家地图颜色已更改为%s。'
 msg_err_unable_to_add_more_residents_without_nation: '在加入其他国家或建国前，你的城镇无法邀请多于%s位居民。'
 msg_the_following_towns_were_deleted_for_having_0_claims: '城镇%s已被删除，因为这些城镇没有声明任何地皮。'
 msg_spawn_warn: '传送价格为%s。 你确认继续传送? 提示: 加上 -ignore 跳过确认传送。'
@@ -1478,7 +1482,7 @@ msg_overrides_added: '<aqua>添加了覆盖在%s上的默认权限。'
 msg_no_overrides_set: '<aqua>%s并未在%s上被覆盖过设置。'
 msg_overrides_already_set: '<aqua>%s已在%s上有覆盖设置。'
 msg_cache_block_err: '<red>你没有权限在这里%s。'
-msg_err_plot_belongs_to_group: '<red>这片地皮属于一个地皮组，请使用%s。'
+msg_err_plot_belongs_to_group: '<red>地皮属于一个地皮组，请使用 %s。'
 plotgroup_sing: '地皮组'
 msg_err_ally_limit_reached: '你的盟友太多了，因此你无法接受新的邀请。'
 msg_err_ally_limit_reached_cannot_accept: '国家%s的盟友数量已经达到了上限，无法接受新的邀请。'
@@ -1513,6 +1517,7 @@ msg_err_must_be_greater_than_or_equal_to: '数量必须大于或等于%s'
 msg_err_must_be_less_than_or_equal_to: '数量必须小于或等于%s'
 err_invalid_yaml: '加载错误：加载文件%s失败，请检查其yaml语法是否正确。'
 msg_town_map_color_changed: '<aqua>城镇在地图上的颜色已更改为%s。'
+msg_town_map_border_color_changed: '<aqua>城镇地图边界颜色已更改为%s。'
 msg_err_this_townblock_doesnt_match_the_groups_type: '无法添加城镇区块至组内，因为它不是类型：%s'
 status_title_nopvp: '<green>（无PVP）'
 msg_err_resident_cannot_be_jailed_because_they_are_outlawed_there: '你不能监禁你的居民，因为其目前处于一个被宣布为被放逐者的地方。'
@@ -2140,3 +2145,4 @@ msg_jail_bossbar_duration_bail: '%s你被监禁在 <red>%s</red> <gray>|</gray> 
 msg_err_you_cannot_trust_more_residents: "你不能信任%s个以上的居民。"
 msg_new_town_can_join_nations: "<green>你的新城镇可以加入以下位于其加入范围内的国家：<aqua>%s"
 msg_new_town_can_join_nations_line: "%s (加成：%d)"
+msg_leader_abandon: "国家领导者不得抛弃他们的人民。如果你执意如此，请使用 /n set capital 来选择一个新的领导者，或用 /n delete 删除你的国家"
