@@ -991,7 +991,7 @@ msg_err_unable_to_use_bank_outside_bank_plot: '你不能在银行（bank）或�
 msg_err_nation_spawn_forbidden: '<red>国家传送已关闭。'
 msg_err_nation_spawn_forbidden_war: '<red>国家传送点只在战争时开放。'
 msg_err_nation_spawn_forbidden_peace: '<red>战争期间禁止国家传送。'
-msg_err_nation_spawn_ally_forbidden: '<red>国家禁止向盟国传送游行。'
+msg_err_nation_spawn_ally_forbidden: '<red>国家禁止向盟国传送。'
 msg_err_nation_spawn_nation_forbidden_war: '<red>战争期间，只允许传送到其他盟国。'
 msg_err_nation_spawn_nation_forbidden_peace: '<red>战争期间禁止传送到其他盟国。'
 msg_err_public_nation_spawn_forbidden: '<red>禁止公开传送至其他国家。'
