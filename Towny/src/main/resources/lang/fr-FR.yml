@@ -2,6 +2,35 @@
 language: french
 author: Noiknez,TheCalypso,Cidalex,Mitsu,ARNPIK,Dzious,PainOchoco
 website: 'https://townyadvanced.github.io/'
+#A note on editing this file.
+#----------------------------
+#Do not alter this file if it is in the reference folder.
+#Before you edit this file, read about how Towny handles
+#language files:
+#https://github.com/TownyAdvanced/Towny/wiki/How-Towny-Works#multi-language.
+#A note on text formatting (how Towny status_title_pvpinserts words.)
+#----------------------------------------------------
+#You MUST retain spacing in the texts.
+#If a text begins or ends with a space, it must remain that
+#way.
+#%s = data to be supplied by the plugin.
+#If you find that a line has multiple %s variables which would
+#be in a different order in your language, you can change them
+#to %1$s, %2$s, %4$s, %3$s to change their order. ie: %4$s
+#will always use the 4th variable, no matter where it is
+#placed on the line.
+#A note on text colouring and formatting.
+#----------------------------------------
+#Black = <black>, Navy = <dark_blue>, Green = <dark_green>, Blue = <dark_aqua>, Red = <dark_red>
+#Purple = <dark_purple>, Gold = <gold>, LightGray = <gray>, Gray = <dark_gray>
+#DarkPurple = <blue>, LightGreen = <green>, LightBlue = <aqua>
+#Rose = <red>, LightPurple = <light_purple>, Yellow = <yellow>, White = <white>
+#This language file also supports using MiniMessage for colours
+#and formatting. Learn about MiniMessage formatting here:
+#https://docs.adventure.kyori.net/minimessage/format.html
+default_towny_prefix: '<gold>[Towny] <aqua>'
+default_town_prefix: '<gold>[%s] <aqua>'
+default_nation_prefix: '<gold>[%s] <gold>'
 unclaimed_plot_name: 'Non possédé'
 unclaimed_zone_name: 'Région sauvage'
 ############################################################
@@ -84,6 +113,8 @@ town_set_help_8: "Défini le nom de votre ville."
 town_set_help_9: "Défini le tag de votre ville."
 town_set_help_10: "Défini le titre ou le surnom de votre résident."
 town_set_help_11: "Défini le montant maximal d'argent qu'un pourcentage de taxe peut prendre à un résident."
+town_set_help_12: "Définit la couleur de la ville utilisée par les plugins de carte."
+town_set_help_13: "Définit la couleur de bordure de la ville utilisée par les plugins de carte."
 town_jail_help_0: "Lister les prisons de la ville."
 town_jail_help_1: "Emprisonner un résident dans la prison principale."
 town_jail_help_2: "Emprisonner un résident dans la prison principale pendant les heures spécifiées."
@@ -145,6 +176,7 @@ nation_set_help_7: "Définit le message du tableau de la nation."
 nation_set_help_8: "Définissez le point d'apparition de la nation."
 nation_set_help_9: "Défini le coût pour utiliser /t spawn."
 nation_set_help_10: "Définissez la couleur de la carte utilisée dans les plugins de mappage."
+nation_set_help_11: "Définit la couleur de bordure de la nation utilisée par les plugins de carte."
 nation_toggle_help_0: "Active/désactive le statut pacifique de la nation."
 nation_toggle_help_1: "Active/désactive le statut public, permettant aux non-résidents d'utiliser /n spawn."
 nation_toggle_help_2: "Active/désactive le statut ouvert, permettant aux villes de rejoindre sans invitation."
@@ -190,6 +222,12 @@ res_toggle_help_13: "Définit la possibilité de voir les messages-titres quand 
 res_toggle_help_14: "Définit la possibilité de ne plus revendiquer le terrain quand tu marches."
 res_toggle_help_15: "Définit la possibilité d'utiliser l'outil d'info pour apprendre les blocs et les entités autorisées."
 res_toggle_help_16: "Définit la possibilité de désactiver tes privilèges administrateur."
+res_toggle_help_17: "Active/désactive le refus automatique des invitations dans les villes."
+res_toggle_help_18: "Active/désactive l'option permettant d'ignorer les canaux de discussion non sélectionnés."
+res_toggle_help_19: "Active/désactive l'apparition à votre lit plutôt qu'au spawn de votre ville."
+res_toggle_help_20: "Active/désactive l'ajout de parcelles au district que vous avez commencé."
+res_toggle_help_21: "Active/désactive l'affichage des permissions de la parcelle quand vous changez de parcelle."
+res_toggle_help_22: "Active/désactive l'affichage d'informations de débogage destinées aux développeurs."
 res_jail_help_0: "Paye le coût d'incarcération pour sortir de prison."
 res_set_help_0: "Définit la Bio/A Propos des résidents."
 res_set_help_1: "Définit les permissions par défaut des résidents."
@@ -665,6 +703,7 @@ msg_err_not_enough_residents_join_nation: '<aqua>La ville %s n''a pas assez de r
 msg_not_enough_residents_no_longer_capital: '<aqua>La vieille capitale de la nation n''a plus assez de résidents pour être la capitale de la nation. La nouvelle capitale de la nation est %s.'
 msg_town_not_enough_residents_left_nation: '<aqua>La ville %s n''a plus assez de résidents pour être membre d''une nation, et a été retiré de la nation.'
 msg_nation_disbanded_town_not_enough_residents: '<aqua>La ville %s n''a plus assez de résidents pour diriger la nation et la nation est forcée à être dissoute.'
+msg_not_enough_residents_refunded: '<aqua>Vous avez été remboursé de %s, car votre nation a été dissoute faute de résidents suffisants.'
 msg_not_enough_residents_capital: '<aqua>La ville %s n''a pas assez de résidents pour être la capitale de la nation.'
 list_page: '<aqua>Page %s sur %s'
 list_err_not_enough_pages: '<red>Seulement %s pages valides'
@@ -675,6 +714,8 @@ msg_you_have_been_given_rank: 'Vous avez reçu le %s grade de %s.'
 msg_you_have_given_rank: 'Vous avez attribué le %s grade de %s à %s.'
 msg_resident_not_your_town: 'Ce résident n''est pas un membre de la ville !'
 msg_resident_already_has_rank: '%s détient déjà le grade %s.'
+msg_town_or_nation_level_not_high_enough_for_this_rank: "Le niveau de votre %s est insuffisant pour attribuer le rang %s. Niveau de votre %s : %s/%s requis."
+msg_rank_can_only_be_assigned_x_times: "Vous ne pouvez pas attribuer le rang %s à %s : il ne peut être attribué que %s fois, et votre %s l'a déjà utilisé %s fois."
 msg_you_have_had_rank_taken: 'Vous avez été rétrogradé de %s au grade de %s.'
 msg_you_have_taken_rank_from: 'Vous avez supprimé le %s grade de %s de %s.'
 msg_resident_doesnt_have_rank: '%s ne détient pas le grade %s.'
@@ -699,7 +740,11 @@ msg_you_lost_money: 'Vous avez perdu %s en mourant.'
 msg_player_couldnt_pay_player_town_bank_paying_instead: 'Le portefeuille de %s ne pouvait pas donner %s. %s ont été pris de votre banque de ville.'
 msg_err_could_not_take_deathfunds: 'Impossible de prendre des fonds de morts.'
 msg_you_lost_money_dying: 'Vous perdez %s.'
+msg_you_lost_money_dying_with_town_loss: 'Vous avez perdu %s et votre ville a perdu %s.'
+msg_you_lost_money_dying_with_nation_loss: 'Vous avez perdu %s et votre nation a perdu %s.'
+msg_you_lost_money_dying_with_town_and_nation_loss: 'Vous avez perdu %s, votre ville a perdu %s et votre nation a perdu %s.'
 msg_your_town_lost_money_dying: 'Votre ville a perdu %s.'
+msg_your_town_lost_money_dying_and_nation_loss: 'Votre ville a perdu %s et votre nation a perdu %s.'
 msg_your_nation_lost_money_dying: 'Votre nation a perdu %s.'
 msg_err_couldnt_take_deathfunds: 'Impossible de prendre les fonds de morts.'
 msg_err_couldnt_take_town_deathfunds: 'Impossible de prendre les fonds de morts de la ville.'
@@ -721,6 +766,8 @@ msg_you_have_undeclared_an_outlaw: '%s n''est plus un hors-la-loi dans %s.'
 msg_err_player_not_an_outlaw: 'Ce joueur ne figurait pas sur la liste des hors-la-loi.'
 msg_err_outlaw_in_open_town: 'Vous ne pouvez pas rejoindre une ville qui vous a considéré comme un hors-la-loi.'
 msg_you_are_an_outlaw_in_this_town: '<dark_red>Faites attention %s vous considère comme un hors-la-loi, mourir ici pourrait vous envoyer en prison.'
+msg_you_are_an_outlaw_in_this_town_jail_duration: '<dark_red>Les hors-la-loi sont emprisonnés pendant %s.'
+msg_you_are_an_outlaw_in_this_town_bail_amount: 'Votre caution coûterait %s.'
 msg_err_town_not_close_enough_to_nation: 'Le Centre ville de %s n''est pas assez proche du quartier général de votre capitale pour rejoindre votre nation.'
 msg_nation_town_moved_their_homeblock_too_far: 'Le Centre ville de %s a été déplacé trop loin du Centre ville de la capitale de votre nation et a été retiré de votre nation.'
 msg_err_invalid_radius_number: '<red>Valeur de rayon invalide. Utilisez un rayon de %s ou moins.'
@@ -753,6 +800,7 @@ town_invite_help_3: 'Liste de toutes les invitation envoyées'
 town_invite_help_4: 'Liste toutes les invitations que vous avez reçues'
 town_invite_help_5: 'Accepter une demande pour rejoindre une nation'
 town_invite_help_6: 'Rejeter une demande pour rejoindre une nation'
+town_invite_help_7: 'Annule toutes les invitations envoyées par votre ville'
 nation_invite_help_1: 'Inviter une ville dans votre nation'
 nation_invite_help_2: 'Annuler une invitation envoyée à une ville'
 nation_invite_help_3: 'Liste toutes les invitations envoyées aux villes'
@@ -780,6 +828,7 @@ msg_err_nation_sent_too_many_requests: '<aqua>La nation a envoyé trop de demand
 msg_err_nation_has_too_many_requests: '<aqua>La nation %s a trop de demandes, demandez d''en refuser, avant d''inviter à nouveau.'
 player_received_invites: '<aqua>Vous avez reçu %a/%m invitations.'
 town_revoke_invite: '<aqua>La ville %s, a annulé votre invitation pour les rejoindre.'
+town_revoke_invite_successful: '<aqua>Vous avez bien annulé l''invitation à rejoindre votre ville envoyée à %s.'
 town_received_invites: '<aqua>La ville a reçu %a/%m invitations.'
 town_sent_invites: '<aqua>La ville a envoyé %a/%m invitations.'
 nation_revoke_invite: '<aqua>La nation %s, a annulé votre invitation pour les rejoindre.'
@@ -802,6 +851,10 @@ you_have_been_requested_to_ally: 'Vous avez été invité à vous allier à '
 this_message_will_expire: 'Cela expirera automatiquement dans 20 secondes'
 player_sing: 'Joueur'
 nation_zone_this_area_under_protection_of: 'Cette partie de %s est sous la protection de %s'
+nation_zone_conquered_status_denies_use: "Le statut de ville conquise de votre ville vous empêche d'utiliser cette zone de nation."
+nation_zone_conquered_status_denies_use_2: "Vous ne pouvez pas utiliser la zone de nation de cette ville conquise."
+nation_spawn_not_allowed_for_conquered_towns: "Le statut de ville conquise de votre ville vous empêche d'apparaître au spawn de votre nation."
+nation_outpost_not_allowed_for_conquered_towns: "Le statut de ville conquise de votre ville vous empêche de vous téléporter aux avant-postes de votre nation."
 you_have_been_invited_to_join2: 'Vous avez été invité à rejoindre %s'
 you_have_been_requested_to_ally2: 'Vous avez été invité à vous allier à %s'
 town_help_11: 'Créer une nouvelle ville. Utilisez les ''_'' et non les espaces.'
@@ -892,6 +945,7 @@ status_town_nation: 'Nation:'
 status_town_reslist_overlength: 'et plus...'
 status_nation_king: 'Dirigeant:'
 status_nation_tax: 'Taxe nationale:'
+status_nation_conquered_tax: 'Taxe de conquête :'
 status_nation_towns: 'Villes'
 status_nation_allies: 'Alliés'
 status_nation_enemies: 'Ennemis'
@@ -911,6 +965,11 @@ status_res_taxexempt: 'Le staff est exempté de payer les taxes de ville.'
 status_res_tax: 'Taxe de la ville :'
 status_res_plottax: 'Taxes totales des parcelles:'
 status_res_totaltax: 'Total des taxes à payer:'
+status_townblock_plottax: 'Taxe de parcelle : '
+status_townblock_untaxed: 'Non taxée'
+status_townblock_max_and_minjoindays: 'Il faut être membre de la ville depuis %s à %s jours pour acheter cette parcelle.'
+status_townblock_minjoindays: 'Il faut être membre de la ville depuis plus de %s jours pour acheter cette parcelle.'
+status_townblock_maxjoindays: 'Il faut être membre de la ville depuis moins de %s jours pour acheter cette parcelle.'
 msg_err_unable_to_use_bank_outside_nation_capital: 'Vous ne pouvez pas utiliser votre banque de nation en dehors de la capitale de votre nation.'
 msg_err_unable_to_use_bank_outside_your_town: 'Vous ne pouvez pas utiliser votre banque de ville en dehors de votre ville.'
 msg_time_until_a_new_day: 'Temps jusqu''au nouveau jour: '
@@ -932,6 +991,7 @@ msg_err_nation_not_public: '<red>Cette nation n''est pas publique.'
 msg_nation_toggle_public: '<green>La nation a changé son statut à publique avec succès.'
 status_yes: '<green>OUI'
 status_no: '<red>NON'
+msg_err_unable_to_use_bank_outside_bank_plot: 'Vous ne pouvez pas utiliser cette commande hors d''une parcelle banque ou du homeblock. Les parcelles banque se créent avec /plot set bank.'
 msg_err_nation_spawn_forbidden: '<red>Le voyage vers le spawn de la nation est interdit.'
 msg_err_nation_spawn_forbidden_war: '<red>Le voyage vers le spawn de la ville est autorisé que pendant la guerre.'
 msg_err_nation_spawn_forbidden_peace: '<red>Le voyage vers le spawn de la ville est autorisé en paix.'
@@ -942,6 +1002,7 @@ msg_err_public_nation_spawn_forbidden: '<red>Les voyages publics de spawn vers d
 msg_err_public_nation_spawn_forbidden_war: '<red>Le voyage vers le spawn de la ville est autorisé que durant la guerre.'
 msg_err_public_nation_spawn_forbidden_peace: '<red>Le spawn de nation vers une autre ville et interdit durant la guerrer.'
 msg_spawn_cost_set_to: '<aqua>%s a défini le prix du spawn à /%s pour spawn %s'
+msg_spawn_fail_safe_teleport: '<red>Téléportation impossible : l''emplacement n''est pas sûr. Demandez au maire de votre ville de changer le point de téléportation.'
 msg_err_cannot_set_spawn_cost_more_than: '<red>Vous ne pouvez pas mettre ce prix, le maximum étant %s'
 msg_err_ally_isnt_public: '<red>Votre allié, %s, n''a pas de spawn public. Téléportation refusée.'
 msg_nation_changed_public: '<red>La nation est désormais publique %s.'
@@ -976,6 +1037,18 @@ msg_process_claim: 'Annexion des parcelles en cour...'
 msg_process_unclaim: 'Abandon des parcelles en cours...'
 msg_total_townblocks: 'Total des parcelles: '
 friend_list: 'Liste des amis'
+#The following formatting lists apply to friends lists on the /res screen; townranks lists on the /town screen;
+#nationranks lists on the /nation screen; and probably more lists of residents.
+#First colour applied to Resident lists, ex: on /res, the friend list's Friends section.
+res_format_list_1: '<dark_green>'
+#Second colour applied to Resident lists, ex: on /res, the friend list's [1] section.
+res_format_list_2: '<green>'
+#Third colour applied to Resident lists, ex: on /res, the friend list's list of friends' names section.
+res_format_list_3: '<white>'
+townboard_message_colour_1: '<gold>'
+townboard_message_colour_2: '<yellow>'
+nationboard_message_colour_1: '<gold>'
+nationboard_message_colour_2: '<yellow>'
 not_registered: 'Non enregistré.'
 msg_error_missing_comparator: '<aqua>Spécifiez ce que vous voulez comparer.'
 msg_error_invalid_comparator: '<aqua>comparateur invalide.'
@@ -1055,6 +1128,12 @@ msg_err_key_cannot_be_deleted: 'La clé ne peut pas être supprimée car elle n'
 msg_err_this_town_doesnt_have_any_associated_metadata: 'Cette ville n''a pas de métadonnées associées.'
 msg_err_key_x_is_not_part_of_this_town: 'La clé %s ne fait pas parti de cette ville, si possible veuillez l''ajouter.'
 msg_custom_data_was_successfully_added_to_town: 'Les données customisées ont bien été ajoutées à la ville!'
+msg_err_this_resident_doesnt_have_any_associated_metadata: 'Ce résident n''a aucune métadonnée associée.'
+msg_err_key_x_is_not_part_of_this_resident: 'La clé %s n''appartient pas à ce résident ; ajoutez-la si possible.'
+msg_custom_data_was_successfully_added_to_resident: 'Les données personnalisées ont bien été ajoutées au résident !'
+msg_err_this_nation_doesnt_have_any_associated_metadata: 'Cette nation n''a aucune métadonnée associée.'
+msg_err_key_x_is_not_part_of_this_nation: 'La clé %s n''appartient pas à cette nation ; ajoutez-la si possible.'
+msg_custom_data_was_successfully_added_to_nation: 'Les données personnalisées ont bien été ajoutées à la nation !'
 msg_error_too_many_pages: 'Trop de pages.'
 msg_err_location_is_not_within_a_town: 'Cet emplacement n''est pas dans une ville.'
 msg_err_location_is_not_within_a_jail_plot: 'Cet emplacement n''est pas dans une prison.'
@@ -1097,6 +1176,8 @@ msg_err_plot_not_associated_with_a_group: 'Cette parcelle n''est pas associée �
 msg_plot_was_removed_from_group_x: 'La parcelle <blue>(%s,%s) <dark_green>a été enlevé du groupe %s'
 msg_plot_renamed_from_x_to_y: 'Parcelle %s a été renommé %s.'
 msg_err_plot_group_specify_price: 'Veuillez spécifier le prix, ex: /plot group fs [prix]'
+msg_player_put_group_up_for_sale_amount: '%s a mis le groupe %s en vente pour %s !'
+msg_player_put_group_up_for_sale: '%s a mis le groupe %s en vente !'
 msg_err_could_not_set_group_type: 'Impossible de mettre le type de groupe - '
 msg_set_group_type_to_x: 'Changé le type de groupe de parcelle en %s'
 msg_player_successfully_bought_group_x: '%s a acheté avec succès le groupe de parcelles %s'
@@ -1115,7 +1196,10 @@ msg_err_you_aren't currently jailed: 'Vous n''êtes actuellement pas emprisonné
 msg_err_you_are_not_allowed_to_create_the_other_side_of_this_portal: 'Vous n''êtes pas autorisé à créer l''autre côté de ce portail à cet emplacement.'
 msg_already_ally: 'Votre nation est déjà alliée à %s.'
 msg_you: 'Vous'
+msg_click_town_info: '<green>Cliquez pour voir la fiche de la ville.'
+msg_click_nation_info: '<green>Cliquez pour voir la fiche de la nation.'
 msg_click_spawn: '<green>Cliquer pour être téléporté à: <yellow>%s'
+msg_click_spawn_brief: '<green>[Spawn]'
 msg_spawn_cost: '<green>Coût de téléportation: <yellow>%s'
 msg_reload_error: 'Une erreur s''est produite lors du rechargement de Towny.'
 msg_reloaded_config: '<dark_green>La configuration a été rechargée avec succès.'
@@ -1130,17 +1214,21 @@ msg_cache_block_error_plot_outsiders: 'étrangers'
 msg_cache_block_error_plot_town_members: 'membres de la ville'
 msg_err_invalid_nation_map_color: '<red>Couleur de carte inconnue. Les couleurs autorisées sont: %s.'
 msg_nation_map_color_changed: '<aqua>La couleur de la nation sur la carte a été changée à %s.'
+msg_nation_map_border_color_changed: '<aqua>La couleur de bordure de la nation sur la carte a été changée en %s.'
 msg_err_unable_to_add_more_residents_without_nation: 'Votre ville ne peut pas inviter plus de %s résidents sans avoir rejoint ou créée une nation.'
 msg_the_following_towns_were_deleted_for_having_0_claims: 'Les villes suivantes n''avaient pas de blocs de ville et ont été supprimées: %s'
 msg_spawn_warn: 'Coût de téléportation: %s. Continuer ? Astuce: ajoutez -ignore pour éviter ces confirmations.'
 msg_confirm_purchase: 'Faire cela coûtera %s. Continuer ?'
 msg_warn_the_following_towns_will_be_removed_from_your_nation: 'Vu qu''elles ne seront pas assez proches de la nouvelle capitale, les villes suivantes seront retirées de votre nation: %s. Voulez-vous continuer ?'
 msg_ta_deposit_all_success: '%s ont été déposés avec succès dans toutes les banques des nations et villes.'
+msg_ta_deposit_all_towns_success: '%s a bien été déposé dans la banque de toutes les villes.'
+msg_ta_deposit_all_nations_success: '%s a bien été déposé dans la banque de toutes les nations.'
 bonus_townblocks: 'bonus de blocs de ville'
 nomad_sing: 'Nomade'
 msg_new_town_advice: 'Félicitations, vous venez de fonder votre ville. Celle-ci va devoir payer un coût d''entretien quotidien de %s. Vous pouvez déposer de l''argent dans la banque de votre ville en utilisant /town deposit <montant>. Sans argent pour payer ce coût d''entretien, la ville sera supprimée. Vous pouvez voir ces coûts à tout moment en utilisant /towny prices. Prochain paiement dans %s.'
 msg_err_teleport_cancelled_damage: 'Vous avez reçu ou infligé des dégâts, la téléportation a été annulée.'
 invitation_prefix: "<dark_gray>[<gray>Demande<dark_gray>] <blue>"
+confirmation_prefix: "<dark_gray>[<gray>Confirmation<dark_gray>] <blue>"
 this_message_will_expire2: '<blue>Ceci expirera automatiquement dans %s secondes'
 msg_hover_next_page: 'Page Suivante'
 msg_hover_previous_page: 'Page Précédente'
@@ -1200,6 +1288,7 @@ msg_warning_your_town_is_ruined_for_x_more_hours: '<red>Votre ville est en ruine
 msg_time_remaining_before_full_removal: 'Temps restant avant la suppression complète : %d heures.'
 msg_time_until_reclaim_available: 'Temps jusqu''à ce que la récupération soit disponible: %d heures.'
 msg_reclaim_available: 'Récupération disponible.'
+msg_ruined_town_being_deleted: "%s était en ruine depuis %s heures et va être supprimée."
 msg_changed_peaceful: '<red>La neutralité / pacificité de la ville est maintenant %s.'
 msg_err_town_unclaim_canceled: '<red>Désannexion annulée. Vous ne pouvez pas désannexer cette zone pour le moment.'
 msg_comptype_residents: 'Nombre de résidents'
@@ -1225,9 +1314,11 @@ towny_prices_overclaimed_upkeep: '<yellow>[Taxe Sur-annexion] <dark_green>Town: 
 towny_prices_claiming_townblock: '<yellow>[Annexion] <dark_green>Bloc de ville: <green>%s'
 towny_prices_claiming_townblock_increase: ' <dark_gray>| <dark_green>Augmentation par bloc de ville: <green>+%s'
 towny_prices_claiming_outposts: '<yellow>[Annexion] <dark_green>Avant-postes: <green>%s'
+towny_prices_outposts_upkeept: '<gray>Les avant-postes ont un coût d''entretien supplémentaire, par jour et par avant-poste : <green>%s'
 towny_prices_upkeep_based_on: '<gray>Taxe journalière des villes est basée sur le <green>%s'
 towny_prices_upkeep_num_plots: 'nombre de parcelles.'
 towny_prices_upkeep_town_level: 'niveau de ville (num résidents.)'
+towny_prices_overclaimed_based_on: '<gray>L''entretien des parcelles en surplus est calculé selon <green> %s %s'
 towny_prices_overclaimed_num_plots: 'le nombre de parcelles sur-annexées *'
 towny_prices_overclaimed_flat_cost: 'un coût fixe de'
 towny_prices_townname: '<red>Ville: <aqua>%s'
@@ -1237,12 +1328,17 @@ towny_prices_taxes_plot: '<red>    [Taxes]    <dark_green>Résident: <green>%s <
 towny_prices_taxes_shop: '<red>            <dark_green>Boutique: <green>%s <dark_gray>| <dark_green>Embassade: <green>%s'
 towny_prices_town_neutral_tax: '<dark_green>Paix: <green>%s'
 towny_prices_plots: '<red>    [Annexion de Parcelles]'
+towny_prices_type_single: '            <dark_green>%s : <green>%s'
+towny_prices_type_double: '            <dark_green>%s : <green>%s <dark_gray>| <dark_green>%s : <green>%s'
 towny_prices_nationname: '<red>Nation : <gold>%s'
 towny_prices_nation_tax: '<red>    [Taxes] <dark_green>Ville: <green>%s <dark_gray>| <dark_green>Paix: <green>%s'
 msg_town_destroyed_by_nation_tax: '<aqua>La ville conquise %s n''a pas pu payer la taxe nationale et est tombée.'
 msg_town_destroyed_by_nation_tax_multiple: '<aqua>Les villes conquises suivantes ne pouvaient pas payer la taxe nationale et sont tombées: '
 msg_your_town_was_exempt_from_the_nation_tax: '<aqua>Votre ville était dispensée de la taxe nationale.'
+#The Build = ---- Destroy = ---- seen in the status screen.
+status_perm_line_format: '<green>%s=<gray>'
 msg_comptype_ruined: 'Statut en Ruine'
+msg_comptype_forsale: 'Statut de vente'
 msg_comptype_bankrupt: 'Statut en Banqueroute'
 msg_ruined: '<red>(Ruiné)'
 msg_bankrupt: '<red>(Banqueroute)'
@@ -1270,6 +1366,7 @@ msg_town_merge_err_not_enough_money: '<red>Échec de la fusion: pas assez d''arg
 msg_town_merge_err_too_many_purchased_townblocks: '<red>Échec de la fusion: trop de blocs de ville achetés (%d)'
 msg_town_merge_warning: '<red>Attention: si elle est acceptée, la fusion avec %s coûtera %s.'
 msg_town_merge_debt_warning: '<red>Attention: %s est actuellement endetté, vous devrez payer sa dette si accepté.'
+msg_town_merge_cost_breakdown: '<aqua>Détail du coût : coût de base : %s, coût des parcelles : %s, coût de la faillite : %s, coût des parcelles bonus : %s'
 msg_town_merge_failed: '<red>La fusion a échoué.'
 msg_town_merge_cancelled: '<red>La fusion est annulée'
 msg_town_merge_success: '<aqua>La ville de %s, appartenant à %s, a fusionné avec succès dans la ville de %s.'
@@ -1296,6 +1393,7 @@ msg_plot_perm_claimed_at: 'Annexé:'
 msg_wilderness_use_x_in_all_worlds: '%s est utilisé(e) dans le nature au sein de tout les mondes.'
 msg_regenerations_use_x_in_all_worlds: 'La régénération est %s dans tout les mondes.'
 msg_command_outsider_blocked: 'Vous ne pouvez pas exécuter cette commande car vous ne résider pas dans %s.'
+msg_jailed_for_x_duration: ' pendant %s.'
 msg_err_this_jail_has_no_cells: 'Cette prison n''a pas de cellule.'
 msg_err_no_cell_found_at_this_location: 'Aucune cellule de prison trouvée à cet endroit.'
 msg_jail_cell_set: 'Cellule de prison définie.'
@@ -1312,6 +1410,7 @@ msg_you_have_paid_bail: 'Vous avez payé la caution.'
 msg_you_have_been_freed_via_jailbreak: 'Il y a eu une évasion, vous êtes libre!'
 msg_you_have_served_your_sentence_and_are_free: 'Vous avez purgé votre peine de prison et êtes libre.'
 msg_x_has_served_their_sentence_and_is_free: '%s a purgé sa peine de prison et est libre.'
+msg_you've_been_jailed_for_x_duration: 'Vous avez été emprisonné pour %s.'
 msg_you_are_being_sent_to_jail: 'Vous êtes envoyé en prison.'
 msg_err_you_cannot_remove_the_last_cell: 'Vous ne pouvez pas retirer la dernière cellule de cette prison, tant qu''une autre cellule n''est pas ajoutée'
 msg_do_not_log_out_while_waiting_to_be_teleported: 'Ne déconnectez pas avant d''être téléporté en prison, si vous ne voulez pas mourir.'
@@ -1321,12 +1420,15 @@ msg_resident_has_not_played_long_enough_to_be_jailed: '%s n''a pas joué assez l
 msg_town_not_peaceful: '<aqua>La nation n’avait pas les moyens de garder son état pacifique.'
 msg_town_already_peaceful: '&Town is already peaceful.'
 msg_town_already_not_peaceful: '&Town is already not peaceful.'
+msg_town_cant_peaceful: '<aqua>La ville n''a pas les moyens de devenir pacifique. Vous devez pouvoir payer %s par jour.'
 msg_town_paid_for_neutral_status: '<aqua>Votre ville a payé %s pour conserver votre statut pacifique.'
 msg_nation_paid_for_neutral_status: '<aqua>Votre nation a payé %s pour conserver votre statut pacifique.'
 your_town_has_been_invited_to_join_nation: 'Votre ville a été invitée à rejoindre la nation: %s'
 msg_err_no_one_to_purge: '<aqua>Il n''y a pas de membres inactifs à purger.'
 msg_purging_will_remove_the_following_residents: '<aqua>Veuillez confirmer que vous voulez purger les résidents suivants : %s'
 msg_purge_complete_x_removed: '<aqua>Purge terminé, %s résidents supprimés.'
+msg_purge_complete_x_removed_from_towns: '<aqua>Purge terminée : %s résidents inactifs retirés de leurs villes.'
+msg_purge_reached_50_residents: '<aqua>La purge a atteint 50 résidents ; les suppressions suivantes ne seront plus journalisées pour éviter le spam.'
 msg_err_days_must_be_greater_than_0: 'Le nombre de jours doit être supérieur à 0.'
 msg_err_outlawed_players_no_teleport: '<dark_red>Vous êtes hors-la-loi dans la ville où vous êtes actuellement et ne pouvez pas vous téléporter !'
 msg_err_you_cannot_use_command_while_in_outlaw_town: '<dark_red>Vous ne pouvez pas utiliser cette commande dans une ville où vous êtes un hors-la-loi.'
@@ -1358,6 +1460,8 @@ msg_latest_version: '<dark_green>Version Towny : <green>%s <dark_green>| Derniè
 msg_up_to_date: '<green>Vous êtes à jour.'
 msg_click_purchase: 'Cliquez pour acheter'
 msg_you_must_join_this_town_to_claim_this_plot: 'Vous devez rejoindre cette ville : %s, afin de revendiquer ce terrain. Voulez-vous rejoindre la ville et continuer?'
+msg_legacy_economy_detected: "<aqua>L'économie de Towny utilise l'ancienne implémentation, dite Legacy. Il est recommandé de laisser Towny passer à l'implémentation moderne, compatible avec davantage de plugins d'économie."
+msg_click_to_convert_to_modern_economy: "<aqua>Cliquez ici pour faire passer l'économie de Towny de l'ancienne implémentation à la moderne."
 status_trustedlist: 'De confiance'
 msg_click_to_edit: 'Cliquez pour modifier.'
 permission_gui_header: 'Interface de permission de la ville'
@@ -1365,6 +1469,7 @@ msg_last_edited: '<gray><italic>Dernière modification à %s par %s.'
 #Last %s is either town or townblock
 msg_trusted_added: '<aqua> %s a été ajouté comme fiable dans cette %s.'
 msg_already_trusted: '<aqua>%s est déjà de confiance dans ce %s.'
+msg_cannot_trust_your_own_town: '<aqua>Vous ne pouvez pas accorder votre confiance à votre propre ville.'
 #Last %s is the town name or worldcoord.
 msg_trusted_added_2: '<aqua>%s vous a fait confiance dans %s: %s.'
 msg_not_trusted: '<aqua>%s n''est pas encore de confiance dans ce %s.'
@@ -1378,6 +1483,9 @@ msg_cache_block_err: '<red>Vous n''êtes pas autorisé à %s ici.'
 msg_err_plot_belongs_to_group: '<red>Le terrain appartient à un groupe, utilisez %s.'
 plotgroup_sing: 'Groupe de terrain'
 msg_err_ally_limit_reached: 'Votre nation a atteint la limite d''allié, impossible d''accepter.'
+msg_err_ally_limit_reached_cannot_accept: 'La nation de %s a atteint sa limite d''alliés : impossible d''accepter.'
+msg_err_ally_limit_reached_cannot_send: 'Votre nation a atteint la limite d''alliés : impossible d''inviter %s à devenir votre allié.'
+msg_err_ally_limit_reached_cannot_send_targetNation: 'La nation de %s a atteint sa limite d''alliés : impossible d''inviter %s à devenir votre allié.'
 msg_err_group_not_found: 'Groupe %s non trouvé.'
 msg_err_expected_command_format: 'Syntaxe incorrecte, utilisation attendu: %s'
 msg_err_group_already_has_node: 'Le groupe %s a déjà la permission %s.'
@@ -1388,6 +1496,7 @@ msg_err_there_is_already_a_town_or_nationrank_called_x: 'Il y a déjà un %s nom
 msg_err_there_is_no_town_or_nationrank_called_x: 'Il n''y a pas de %s nommé %s.'
 msg_successfully_add_rank_to_the_town_or_nation_rank: '%s ajouté avec succès au %s.'
 msg_successfully_removed_rank_from_the_town_or_nation_rank: '%s supprimé avec succès du %s.'
+msg_successfully_renamed_rank_for_the_town_or_nation_rank: '%s a bien été renommé en %s dans %s.'
 msg_err_group_has_no_nodes: 'Le groupe %s n''a pas de permissions assignés.'
 msg_title_group_permissions: '%s Permissions'
 help_ta_perms_listgroups: 'Liste des groupes.'
@@ -1396,20 +1505,37 @@ help_ta_perms_groupaddpermnode: 'Ajoute une permission à un groupe.'
 help_ta_perms_groupremovepermnode: 'Supprime une permission d''un groupe.'
 help_ta_perms_townrankadd: 'Ajoute un rang de ville au fichier townyperms.'
 help_ta_perms_townrankremove: 'Supprime un rang de ville du fichier townyperms.'
+help_ta_perms_townrankrename: 'Renomme un rang de ville dans le fichier townyperms'
 help_ta_perms_nationrankadd: 'Ajoute un rang de nation au fichier townyperms.'
 help_ta_perms_nationrankremove: 'Supprime un rang de nation du fichier townyperms.'
+help_ta_perms_nationrankrename: 'Renomme un rang de nation dans le fichier townyperms'
 msg_err_that_resident_doesnt_belong_to_that_nation: 'That resident doesn''t belong to that nation'
 msg_comptype_founded: 'Date de création'
 msg_err_must_be_greater_than_or_equal_to: 'Le montant doit être supérieur ou égal à %s'
+msg_err_must_be_less_than_or_equal_to: 'Le montant doit être inférieur ou égal à %s'
 err_invalid_yaml: 'Erreur de chargement : Impossible de charger le fichier %s (passe-t-il un analyseur yaml ?).'
 msg_town_map_color_changed: '<aqua>La couleur de la carte de la ville a été changée en %s.'
+msg_town_map_border_color_changed: '<aqua>La couleur de bordure de la ville sur la carte a été changée en %s.'
 msg_err_this_townblock_doesnt_match_the_groups_type: 'Ce bloc de ville ne peut pas être ajouté au groupe car il n''est pas de type : %s'
 status_title_nopvp: '<green>(Sans PVP)'
 msg_err_resident_cannot_be_jailed_because_they_are_outlawed_there: 'Vous ne pouvez pas emprisonner votre résident parce qu''il se trouve dans un endroit où il est illégal.'
 msg_err_resident_cannot_be_jailed_because_they_are_enemied_there: 'Vous ne pouvez pas emprisonner votre résident parce qu''il se trouve à un endroit où il est considéré comme un ennemi.'
 msg_resident_prompt: 'Entrez le nom du joueur dans le chat, ou q pour quitter. Cela prendra automatiquement fin dans 30 secondes.'
 msg_prompt_cancel: 'Demande annulée ou expirée.'
+status_title_primary_colour: '<gold>' #Used to colour the majority of the title bar.
+status_title_secondary_colour: '<yellow>' #Used to colour the words in the title bar.
+status_format_list_1: '<dark_green>' #First colour applied to status screen lists, ex: on /res, the friend list's Friends section.
+status_format_list_2: '<green>' #Second colour applied to status screen lists, ex: on /res, the friend list's [1] section.
+status_format_list_3: '<white>' #Third colour applied to status screen lists, ex: on /res, the friend list's list of friends' names section.
+status_format_key_value_key: '<dark_green>' #Colour applied to a status screen element which is just a line of text, or the key in a key/value element.
+status_format_key_value_value: '<green>' #Colour applied to the value in a status screen element which has two parts, ex: Registered: SomeDate. (SomeDate is the value.)
+status_format_bracket_element: '<aqua>' #Colour applied to a status element within a bracket, ex: [Bonus: #].
+status_format_hover_key: '<green>' #Colour applied to a status screen element which is a hover-able key, ex: [Rank List]
+status_format_hover_bracket_colour: '<gray>' #Colour applied to the brackets of a hover-able status screen element.
+status_format_key_important: '<red>' #Colour applied to an important status screen value, ex: (BANKRUPT), Ruined town reclaim lines, taxes/upkeep costs.
+status_splitter: ' <gray>| ' #Used in status screens where a splitter is used between values.
 status_home_element: ' <gray>[Accueil: %s]'
+status_about: "À propos :"
 status_registered: 'Enregistré le:'
 status_lastonline: 'Dernier en ligne:'
 status_fractions: '%s/%s'
@@ -1520,6 +1646,8 @@ msg_jailed_handbook_1: 'Il semblerait que vous ayez été emprisonné, pour la r
 #Jail handbook messages
 msg_jailed_handbook_2: 'C''est dommage, hein. Eh bien que peux-tu y faire ? Voici quelques conseils utiles pour vous pendant que vous purgez votre peine.'
 #Jail handbook messages
+msg_jailed_handbook_3.1: 'Vous avez été emprisonné pour %s. Une fois votre peine purgée, vous serez libre.'
+#Jail handbook messages
 msg_jailed_handbook_4_can: 'Vous pouvez vous échapper de la prison en quittant votre ville en utilisant ''/town leave''.'
 #Jail handbook messages
 msg_jailed_handbook_4_cant: 'Tant que vous serez en prison, vous ne pourrez pas quitter votre ville pour vous échapper.'
@@ -1571,6 +1699,7 @@ msg_your_town_paid_x_to_unclaim: 'Votre ville a payé %s pour désannexer cette 
 confirmation_unclaiming_costs: 'Désannexer cette terre vous coûtera %s, voulez-vous continuer ?'
 #Message shown when a player tries to rename their town too quickly.
 msg_you_must_wait_x_seconds_before_renaming_your_town: 'Vous devez attendre %s secondes avant de pouvoir renommer votre ville à nouveau.'
+msg_newday_already_running: 'Une tâche de nouveau jour est déjà en cours.'
 #Message shown when a player is toggling neutrality too fast.
 msg_err_cannot_toggle_neutral_x_seconds_remaining: 'Vous ne pouvez pas activer/désactiver la neutralité, %s secondes restantes.'
 #Message shown when a console sender uses a command meant for in game.
@@ -1657,6 +1786,16 @@ msg_perm_hud_nation: 'pays'
 msg_perm_hud_outsider: 'étrangers'
 #Seen in /towny map hud:
 msg_perm_hud_plot_name: 'Parcelles: '
+#Seen in /towny map hud:
+msg_perm_hud_plotgroup_name: 'Groupe de parcelles : '
+#Seen in /towny map hud:
+msg_map_hud_district: 'District : '
+#Seen in /plot perm hud:
+msg_perm_hud_plot_for_sale: 'À vendre : '
+#Seen in /plot perm hud:
+msg_perm_hud_no: 'Non'
+#Seen in /plot perm hud:
+msg_perm_hud_yes: 'Oui'
 #Message shown confirming /ta town NAME settownlevel # command.
 msg_town_level_overridden_with: 'La ville %s a vu son niveau de ville fixé à %s.'
 #Message shown when unsetting a manual town level.
@@ -1676,7 +1815,10 @@ msg_spawn_cost_free: 'Gratuit'
 #Message shown when someone tries to set a plot's type to one already set.
 msg_plot_already_of_type: 'Ce plot est déjà du type %s.'
 msg_town_board_reset: '<aqua>Affiche de ville réinitialisée.'
+msg_nation_board_reset: '<aqua>Tableau de la nation réinitialisé.'
 msg_town_has_no_jailslots: 'La prison de ville est pleine.'
+msg_player_has_been_sent_to_jail_into_cell_number_x_for_x_duration_by_x_for_x_bail: '%s a été envoyé à %s, cellule n° %s, pour %s avec une caution de %s, par %s.'
+msg_player_has_been_sent_to_jail_into_cell_number_x_for_x_duration_by_x: '%s a été envoyé à %s, cellule n° %s, pour %s, par %s.'
 msg_you_have_been_jailed_your_bail_is_x: 'Vous avez été emprisonné, votre caution est de %s.'
 msg_err_higher_than_max_allowed_bail_x: 'Votre caution est plus haute que le maximum qui est de %s.'
 msg_err_higher_than_max_allowed_hours_x: 'Le nombre d''heures est plus haut que le maximum qui est de %s.'
@@ -1687,6 +1829,7 @@ msg_you_were_released_as_town_ran_out_of_upkeep_funds: 'Vous avez été libéré
 msg_x_has_been_released_ran_out_of_upkeep_funds: '%s a été libéré en raison d''un manque de fonds dans la banque de Ville.'
 msg_x_has_been_withdrawn_for_upkeep_of_prisoner_x: '%s a retiré de l''argent de la banque de Ville pour l''entretien du prisonnier %s.'
 msg_x_has_been_withdrawn_for_jailing_of_prisoner_x: '%s a retiré de l''argent de la banque de Ville pour payer la prison de %s.'
+msg_err_x_in_unjailable_world: '%s se trouve dans un monde d''où il ne peut pas être emprisonné.'
 #Message shown in the confirmation for /ta resetbanks {amount}.
 confirmation_are_you_sure_you_want_to_reset_all_banks: 'Êtes-vous sûr de vouloir réinitialiser toutes les banques de ville et de nation à %s ?'
 #Message shown when a nation cannot add a town because of the max-residents-limit.
@@ -1738,6 +1881,7 @@ msg_you_have_unclaimed_everything_but_your_homeblock: "Vous avez tout désannex�
 msg_warn_are_you_sure_you_want_to_transfer_nation_ownership: "<red>Êtes-vous sûr de vouloir nommer %s dirigeant de la nation ? Cette action est irréversible !"
 msg_warn_town_already_capital: "<red>La ville de %s est déjà la capitale de la nation."
 msg_min_adjacent_blocks: 'Vous devez avoir au moins %s blocs de ville adjacents. Il n''y a que %s.'
+msg_min_adjacent_district_blocks: 'Vous devez avoir au moins %s parcelles de district adjacentes.'
 #Shown when a player with /plot evict permissions uses /plot claim on an owned but not for sale plot, please preserve comma space at the start when translating.
 msg_plot_claim_consider_evict_instead: ', peut-être cherchez-vous plutôt /plot evict ?'
 #Shown to a player when Towny does not know of them.
@@ -1784,25 +1928,161 @@ msg_err_that_town_is_not_conquered: "%s n'est pas déjà conquis."
 msg_conquered_status_removed: "%s a perdu son status de conquis."
 msg_setup_command_folia: "La commande /ta install ne marche actuellement pas sur Folia à cause du dysfonctionnement de l'API de conversation, référez-vous au guide ci-dessous à la place."
 msg_perm_gui_folia: "Ce bouton ne marche actuellement pas sur Folia a cause du dysfonctionnement de l'API de conversation, utilisez la commande /plot perm add <nom> à la place."
+msg_folia_scoreboard: "Le changement de tableau de score n'est pas encore pris en charge sur Folia."
+#Message shown when a player cannot unclaim land because at least one plot wouldn't have enough adjacent claims.
+msg_err_cannot_unclaim_not_enough_adjacent_claims: "Vous ne pouvez pas abandonner cette parcelle : la parcelle en %s,%s n'aurait plus assez de parcelles adjacentes (%s requises.)"
+#Message shown when a player tries to unclaim an outpost with attached townblocks, while the min_adjacent_blocks setting is in use.
+msg_err_cannot_unclaim_outpost_with_adjacent_claims: "Vous ne pouvez pas abandonner un avant-poste auquel des parcelles sont rattachées."
+#Message shown when a nation collects taxes from its towns.
+msg_tax_collected_from_towns: "<aqua>Votre nation a perçu %s de taxes auprès de ses villes."
+#Message shown when a nation pays taxes to its towns.
+msg_tax_paid_to_towns: "<aqua>Votre nation a versé %s de taxes à ses villes."
+#Message shown when a town collects taxes from its residents.
+msg_tax_collected_from_residents: "<aqua>Votre ville a perçu %s de taxes auprès de ses résidents."
+#Message shown when a town pays taxes to its residents.
+msg_tax_paid_to_residents: "<aqua>Votre ville a versé %s de taxes à ses résidents."
+#Message shown when a town collects taxes from its plottaxes.
+msg_tax_collected_from_plots: "<aqua>Votre ville a perçu %s grâce aux taxes de parcelles."
+#Message shown when a town pays taxes to its plottaxes.
+msg_tax_paid_to_residents_for_plots: "<aqua>Votre ville a versé %s aux propriétaires fonciers via les taxes de parcelles."
+#Message shown when a nation collects taxes from its towns that are conquered.
+msg_tax_collected_from_conquered_towns: "<aqua>Votre nation a perçu %s de taxes supplémentaires auprès de ses villes conquises."
+msg_your_town_was_exempt_from_the_nation_conquered_tax: "<aqua>Votre ville a été exemptée de la taxe de conquête de la nation."
+msg_nation_set_conquered_tax__amount_set: "%s a fixé le montant de la taxe de conquête à %s."
+msg_err_cannot_set_nation_conquere_tax_amount_higher_than: "Vous ne pouvez pas fixer la taxe de conquête au-dessus de %s."
+msg_err_your_town_is_not_old_enough_to_overclaim: "Votre ville n'est pas assez ancienne pour revendiquer des terres ennemies ; vous devez encore attendre %s."
+msg_err_your_cannot_overclaim_for_another: "Vous ne pourrez pas revendiquer à nouveau des terres ennemies avant %s."
 #Generic error message for when a world isn't loaded
 msg_err_world_not_loaded: "<red>Le monde n'est pas chargé."
+#Message shown when denying a cross world teleport
+msg_err_world_not_same_cant_teleport: "<red>Vous ne pouvez pas vous téléporter dans un autre monde avec cette commande."
+#Message shown when a mayor toggles a plots taxed status.
+msg_changed_plot_taxed: '<red>Le statut de taxation de cette parcelle a été fixé à %s.'
+msg_changed_plotgroup_taxed: '<red>Le statut de taxation de ce groupe de parcelles a été fixé à %s.'
 status_forsale: "<green>(En vente: %s)"
 msg_town_forsale: "%s a été mis en vente sur %s."
 msg_town_notforsale: "%s n'est plus à vendre."
+msg_town_sell_confirmation: "Votre ville va être mise en vente pour %s. Voulez-vous vraiment continuer ?"
 msg_town_buytown_already_mayor: "Vous êtes déjà le maire de %s."
+msg_town_buytown_confirmation: "Acheter %s coûtera %s et vous fera quitter votre ville actuelle, le cas échéant. Voulez-vous vraiment continuer ?"
 msg_town_buytown_not_forsale: "La ville n'est pas en vente."
+msg_town_buytown_ruined: "Les villes en ruine ne peuvent pas être achetées."
+msg_resident_about_reset: "<aqua>Présentation du résident réinitialisée."
+msg_err_invalid_string_about_not_set: "Texte invalide : la présentation du résident n'a pas été modifiée."
+msg_set_about: "La présentation de %s est désormais : %s."
+msg_clear_about: "La présentation de %s a été effacée."
+#Message shown when toggling town visibleontoplists setting
+msg_town_visibleontoplist_setting_set_to: 'L''option d''apparition dans les classements de la ville %s a été fixée à %s.'
+#Message shown when an admin overrides a town founding date via townyadmin.
+townyadmin_town_set_help_0: "Définit la date de fondation d'une ville."
+townyadmin_nation_set_help_0: "Définit la date de fondation d'une nation."
+msg_town_registered_set: "Date de fondation de la ville « %s » fixée au : « %s »."
+msg_nation_registered_set: "Date de fondation de la nation « %s » fixée au : « %s »."
+msg_resident_registered_set: "Date d'inscription du résident « %s » fixée au : « %s »."
+msg_resident_lastonline_set: "Dernière connexion du résident « %s » fixée au : « %s »."
+msg_err_time_cannot_be_in_the_future: "La date indiquée ne peut pas être dans le futur."
+#The format used for the /t say and /n say commands.
+town_say_format: "%s dit : %s"
+msg_err_floodfill_not_in_wild: "Vous ne pouvez pas utiliser le remplissage depuis une zone revendiquée."
+msg_err_floodfill_out_of_bounds: "La forme revendiquée doit être entièrement fermée pour utiliser le remplissage."
+msg_err_floodfill_cannot_contain_towns: "La zone de remplissage ne doit pas contenir d'autres villes."
+#Message shown when a resident is an NPC and is not allowed to do something.
+msg_err_resident_is_npc: "Vous ne pouvez pas faire cela à un résident PNJ."
+#Message shown when a resident doesn't own any land and the /res plotlist command is used.
+msg_err_resident_doesnt_own_any_land: "Ce résident ne possède aucune terre en son nom propre."
+msg_unnamed: "Sans nom"
+msg_err_nation_cannot_sanction_own_town: "Vous ne pouvez pas sanctionner une ville qui fait partie de votre nation."
+msg_err_nation_town_isnt_sanctioned: "Votre nation ne sanctionne pas cette ville."
+msg_err_nation_town_already_sanctioned: "Votre nation sanctionne déjà cette ville."
+msg_err_nation_town_sanctioned: "Votre nation sanctionne désormais %s : cette ville ne pourra pas rejoindre votre nation."
+msg_err_nation_town_unsanctioned: "Votre nation ne sanctionne plus %s."
+msg_err_nation_has_no_sanctioned_towns: "La nation ne sanctionne aucune ville."
+title_nation_sanctioned_towns: 'Villes sanctionnées'
+msg_err_cannot_add_sanctioned_town: "Votre nation ne peut pas ajouter %s : elle sanctionne cette ville."
+msg_err_cannot_join_nation_sanctioned_town: "Votre ville ne peut pas rejoindre %s : cette nation sanctionne votre ville."
+msg_err_no_nation_cannot_do: "Action impossible : aucune nation n'a pu être déterminée."
+msg_err_cannot_nation_spawn_your_town_is_sanctioned: "Votre ville est sanctionnée par %s : vous ne pouvez pas y apparaître."
+msg_err_cannot_claim_the_following_worldcoords_because_of_unwanted_biome: "Les coordonnée(s) suivantes ne peuvent pas être revendiquées, car elles contiennent trop d'un biome non désiré : %s."
+msg_err_cannot_claim_the_following_worldcoords_because_of_ocean_biome: "Les coordonnée(s) suivantes ne peuvent pas être revendiquées, car elles contiennent trop de biome océanique : %s."
+msg_err_cannot_begin_town_in_this_biome: "Vous ne pouvez pas fonder de ville dans ce biome."
+msg_err_cannot_overclaim_this_town_because_they_arent_your_enemy: "Vous ne pouvez pas revendiquer les terres de cette ville : votre nation ne considère pas sa nation comme ennemie."
+msg_err_unable_to_command_outside_of_town: 'Vous ne pouvez pas utiliser cette commande hors de votre ville.'
+msg_err_unable_to_use_bank_outside_bank_plot_no_homeblock: 'Vous ne pouvez pas utiliser cette commande hors d''une parcelle banque.'
+msg_err_you_cannot_outlaw_your_mayor: "Vous ne pouvez pas déclarer hors-la-loi le maire de votre ville."
+msg_err_you_cannot_outlaw_because_of_rank: "Vous ne pouvez pas déclarer %s hors-la-loi à cause d'un rang de ville qu'il détient."
+status_nation_sanctioned_towns: "Villes sanctionnées"
+msg_all_of_your_towns_sent_invites_have_been_cancelled: "Toutes les invitations envoyées par votre ville ont été annulées."
+msg_err_name_validation_invalid_characters: "%s contient des caractères interdits par les règles de nommage de Towny."
+msg_err_name_validation_begins_with_eco_prefix: "%s commence par des lettres réservées à l'économie : vous ne pouvez pas utiliser ce nom."
+msg_err_name_validation_name_already_in_use: "Le nom %s est déjà utilisé."
+msg_err_name_validation_title_too_long: "%s est trop long pour servir de titre ou de surnom."
+msg_err_name_validation_name_too_long: "%s est trop long pour servir de nom."
+msg_err_name_validation_is_empty: "Vous ne pouvez pas indiquer un nom vide."
+msg_err_name_validation_is_not_permitted: "%s n'est pas autorisé."
+msg_err_name_validation_is_all_underscores: "%s n'est composé que de tirets bas."
+msg_err_name_validation_too_many_capitals: "%s contient %s majuscules, ce qui n'est pas autorisé : utilisez-en moins de %s."
+msg_err_name_validation_contains_harmful_characters: "%s contient des symboles potentiellement dangereux."
+msg_err_name_validation_contains_numbers: "%s contient des chiffres, interdits dans les noms."
+msg_err_name_validation_used_in_command_structure: "%s est utilisé dans les commandes : vous ne pouvez pas utiliser ce nom."
+msg_town_being_deleted_because_no_residents: "%s va être supprimée, car elle a perdu son dernier résident."
+outlawed_in: "Hors-la-loi à"
+trusted_in: "De confiance à"
+msg_warning_town_deposit_hint: "Pour déposer de l'argent dans la banque de votre ville, utilisez /town deposit [montant]."
+msg_warning_nation_deposit_hint: "Pour déposer de l'argent dans la banque de votre nation, utilisez /nation deposit [montant]."
 teleport_warmup_title_dont_move: "<gold>Ne bougez plus!"
+teleport_warmup_subtitle_seconds_remaining: "<red>%s <gray>secondes avant la téléportation."
+msg_ruined_town_plot_permissions_allowed_on_x_plots: "Votre ville étant en ruine, les permissions de %s parcelle(s) ont été modifiées pour ne plus offrir aucune protection."
+console_msg_ruined_town_plot_permissions_allowed_on_x_plots: "Ville en ruine : %s a vu les permissions de %s parcelle(s) modifiées pour ne plus offrir aucune protection : %s."
+msg_err_town_cede_you_cannot_cede_a_plot_to_your_own_town: "Vous ne pouvez pas céder une parcelle à votre propre ville."
+msg_err_town_cede_you_cannot_cede_your_homeblock: "Vous ne pouvez pas céder le homeblock de votre ville."
+msg_err_town_cede_the_mayor_is_not_online: "Le maire de %s, %s, n'est pas connecté pour accepter votre parcelle."
+msg_err_town_no_longer_owns_this_plot: "%s ne possède plus cette parcelle."
+msg_err_town_cede_town_cannot_cede_their_homeblock: "%s ne peut pas céder son homeblock."
 msg_town_cede_plot_confirmation_give_plot: "Êtes-vous sûr de vouloir donner à %s cette parcelle?"
+msg_town_cede_plot_confirmation_give_plot_cost: "Voulez-vous vraiment donner cette parcelle à %s ? Cette action coûtera %s."
+msg_town_cede_plot_err_not_enough_money: "Impossible de céder la parcelle à %s : pas assez d'argent ! (%s)"
+msg_town_cede_plot_offer_sent: "Vous avez bien proposé à %s la parcelle %s"
+msg_town_cede_plot_confirmation_accept_plot: "%s souhaite céder la parcelle en %s à votre ville. Acceptez-vous ?"
+msg_town_cede_plot_accepted: "%s a accepté la cession de votre parcelle."
 msg_town_cede_plot_denied: "%s a refusé votre offre."
 msg_town_cede_plot_unable_to_accept: "%s n'a pas pu accepter votre offre."
+msg_town_cede_plot_you_have_accepted: "Vous avez pris le contrôle de la parcelle en %s."
+msg_err_cannot_claim_plot_join_date_too_low: "Vous ne pouvez pas réclamer cette parcelle avant d'avoir été résident de la ville pendant %s jours."
+msg_err_cannot_claim_plot_join_date_too_high: "Vous ne pouvez pas réclamer cette parcelle : elle est réservée aux résidents membres de la ville depuis moins de %s jours."
+msg_townblock_min_join_days_removed: "Le minimum de jours d'ancienneté de cette parcelle a été retiré."
+msg_townblock_max_join_days_removed: "Le maximum de jours d'ancienneté de cette parcelle a été retiré."
+msg_townblock_min_join_days_set_to: "Le minimum de jours d'ancienneté de cette parcelle a été fixé à %s. Seuls les joueurs membres depuis plus longtemps pourront utiliser /plot claim."
+msg_townblock_max_join_days_set_to: "Le maximum de jours d'ancienneté de cette parcelle a été fixé à %s. Seuls les joueurs membres depuis moins longtemps pourront utiliser /plot claim."
+msg_new_resident_spawn_to_town_prompt: "Voulez-vous apparaître dans la ville que vous venez de rejoindre ?"
+msg_recieved_refund_for_deleted_object: "Vous avez reçu le solde bancaire de votre ville ou nation supprimée, soit %s."
 msg_err_you_already_own_this_plot: "Vous possédez déjà cette parcelle."
 msg_err_you_cannot_delete_this_nation: "Vous avez été empêché de supprimer cette nation."
+status_district_name_and_size: 'Cette parcelle fait partie du district : %s. Le district compte %s parcelles au total.'
+msg_err_district_name_required: 'Vous devez indiquer le nom du district, par ex. /plot district add {name}'
+msg_err_rename_district_name_required: 'Vous devez indiquer le nom du district, par ex. /plot district rename {name}'
 msg_district_renamed_from_x_to_y: 'Le district %s a été renommé en %s.'
 msg_err_plot_not_associated_with_a_district: 'Cette parcelle n''est pas associée à un district.'
 msg_plot_was_removed_from_district_x: 'La parcelle <blue>(%s,%s) <dark_green>a été supprimé du district %s.'
+msg_district_empty_deleted: 'Le district %s n''avait plus de parcelles et a été supprimé.'
 msg_district_deleted: 'Le district %s a été supprimé.'
+msg_err_this_plot_is_already_part_of_the_district_x: 'Cette parcelle fait déjà partie du district : %s.'
+msg_townblock_transferred_from_x_to_x_district: 'Parcelle transférée du district %s au district %s.'
+msg_district_already_exists_did_you_want_to_transfer: 'Cette parcelle fait déjà partie du district %s. Confirmez son transfert au district %s.'
+msg_plot_was_put_into_district_x: 'La parcelle <blue>(%s,%s) <dark_green>a été ajoutée au district %s.'
+msg_err_cannot_remove_from_district_not_enough_adjacent_claims: "Vous ne pouvez pas retirer cette parcelle du district %s : une partie du district se retrouverait séparée du reste."
 map_hover_district: 'District:'
 msg_err_you_cannot_join_town_you_have_not_played_long_enough: "Vous n'avez pas été suffisamment longtemps sur le serveur, vous devez attendre une autre %s avant de pouvoir rejoindre une ville."
+msg_your_nation_has_pending_ally_invites: "Votre nation a reçu des invitations à s'allier avec une ou plusieurs nations. Utilisez « /n ally received » pour les voir."
+msg_your_town_has_pending_nation_invites: "Votre ville a reçu des invitations à rejoindre une ou plusieurs nations. Utilisez « /t invite received » pour les voir."
+msg_you_have_pending_town_invites: "Vous avez reçu des invitations à rejoindre une ou plusieurs villes. Utilisez « /invite list » pour les voir, ou « /invite deny all » pour toutes les refuser."
+msg_admin_eco_convert_no_providers: "<red>Aucun fournisseur d'économie disponible"
+msg_admin_eco_convert_no_provider_specified: "<red>Aucun fournisseur d'économie indiqué"
+msg_admin_eco_convert_no_target_specified: "<red>Aucune économie cible indiquée"
+msg_admin_eco_convert_target_not_found: "<red>Aucun adaptateur d'économie nommé « %s » ; adaptateurs disponibles : [%s]"
+msg_admin_eco_convert_already_modern: "<red>Conversion impossible : le fournisseur est déjà en mode moderne"
+msg_admin_eco_convert_online_players_warning: "<red>Attention : il est recommandé de convertir quand aucun joueur n'est connecté."
+msg_admin_eco_convert_x_accounts_found: "%s comptes à convertir trouvés. Début de la conversion."
+msg_admin_eco_convert_conversion_progress: "Conversion des comptes en cours, %s effectués..."
 msg_admin_eco_convert_success: "Conversion réussie de l'économie"
 msg_err_mode_does_not_exist: "Le mode %s n'est pas reconnue."
 msg_err_not_allowed_to_switch: "Vous n'avez pas le droit de commuter ici."
@@ -1813,3 +2093,54 @@ msg_not_for_sale: "Pas à vendre."
 msg_err_you_cannot_add_trust_on_outlaw: "Vous ne pouvez pas faire confiance à un joueur qui est hors la loi dans votre ville."
 msg_err_you_cannot_add_trust_on_enemy: "Vous ne pouvez pas faire confiance à un joueur qui fait partie d'une nation ennemie."
 msg_err_you_cannot_add_towntrust_on_outlaw: "Vous ne pouvez pas faire confiance à une ville où des résidents sont hors la loi dans votre ville."
+msg_err_you_cannot_add_towntrust_on_enemy: "Vous ne pouvez pas accorder votre confiance à une ville qui fait partie d'une nation ennemie."
+status_world_jailing: "Emprisonnement : "
+msg_version_build_info: "<dark_green>Informations de build : <green>%s</green> sur la branche <green>%s<green>."
+msg_version_build_info_failed: "<red>Impossible de récupérer les informations de build de cette version."
+time-future: "dans le futur"
+time-just-now: "à l'instant"
+time-a-minute-ago: "il y a une minute"
+time-x-minutes-ago: "il y a %d minutes"
+time-an-hour-ago: "il y a une heure"
+time-x-hours-ago: "il y a %d heures"
+time-yesterday: "hier"
+time-x-days-ago: "il y a %d jours"
+time-a-year-ago: "il y a un an"
+time-x-years-ago: "il y a %d ans"
+#Shown instead of status_lastonline if the player is currently online
+status_onlinesince: "En ligne depuis :"
+msg_a_player_spawned_to_your_town_earning_you_x: "Le joueur %s est apparu dans votre ville, ce qui vous rapporte %s."
+msg_you_have_been_refunded_your_town_cost: "Vous avez été remboursé de %s, car votre ville avait moins de %s heure(s) et ne revendiquait pas plus de %s parcelles."
+msg_nearby_towns: 'Villes proches'
+msg_no_towns_nearby: 'Aucune ville trouvée à proximité.'
+msg_nearby_town_format: '<green>%s <white>(%s blocs)'
+msg_nearby_town_nation: ' <aqua>[%s]'
+msg_err_must_specify_days_to_be_conquered: "Vous devez indiquer la durée de la conquête en jours : 1 ou plus, ou -1 ou unlimited pour une conquête illimitée."
+msg_conquered_status_granted: "%s a reçu le statut de ville conquise pour %s jours."
+msg_conquered_status_granted_unlimited: "%s a reçu le statut de ville conquise pour une durée illimitée."
+msg_err_must_specify_on_or_off: "Vous devez indiquer on ou off."
+msg_nation_level_overridden_with: 'Le niveau de la nation %s a été fixé à %s.'
+msg_nation_level_unset: 'Le niveau fixé manuellement de la nation %s a été retiré. Niveau actuel : %s.'
+msg_err_cannot_merge_x_seconds_remaining: 'Vous devez attendre %s secondes avant de redemander à %s de fusionner.'
+msg_towny_prices_percentage_capped_at: ", jusqu'à %s"
+msg_click_join_town: '<green>[Rejoindre la ville]'
+status_join_town: 'Rejoindre la ville'
+msg_click_join_town_hover: '<green>Cliquez pour rejoindre la ville de <aqua>%s'
+msg_err_resident_has_no_trusted_plots: "%s n'a la confiance d'aucune parcelle dans la ville %s."
+msg_err_town_has_no_trusted_plots: "Votre ville n'a aucune parcelle avec des résidents de confiance."
+msg_town_plots_trustlist_resident_title: "%s : parcelles de confiance (%s)"
+msg_town_plots_trustlist_town_title: "%s : parcelles de confiance"
+msg_list_plotgroups_trustlist_component: " (groupe de %s parcelles)"
+msg_list_trusted_hover: "Confiance : %s"
+msg_err_no_ruined_town_here: "Vous devez vous trouver dans une ville en ruine pour la récupérer si vous n'en êtes pas résident."
+msg_err_cannot_claim_outpost_in_claimed_world: "Vous ne pouvez pas revendiquer d'avant-poste dans ce monde, car votre ville y possède déjà des terres."
+msg_claim_resident_plot: '<aqua>%s a réclamé la parcelle en %s.'
+msg_set_min_adj_chunks: '<aqua>Le minimum de chunks adjacents de %s a bien été fixé à %s.'
+status_min_adjacency: 'Adjacence minimale :'
+msg_err_cannot_list_outposts_because_town_ruined: "Vous ne pouvez pas consulter le ou les avant-poste(s) de cette ville, car elle est en ruine."
+msg_jail_bossbar_duration: '%sVous êtes emprisonné à <red>%s</red> <gray>|</gray> Temps restant : <aqua>%s</aqua>'
+msg_jail_bossbar_duration_bail: '%sVous êtes emprisonné à <red>%s</red> <gray>|</gray> Temps restant : <aqua>%s</aqua> <gray>|</gray> Caution fixée à <green>%s</green> <gray>(payez avec </gray>/res jail paybail<gray>)</gray>'
+msg_err_you_cannot_trust_more_residents: "Vous ne pouvez pas accorder votre confiance à plus de %s résidents."
+msg_new_town_can_join_nations: "<green>Votre nouvelle ville peut rejoindre les nations suivantes à portée : <aqua>%s"
+msg_new_town_can_join_nations_line: "%s (Bonus : %d)"
+msg_leader_abandon: "Un dirigeant ne doit pas abandonner son peuple. Si vous êtes sûr de vous, désignez une nouvelle capitale avec /n set capital, ou supprimez la nation avec /n delete"
