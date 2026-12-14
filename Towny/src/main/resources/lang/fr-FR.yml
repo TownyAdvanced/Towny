@@ -2,6 +2,35 @@
 language: french
 author: Noiknez,TheCalypso,Cidalex,Mitsu,ARNPIK,Dzious,PainOchoco
 website: 'https://townyadvanced.github.io/'
+#A note on editing this file.
+#----------------------------
+#Do not alter this file if it is in the reference folder.
+#Before you edit this file, read about how Towny handles
+#language files:
+#https://github.com/TownyAdvanced/Towny/wiki/How-Towny-Works#multi-language.
+#A note on text formatting (how Towny status_title_pvpinserts words.)
+#----------------------------------------------------
+#You MUST retain spacing in the texts.
+#If a text begins or ends with a space, it must remain that
+#way.
+#%s = data to be supplied by the plugin.
+#If you find that a line has multiple %s variables which would
+#be in a different order in your language, you can change them
+#to %1$s, %2$s, %4$s, %3$s to change their order. ie: %4$s
+#will always use the 4th variable, no matter where it is
+#placed on the line.
+#A note on text colouring and formatting.
+#----------------------------------------
+#Black = <black>, Navy = <dark_blue>, Green = <dark_green>, Blue = <dark_aqua>, Red = <dark_red>
+#Purple = <dark_purple>, Gold = <gold>, LightGray = <gray>, Gray = <dark_gray>
+#DarkPurple = <blue>, LightGreen = <green>, LightBlue = <aqua>
+#Rose = <red>, LightPurple = <light_purple>, Yellow = <yellow>, White = <white>
+#This language file also supports using MiniMessage for colours
+#and formatting. Learn about MiniMessage formatting here:
+#https://docs.adventure.kyori.net/minimessage/format.html
+default_towny_prefix: '<gold>[Towny] <aqua>'
+default_town_prefix: '<gold>[%s] <aqua>'
+default_nation_prefix: '<gold>[%s] <gold>'
 unclaimed_plot_name: 'Non possédé'
 unclaimed_zone_name: 'Région sauvage'
 ############################################################
@@ -84,6 +113,8 @@ town_set_help_8: "Défini le nom de votre ville."
 town_set_help_9: "Défini le tag de votre ville."
 town_set_help_10: "Défini le titre ou le surnom de votre résident."
 town_set_help_11: "Défini le montant maximal d'argent qu'un pourcentage de taxe peut prendre à un résident."
+town_set_help_12: "Active/désactive le refus automatique des invitations dans les villes."
+town_set_help_13: "Définit la couleur de bordure de la ville utilisée par les plugins de carte."
 town_jail_help_0: "Lister les prisons de la ville."
 town_jail_help_1: "Emprisonner un résident dans la prison principale."
 town_jail_help_2: "Emprisonner un résident dans la prison principale pendant les heures spécifiées."
@@ -145,6 +176,7 @@ nation_set_help_7: "Définit le message du tableau de la nation."
 nation_set_help_8: "Définissez le point d'apparition de la nation."
 nation_set_help_9: "Défini le coût pour utiliser /t spawn."
 nation_set_help_10: "Définissez la couleur de la carte utilisée dans les plugins de mappage."
+nation_set_help_11: "Définit la couleur de bordure de la nation utilisée par les plugins de carte."
 nation_toggle_help_0: "Active/désactive le statut pacifique de la nation."
 nation_toggle_help_1: "Active/désactive le statut public, permettant aux non-résidents d'utiliser /n spawn."
 nation_toggle_help_2: "Active/désactive le statut ouvert, permettant aux villes de rejoindre sans invitation."
@@ -190,6 +222,12 @@ res_toggle_help_13: "Définit la possibilité de voir les messages-titres quand 
 res_toggle_help_14: "Définit la possibilité de ne plus revendiquer le terrain quand tu marches."
 res_toggle_help_15: "Définit la possibilité d'utiliser l'outil d'info pour apprendre les blocs et les entités autorisées."
 res_toggle_help_16: "Définit la possibilité de désactiver tes privilèges administrateur."
+res_toggle_help_17: "Active/désactive le refus automatique des invitations dans les villes."
+res_toggle_help_18: "Active/désactive l'option permettant d'ignorer les canaux de discussion non sélectionnés."
+res_toggle_help_19: "Active/désactive l'apparition à votre lit plutôt qu'au spawn de votre ville."
+res_toggle_help_20: "Active/désactive l'ajout de parcelles au district que vous avez commencé."
+res_toggle_help_21: "Active/désactive l'affichage des permissions de la parcelle quand vous changez de parcelle."
+res_toggle_help_22: "Active/désactive l'affichage d'informations de débogage destinées aux développeurs."
 res_jail_help_0: "Paye le coût d'incarcération pour sortir de prison."
 res_set_help_0: "Définit la Bio/A Propos des résidents."
 res_set_help_1: "Définit les permissions par défaut des résidents."
@@ -665,6 +703,7 @@ msg_err_not_enough_residents_join_nation: '<aqua>La ville %s n''a pas assez de r
 msg_not_enough_residents_no_longer_capital: '<aqua>La vieille capitale de la nation n''a plus assez de résidents pour être la capitale de la nation. La nouvelle capitale de la nation est %s.'
 msg_town_not_enough_residents_left_nation: '<aqua>La ville %s n''a plus assez de résidents pour être membre d''une nation, et a été retiré de la nation.'
 msg_nation_disbanded_town_not_enough_residents: '<aqua>La ville %s n''a plus assez de résidents pour diriger la nation et la nation est forcée à être dissoute.'
+msg_not_enough_residents_refunded: '<aqua>Vous avez été remboursé de %s, car votre nation a été dissoute faute de résidents suffisants.'
 msg_not_enough_residents_capital: '<aqua>La ville %s n''a pas assez de résidents pour être la capitale de la nation.'
 list_page: '<aqua>Page %s sur %s'
 list_err_not_enough_pages: '<red>Seulement %s pages valides'
@@ -675,6 +714,8 @@ msg_you_have_been_given_rank: 'Vous avez reçu le %s grade de %s.'
 msg_you_have_given_rank: 'Vous avez attribué le %s grade de %s à %s.'
 msg_resident_not_your_town: 'Ce résident n''est pas un membre de la ville !'
 msg_resident_already_has_rank: '%s détient déjà le grade %s.'
+msg_town_or_nation_level_not_high_enough_for_this_rank: "Le niveau de votre %s est insuffisant pour attribuer le rang %s. Niveau de votre %s : %s/%s requis."
+msg_rank_can_only_be_assigned_x_times: "Vous ne pouvez pas attribuer le rang %s à %s : il ne peut être attribué que %s fois, et votre %s l'a déjà utilisé %s fois."
 msg_you_have_had_rank_taken: 'Vous avez été rétrogradé de %s au grade de %s.'
 msg_you_have_taken_rank_from: 'Vous avez supprimé le %s grade de %s de %s.'
 msg_resident_doesnt_have_rank: '%s ne détient pas le grade %s.'
@@ -699,6 +740,7 @@ msg_you_lost_money: 'Vous avez perdu %s en mourant.'
 msg_player_couldnt_pay_player_town_bank_paying_instead: 'Le portefeuille de %s ne pouvait pas donner %s. %s ont été pris de votre banque de ville.'
 msg_err_could_not_take_deathfunds: 'Impossible de prendre des fonds de morts.'
 msg_you_lost_money_dying: 'Vous perdez %s.'
+msg_you_lost_money_dying_with_town_loss: 'Vous avez perdu %s et votre ville a perdu %s.'
 msg_your_town_lost_money_dying: 'Votre ville a perdu %s.'
 msg_your_nation_lost_money_dying: 'Votre nation a perdu %s.'
 msg_err_couldnt_take_deathfunds: 'Impossible de prendre les fonds de morts.'
