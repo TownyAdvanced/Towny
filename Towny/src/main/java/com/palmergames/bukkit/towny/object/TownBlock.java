@@ -142,35 +142,35 @@ public class TownBlock extends TownyObject {
 	}
 
 	/**
-	 * Changes the owner of the plot to the given resident.
-	 * @param resident The resident to give ownership to, or {@code null} to give ownership back to the town.
+	 * Changes the owner of the plot to the given newResident.
+	 * @param newResident The newResident to give ownership to, or {@code null} to give ownership back to the town.
 	 * @param callEvent Whether to call the related plot events or not, this is used by Towny to avoid calling events from database loading.   
-	 * @return Whether the resident (if any) was successfully removed as owner.
+	 * @return Whether the newResident (if any) was successfully removed as owner.
 	 */
-	public boolean setResident(@Nullable Resident resident, boolean callEvent) {
-		
+	public boolean setResident(@Nullable Resident newResident, boolean callEvent) {
+		Resident oldResident = this.resident;
 		if (callEvent) {
 			
-			// There is a resident here already who is being replaced.
-			if (this.resident != null && !this.resident.equals(resident)) {
-				PlotPreUnclaimEvent plotPreUnclaimEvent = new PlotPreUnclaimEvent(this.resident, resident, this);
+			// There is a newResident here already who is being replaced.
+			if (oldResident != null && !oldResident.equals(newResident)) {
+				PlotPreUnclaimEvent plotPreUnclaimEvent = new PlotPreUnclaimEvent(oldResident, newResident, this);
 				if (BukkitTools.isEventCancelled(plotPreUnclaimEvent)) {
 					if (!plotPreUnclaimEvent.getCancelMessage().isEmpty()) { 
-						if (this.resident != null)
-							TownyMessaging.sendErrorMsg(this.resident, plotPreUnclaimEvent.getCancelMessage());
-						if (resident != null) 
-							TownyMessaging.sendErrorMsg(resident, plotPreUnclaimEvent.getCancelMessage());
+						if (oldResident != null)
+							TownyMessaging.sendErrorMsg(oldResident, plotPreUnclaimEvent.getCancelMessage());
+						if (newResident != null) 
+							TownyMessaging.sendErrorMsg(newResident, plotPreUnclaimEvent.getCancelMessage());
 						}
 					return false;
 				}
 			}
 			
 			// This is being claimed by a resident.
-			if (resident != null && !resident.equals(this.resident)) {
-				PlotPreClaimEvent plotPreClaimEvent = new PlotPreClaimEvent(this.resident, resident, this);
+			if (newResident != null && !newResident.equals(oldResident)) {
+				PlotPreClaimEvent plotPreClaimEvent = new PlotPreClaimEvent(oldResident, newResident, this);
 				if (BukkitTools.isEventCancelled(plotPreClaimEvent)) {
 					if (!plotPreClaimEvent.getCancelMessage().isEmpty())
-						TownyMessaging.sendErrorMsg(resident, plotPreClaimEvent.getCancelMessage());
+						TownyMessaging.sendErrorMsg(newResident, plotPreClaimEvent.getCancelMessage());
 	
 					return false;
 				}
@@ -180,26 +180,26 @@ public class TownBlock extends TownyObject {
 		boolean successful = false;
 		boolean unclaim = false;
 		if (hasResident()) {
-			this.resident.removeTownBlock(this);
+			oldResident.removeTownBlock(this);
 			unclaim = true;
 			this.town.getTownBlockTypeCache().removeTownBlockOfTypeResidentOwned(this);
 			new ArrayList<>(this.getTrustedResidents()).forEach(this::removeTrustedResident);
 		}
-		this.resident = resident;
-		if (resident != null && !resident.hasTownBlock(this)) {
+		if (newResident != null && !newResident.hasTownBlock(this)) {
 			try {
-				resident.addTownBlock(this);
+				newResident.addTownBlock(this);
 				successful = true;
 				this.town.getTownBlockTypeCache().addTownBlockOfTypeResidentOwned(this);
 			} catch (AlreadyRegisteredException ignored) {}
 		}
 		
 		if (successful && callEvent)
-			BukkitTools.fireEvent(new PlotClaimEvent(this.resident, resident, this));
+			BukkitTools.fireEvent(new PlotClaimEvent(oldResident, newResident, this));
 		
 		if (unclaim && callEvent)
-			BukkitTools.fireEvent(new PlotUnclaimEvent(this.resident, resident, this));
+			BukkitTools.fireEvent(new PlotUnclaimEvent(oldResident, newResident, this));
 		
+		this.resident = newResident;
 		permissionOverrides = null;
 		
 		return true;

@@ -1,9 +1,10 @@
 package com.palmergames.bukkit.towny.utils;
 
-import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 
@@ -26,8 +27,8 @@ import org.jetbrains.annotations.NotNull;
 
 public class ChunkNotificationUtil {
 
-	private final static Map<UUID, ScheduledTask> playerActionTasks = new HashMap<>();
-	private final static Map<UUID, BossBar> playerBossBarMap = new HashMap<>();
+	private final static Map<UUID, ScheduledTask> playerActionTasks = new ConcurrentHashMap<>();
+	private final static Map<UUID, BossBar> playerBossBarMap = new ConcurrentHashMap<>();
 
 	public static void showChunkNotification(Player player, Resident resident, WorldCoord to, WorldCoord from) {
 		String msg = "";
@@ -66,17 +67,17 @@ public class ChunkNotificationUtil {
 		if (seconds > 3) {
 			// Towny is showing the actionbar message longer than vanilla MC allows, using a scheduled task.
 			// Cancel any older tasks running to prevent them from leaking over.
-			if (playerActionTasks.get(player.getUniqueId()) != null)
-				removePlayerActionTasks(player);
+			removePlayerActionTasks(player);
 	
 			AtomicInteger remainingSeconds = new AtomicInteger(seconds);
-			final ScheduledTask task = Towny.getPlugin().getScheduler().runAsyncRepeating(() -> {
+			final ScheduledTask task = Towny.getPlugin().getScheduler().runAsyncRepeating(alsoTask -> {
 				TownyMessaging.sendActionBarMessageToPlayer(player, msgComponent);
-				remainingSeconds.getAndDecrement();
 				
-				if (remainingSeconds.get() == 0 && playerActionTasks.containsKey(player.getUniqueId())) 
+				if (remainingSeconds.decrementAndGet() <= 0) {
+					alsoTask.cancel();
 					removePlayerActionTasks(player);
-			}, 0, 20L);
+				}
+			}, 0, 1L, TimeUnit.SECONDS);
 			
 			playerActionTasks.put(player.getUniqueId(), task);
 		} else {
@@ -87,10 +88,7 @@ public class ChunkNotificationUtil {
 
 	private static void sendBossBarChunkNotification(Player player, Component message) {
 		int ticks = TownySettings.getInt(ConfigNodes.NOTIFICATION_DURATION) * 20;
-		if (playerBossBarMap.containsKey(player.getUniqueId())) {
-			removePlayerActionTasks(player);
-			removePlayerBossBar(player);
-		}
+		cancelPlayerTasks(player);
 		
 		final BossBar.Color color = BossBar.Color.NAMES.valueOr(TownySettings.getBossBarNotificationColor().toLowerCase(Locale.ROOT), BossBar.Color.WHITE);
 		final BossBar.Overlay overlay = BossBar.Overlay.NAMES.valueOr(TownySettings.getBossBarNotificationOverlay().toLowerCase(Locale.ROOT), BossBar.Overlay.PROGRESS);

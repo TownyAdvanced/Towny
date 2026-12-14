@@ -836,8 +836,8 @@ public class Resident extends TownyObject implements InviteReceiver, EconomyHand
 
 	@Override
 	public String getFormattedName() {
-		String prefix = Colors.translateLegacyHex(Colors.translateLegacyCharacters(hasTitle() ? getTitle() : getNamePrefix()));
-		String postfix = Colors.translateLegacyHex(Colors.translateLegacyCharacters(hasSurname() ? getSurname() : getNamePostfix()));
+		String prefix = Colors.translateLegacy(hasTitle() ? getTitle() : getNamePrefix());
+		String postfix = Colors.translateLegacy(hasSurname() ? getSurname() : getNamePostfix());
 		
 		// Only add a trailing/leading space if the prefix/postfix has text contents, 
 		if (hasTitle() && !TownyComponents.plain(TownyComponents.miniMessage(prefix)).isEmpty()) {

@@ -660,6 +660,7 @@ public class Nation extends Government {
 			nat_hm.put("registered", getRegistered());
 			nat_hm.put("nationBoard", getBoard());
 			nat_hm.put("mapColorHexCode", getMapColorHexCode());
+			nat_hm.put("mapBorderColorHexCode", getMapBorderColorHexCode());
 			nat_hm.put("manualNationLevel", getManualNationLevel());
 			nat_hm.put("nationSpawn", hasSpawn() ? parseLocationForSaving(getSpawn()) : "");
 			nat_hm.put("isPublic", isPublic());
@@ -727,6 +728,7 @@ public class Nation extends Government {
 			setOpen(getOrDefault(dataAsMap, "isOpen", TownySettings.getNationDefaultOpen()));
 			setBoard(dataAsMap.getOrDefault("nationBoard", TownySettings.getNationDefaultBoard()));
 			setMapColorHexCode(dataAsMap.getOrDefault("mapColorHexCode", MapUtil.generateRandomNationColourAsHexCode()));
+			setMapBorderColorHexCode(dataAsMap.getOrDefault("mapBorderColorHexCode", MapUtil.generateRandomNationColourAsHexCode()));
 			setActiveWar(getOrDefault(dataAsMap, "hasActiveWar", false));
 			setManualNationLevel(getOrDefault(dataAsMap, "manualNationLevel", -1));
 

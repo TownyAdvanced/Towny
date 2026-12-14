@@ -126,6 +126,10 @@ public enum ConfigNodes {
 			"",
 			"",
 			"# When set, all new Towns will have their map color set to this color. You must use a colour listed in the global_town_settings.allowed_map_colors setting below, ie aqua, azure, etc."),
+	TOWN_DEF_MAP_BORDER_COLOR("town.default_map_border_color",
+			"",
+			"",
+			"# When set, all new Towns will have their map border color set to this color. You must use a colour listed in the global_town_settings.allowed_map_colors setting below, ie aqua, azure, etc."),                                                                                                   
 	TOWN_DEF_TAXES(
 			"town.default_taxes", 
 			"",
@@ -201,7 +205,10 @@ public enum ConfigNodes {
 			"",
 			"",
 			"# When set, all new Nations will have their map color set to this color. You must use a colour listed in the global_nation_settings.allowed_map_colors setting below, ie aqua, azure, etc."),
-
+	NATION_DEF_MAP_BORDER_COLOR("nation.default_map_border_color",
+			"",
+			"",
+			"# When set, all new Nations will have their map border color set to this color. You must use a colour listed in the global_nation_settings.allowed_map_colors setting below, ie aqua, azure, etc."),
 	NATION_DEF_TAG("nation.set_tag_automatically",
 			"false",
 			"",
@@ -3360,7 +3367,8 @@ public enum ConfigNodes {
 			"jail.pow_jail_hours",
 			"5",
 			"",
-			"# How many hours an attacking enemy will be jailed for."),
+			"# How many hours an attacking enemy will be jailed for. This setting is not used in Towny.",
+			"# EventWar did use this setting but it has moved to the warconfig.yml as of EventWar version 0.0.181."),
 	JAIL_MAX_JAIL_HOURS(
 			"jail.maximum_jail_hours",
 			"5",
