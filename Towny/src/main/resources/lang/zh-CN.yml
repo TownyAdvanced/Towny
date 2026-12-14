@@ -177,7 +177,7 @@ nation_set_help_9: "设置使用/n spawn的费用。"
 nation_set_help_10: "设置地图插件中的地图颜色"
 nation_set_help_11: "设置地图插件中的地图边界颜色。"
 nation_toggle_help_0: "切换国家的和平状态"
-nation_toggle_help_1: "切换国家“公开”的状态，允许不是居民的玩家使用/n spawn。"
+nation_toggle_help_1: "切换国家公开状态，允许非居民玩家使用 /n spawn 以传送至国家传送点。"
 nation_toggle_help_2: "切换国家的开放状态，允许没有被邀请的城镇加入。"
 nation_toggle_help_3: "切换税率，让城镇支付一定百分比而不是固定税率"
 nation_sanction_help_1: "添加一个城镇到受制裁城镇列表。"
@@ -203,7 +203,7 @@ res_10: "查看/res jail ?以获得帮助。"
 res_11: "查看/res toggle ?以获得帮助。"
 res_12: "查看/res set ?以获得帮助。"
 res_13: "传送到你的城镇或你的床。"
-res_toggle_help_0: "切换你的地皮的PvP状态。"
+res_toggle_help_0: "切换你的地皮的PVP状态。"
 res_toggle_help_1: "切换你的地皮的火焰蔓延状态。"
 res_toggle_help_2: "切换你的地皮的生物生成状态。"
 res_toggle_help_3: "切换你的地皮的爆炸状态。"
@@ -257,10 +257,10 @@ world_help_5: '重新生成这个区块'
 world_help_6: '查看/tw toggle ?以获得帮助。'
 world_help_7: '查看/tw set ?以获得帮助。'
 world_set_help_0: "设置此世界中荒野的名称。"
-world_toggle_help_0: "开启/关闭 城镇此世界宣称地皮的权限"
-world_toggle_help_1: "开启/关闭 Towny是否在该世界启用。"
-world_toggle_help_2: "开启/关闭 在该世界上的战争。"
-world_toggle_help_3: "开启/关闭 在该世界上的pvp或强制pvp。"
+world_toggle_help_0: "开启/关闭城镇在此世界宣称土地的权限。"
+world_toggle_help_1: "开启/关闭Towny是否在该世界启用。"
+world_toggle_help_2: "开启/关闭该世界的战争。"
+world_toggle_help_3: "开启/关闭在该世界上的PVP或强制PVP。"
 world_toggle_help_4: "切换此世界是否启用对好友的战斗状态。"
 world_toggle_help_5: "切换此世界是否启用或强制开启爆炸。"
 world_toggle_help_6: "切换此世界是否启用，或者强制火焰蔓延。"
@@ -346,11 +346,11 @@ ta_resident_help_2: "列出或清除好友列表"
 ta_resident_help_3: "从数据库中删除一个居民"
 ta_resident_help_4: "清除一位玩家的个人简介。"
 ta_resident_help_5: "设置一个居民最后在线时间或注册时间的时间戳。"
-ta_toggle_help_0: "开启/关闭 所有世界的野外功能"
+ta_toggle_help_0: "开启/关闭所有世界的野外功能。"
 ta_toggle_help_1: "开启/关闭所有世界的再生功能"
-ta_toggle_help_2: "开启/关闭开发模式， 它会给设置在配置文件中的玩家显示额外的日志信息。"
-ta_toggle_help_3: "开启/关闭调试模式，在日志中显示额外信息。"
-ta_toggle_help_4: "开启/关闭 城镇或国家从银行提款的资格"
+ta_toggle_help_2: "开启/关闭开发模式及向配置文件中指定的玩家显示额外日志信息。"
+ta_toggle_help_3: "开启/关闭调试模式及在日志中显示额外信息。"
+ta_toggle_help_4: "开启/关闭城镇或国家从银行提款的资格"
 ta_toggle_help_5: "是否让玩家成为NPC"
 ta_set_help_0: "设置指定玩家为城镇市长"
 ta_set_help_1: "设置一个NPC为市长，他们无需维护费"
@@ -432,8 +432,8 @@ plot_set_help_1.6: "设置玩家在成为城镇成员多少天以内可以购买
 plot_set_help_2: "删除一个区块类型"
 plot_set_help_3: "命名一个区块"
 plot_set_help_4: "切换所有权限"
-plot_set_help_5: "开启/关闭 一些级别或类型的权限。"
-plot_set_help_6: "开启/关闭 一个级别或类型的权限。"
+plot_set_help_5: "开启/关闭多个级别或类型的权限。"
+plot_set_help_6: "开启/关闭一个级别或类型的权限。"
 plot_set_help_7: "为拥有这个区块的居民或城镇设置权限。"
 plot_jailcell_help_0: "将你目前站的区块设置为监狱区块。"
 plot_jailcell_help_1: "将你目前所站的监狱区块移除。"
@@ -457,7 +457,7 @@ msg_couldnt_pay_plot_taxes: '<aqua>%s 因交不起税而失去其地皮所有权
 msg_you_couldnt_pay_plot_tax: '<aqua>你因无法支付 %s 的地块税而失去对位于 %s 的地块的所有权。'
 msg_you_couldnt_pay_town_tax: '<aqua>你无法支付 %s 的市政税，因此已经从 %s 中被移除。'
 msg_you_paid_town_tax: '<aqua>你向你的城镇支付了%s的税款。'
-msg_you_paid_plottax_to_town: '<aqua>你向 %2$s 支付了总计%1$s的地皮税。'
+msg_you_paid_plottax_to_town: '<aqua>你支付了总计%s的地皮税给 %s。'
 msg_bankrupt_town: ' 银行资金不足以维持城镇的日常开销。'
 msg_bankrupt_nation: ' 银行资金不足以维持国家的日常开销。'
 msg_nation_not_peaceful: '<aqua>国家无法维持其和平状态。'
@@ -466,8 +466,8 @@ msg_peaceful_disabled: '<aqua>国家和平已全局禁用。'
 msg_you_paid: '<aqua>你花费了%s来设置和平状态。'
 msg_nation_set_peace: '<aqua>成功改变国家状态。'
 msg_nation_allow_peaceful: '<aqua>现在国家保持和平的权限为：%s'
-msg_mobremoval_world: '<aqua>阻止世界怪物生成: %s'
-msg_mobremoval_town: '<aqua>允许阻止城镇怪物生成: %s'
+msg_mobremoval_world: '<aqua>阻止世界怪物生成：%s'
+msg_mobremoval_town: '<aqua>允许阻止城镇怪物生成：%s'
 msg_nation_peaceful: '<aqua>你的国家现在'
 msg_tax_exempt: '<aqua>城镇管理人员免税。'
 msg_del_nation: '<aqua>国家 %s 已分崩离析！'
@@ -561,7 +561,7 @@ msg_changed_taxpercent: '<red>按比例收税模式变更为 %s。'
 msg_changed_open: '<red>免邀请加入变更为 %s。'
 msg_toggle_open_on_warning: '警告: 如果城镇设为开放那么城镇权限最好关闭。 输入 /town set perm off 关闭， /town set perm reset重置。'
 msg_changed_world_setting: '<red>世界%2$s的%1$s状态已变更为：%3$s。'
-msg_world_pvp: '<red>这个世界仅限PvP。'
+msg_world_pvp: '<red>这个世界仅限PVP。'
 msg_world_mobs: '<red>这个世界强制开启怪物生成。'
 msg_world_expl: '<red>这个世界强制开启爆炸。'
 msg_world_fire: '<red>这个世界强制开启火焰蔓延。'
@@ -588,8 +588,8 @@ msg_set_perms: '<aqua>成功将权限设置为：'
 msg_set_claim: '<aqua>成功改变 %s 的可声明状态为 %s'
 msg_set_perms_reset: '<aqua>成功重置 %s 的所有地皮的权限。'
 msg_usedefault: '<aqua>世界 (%s) 现在将使用默认全局设置。'
-msg_set_wild_perms: '<aqua>成功地改变了 %s 的荒地权限 %s'
-msg_set_wild_ignore: '<aqua>成功地将 %s 的荒地受忽略方块设置为 %s'
+msg_set_wild_perms: '<aqua>成功地改变了 %s 的荒地权限为%s'
+msg_set_wild_ignore: '<aqua>成功地将 %s 的荒地受忽略方块设置为%s'
 msg_set_wild_name: '<aqua>成功地将 %s 的荒地命名为 %s'
 msg_set_wild_regen: '<aqua>成功地将 %s 的荒地复原为 %s'
 msg_set_use_towny_on: '<aqua>这个世界被Towny纳入管辖范围。'
@@ -598,12 +598,12 @@ msg_error_must_be_int: '<aqua>数量必须是一个整数。'
 msg_error_input_must_be_int: '<red>%s必须是一个整数'
 msg_error_must_be_num: '<aqua>数量必须是一个数字。'
 msg_error_input_must_be_num: '<red>%s必须是一个数字'
-msg_must_specify_amnt: '<aqua>你需要给定一个数量。比如: %s 54'
-msg_town_set_tax: '<aqua>%s 将居民的每日税款设置为 %s'
-msg_town_set_plottax: '<aqua>%s 将区块的每日税款设置为 %s'
-msg_town_set_plotprice: '<aqua>%s 将区块的价格设置为 %s'
-msg_town_set_alttax: '<aqua>%s 将 %s 区块的每日税款设置为 %s'
-msg_town_set_altprice: '<aqua>%s 将 %s 区块的价格设置为 %s'
+msg_must_specify_amnt: '<aqua>你需要给定一个数量。比如 %s 54'
+msg_town_set_tax: '<aqua>%s 将居民的每日税款设置为%s'
+msg_town_set_plottax: '<aqua>%s 将区块的每日税款设置为%s'
+msg_town_set_plotprice: '<aqua>%s 将区块的价格设置为%s'
+msg_town_set_alttax: '<aqua>%s 将%s地皮的每日税款设置为%s'
+msg_town_set_altprice: '<aqua>%s 将%s地皮的价格设置为%s'
 msg_town_set_nation_tax: '<aqua>%s 将国家税率设置为 %s'
 msg_set_nation_tag: '<aqua>%s 将国家简称设置为 [%s]'
 msg_set_town_tag: '<aqua>%s 将城镇简称设置为 [%s]'
@@ -634,8 +634,8 @@ msg_err_cant_afford_tp_town: '<red>你没有足够的资金传送至 %s。'
 msg_err_not_public: '<red>这个城镇不是公开的。'
 msg_err_not_open: '<red>城镇 %s 的大门并不是对所有人敞开的。如需加入，请询问城主或其助手。'
 msg_err_town_spawn_forbidden: '<red>禁止城镇传送。'
-msg_err_town_spawn_nation_forbidden: '<red>你的国家禁止你传送到其他城镇。'
-msg_err_town_spawn_ally_forbidden: '<red>你的国家禁止你传送到其他同盟的城镇。'
+msg_err_town_spawn_nation_forbidden: '<red>国家禁止传送到国家内的其他城镇。'
+msg_err_town_spawn_ally_forbidden: '<red>禁止传送到其他盟国的城镇。'
 msg_err_public_spawn_forbidden: '<red>禁止传送到其他城镇。'
 msg_err_public_spawn_enemy: '<red>敌人无法传送到公开城镇。'
 msg_err_town_spawn_disallowed_from: '<red>不允许从 %s 传送至城镇。'
@@ -645,8 +645,8 @@ msg_err_plot_nfs: '<red>这块地皮不供出售。'
 msg_err_not_part_town: '<red>已选区域不属于你的城镇。'
 msg_err_not_attached_edge: '<red>选择的区域不与你的城镇接壤。'
 msg_err_empty_area_selection: '<red>选定区域无有效地皮。'
-msg_err_not_enough_blocks: '<red>没有足够的可用城镇块来声明这片区域。'
-msg_err_cant_afford_blocks: '<red>城镇支付不起声明 %s 城镇区块的钱: %s'
+msg_err_not_enough_blocks: '<red>没有足够的剩余城镇区块声明余额来声明这片区域。'
+msg_err_cant_afford_blocks: '<red>城镇支付不起声明%s个城镇区块的钱：%s'
 msg_err_not_in_town_claim: '<red>你必须加入城镇才能声明这块地皮。'
 msg_err_must_belong_town: '<red>你必须是一个城镇居民。'
 msg_err_dont_belong_town: '<red>你不属于一个城镇。'
@@ -817,7 +817,7 @@ msg_err_player_has_too_many_invites: '%s 有太多邀请，请他拒绝一些邀
 msg_err_player_already_invited: '<aqua>你已经邀请过 %s 加入你的城镇了！'
 msg_err_town_no_invites: '<aqua>城镇没有任何邀请！'
 msg_err_town_specify_invite: '<red>请指定邀请！'
-msg_err_town_has_too_many_invites: '<aqua>城镇 %s 有太多邀请，需要他们拒绝一些请求，然后再进行邀请。'
+msg_err_town_has_too_many_invites: '<aqua>城镇 %s 有太多邀请，需要他们拒绝一些邀请，然后再进行邀请。'
 msg_err_town_sent_too_many_invites: '<aqua>城镇发送了太多的邀请，请撤销一些后重试！'
 msg_err_town_already_invited: '<aqua>你已经邀请过 %s 加入你的国家了！'
 msg_err_nation_specify_invite: '<red>请说明请求！'
@@ -857,7 +857,7 @@ nation_outpost_not_allowed_for_conquered_towns: "你城镇的被占领状态使�
 you_have_been_invited_to_join2: '你被邀请加入 %s'
 you_have_been_requested_to_ally2: '你被要求和 %s 结盟'
 town_help_11: '建立一个新的城镇。 请使用 ''_'' 而不是空格。'
-changed_plot_town: '<aqua>你已经成功地改变了城镇 %s 的地皮！'
+changed_plot_town: '<aqua>你已经成功地改变地皮所属城镇为%s！'
 not_standing_in_plot: '你没有站在一个有效的地皮内！'
 msg_err_homeblock_has_not_been_set: '尚未设置城镇中心区块，使用 ''/town set homeblock'' 设置。'
 msg_err_spawn_not_within_homeblock: '传送点不在 homeBlock，使用 ''/town set homeblock'' 设置。'
@@ -913,7 +913,7 @@ status_on_good: '<green>开'
 status_off_bad: '<dark_red>关'
 status_forced: '<red>强制'
 status_adjustable: '<green>可调整'
-status_pvp: 'PvP：'
+status_pvp: 'PVP：'
 explosions: '爆炸：'
 firespread: '火焰蔓延：'
 mobspawns: '生物生成：'
@@ -928,7 +928,7 @@ status_friends: '好友'
 rank_list_title: '%s的头衔列表'
 rank_list_mayor: '市长：'
 status_title_capital: '<aqua>（首都）'
-status_title_pvp: '<dark_red>（PvP）'
+status_title_pvp: '<dark_red>（PVP）'
 status_title_open: '<aqua>（开放）'
 status_town_board: '公告栏：'
 status_founded: '成立于：'
@@ -995,15 +995,15 @@ msg_err_nation_spawn_forbidden: '<red>国家传送已关闭。'
 msg_err_nation_spawn_forbidden_war: '<red>国家传送点只在战争时开放。'
 msg_err_nation_spawn_forbidden_peace: '<red>战争期间禁止国家传送。'
 msg_err_nation_spawn_ally_forbidden: '<red>国家禁止向盟国传送。'
-msg_err_nation_spawn_nation_forbidden_war: '<red>战争期间，只允许传送到其他盟国。'
+msg_err_nation_spawn_nation_forbidden_war: '<red>仅战争期间允许传送到其他盟国。'
 msg_err_nation_spawn_nation_forbidden_peace: '<red>战争期间禁止传送到其他盟国。'
-msg_err_public_nation_spawn_forbidden: '<red>禁止公开传送至其他国家。'
-msg_err_public_nation_spawn_forbidden_war: '<red>仅在战争期间才能传送到公开的国家。'
-msg_err_public_nation_spawn_forbidden_peace: '<red>战争期间禁止传送到公开的国家。'
+msg_err_public_nation_spawn_forbidden: '<red>禁止传送到其他国家。'
+msg_err_public_nation_spawn_forbidden_war: '<red>仅在战争期间才能传送到其他国家。'
+msg_err_public_nation_spawn_forbidden_peace: '<red>战争期间禁止传送到其他国家。'
 msg_spawn_cost_set_to: '<aqua>%s 将使用 /%s spawn 的价格设置为%s'
 msg_spawn_fail_safe_teleport: '<red>传送失败，位置不安全，请联系你城镇的市长更改传送地点。'
 msg_err_cannot_set_spawn_cost_more_than: '<red>你不能把传送费用设置到%s以上'
-msg_err_ally_isnt_public: '<red>你的盟国%s没有启用公开传送， 传送已被取消。'
+msg_err_ally_isnt_public: '<red>你的盟国 %s 没有启用公开传送， 传送已被取消。'
 msg_nation_changed_public: '<red>国家公开状态变更为 %s。'
 status_plot_type: '地皮类型：'
 msg_no_self_jailing: '你不能监禁自己。'
@@ -1031,7 +1031,7 @@ msg_no_funds_claim2: '<red>城镇需要花费%2$s来声明这%1$s个城镇区块
 msg_err_cant_afford_blocks2: '<red>城镇需要花费%2$s来声明这%1$s个城镇区块。请使用/t deposit %4$s向你的城镇银行存入%3$s'
 msg_err_not_enough_variables: '<red>变量不足: '
 nation_rechecked_by_admin: '<aqua>成功重新检测国家 %s 的城镇距离。'
-msg_err_nation_over_town_limit: '<red>你的国家内的城镇已满，上限为: %s。'
+msg_err_nation_over_town_limit: '<red>你的国家内的城镇已满，上限为%s。'
 msg_process_claim: '声明地皮中...'
 msg_process_unclaim: '放弃声明地皮中...'
 msg_total_townblocks: '共有城镇区块: '
@@ -1059,11 +1059,11 @@ town_name: '城镇名'
 nation_name: '国家名'
 refund_message: '<green>放弃声明 %2$s 城镇区块，获得 %1$s 的退款。'
 msg_bankrupt_town_multiple: '<aqua>以下城镇因支付不起每日维护费用而倒闭: '
-msg_bankrupt_nation_multiple: '<aqua>以下国家因支付不起每日维护费用而破灭: '
+msg_bankrupt_nation_multiple: '<aqua>以下国家因支付不起每日维护费用而灭亡： '
 msg_couldnt_pay_tax: '<aqua>%s 因支付不起税收而被踢出了 %s。'
-msg_couldnt_pay_nation_tax_multiple: '<aqua>以下城镇因支付不起国税而离开了国家的怀抱: '
-msg_couldnt_pay_town_tax_multiple: '<aqua>以下居民因支付不起城镇税而被流放: '
-msg_couldnt_pay_plot_taxes_multiple: '<aqua>以下居民因支付不起地皮税而失去了地皮所有权: '
+msg_couldnt_pay_nation_tax_multiple: '<aqua>以下城镇因支付不起国税而离开国家： '
+msg_couldnt_pay_town_tax_multiple: '<aqua>以下居民因支付不起城镇税而被流放： '
+msg_couldnt_pay_plot_taxes_multiple: '<aqua>以下居民因支付不起地皮税而失去了地皮所有权： '
 msg_bankrupt_town2: '<aqua>%s 城镇因资金不足而倒闭。'
 msg_bankrupt_nation2: '<aqua>%s 因国库空虚而灭亡。'
 status_embassy_town: '驻有大使馆于'
@@ -1092,9 +1092,9 @@ msg_you_cannot_use_that_command_while_jailed: '<dark_red>你不能在监禁时�
 msg_cache_block_error_town_nation: '<red>国家成员不能%s。'
 msg_err_already_res2: '<red>%s 已经属于一个城镇了。'
 msg_err_cannot_afford_plot_set_type_cost: '<red>你支付不起将地皮设置为 %s 类型的价格： %s'
-msg_plot_set_cost: '<aqua>你支付了 %s 来将地皮类型设置为: %s'
+msg_plot_set_cost: '<aqua>你支付了%s来将地皮类型设置为%s'
 msg_err_townspawn_has_not_been_set: '<red>未设置城镇传送点。'
-msg_err_player_too_far_from_town_spawn: '<red>%s 离你的城镇太远了，收不到邀请。 最大距离: %s 格方块。'
+msg_err_player_too_far_from_town_spawn: '<red>%s 离你的城镇太远，无法收到邀请。最大距离%s格。'
 msg_resident_bail_amount: '居民保释金: '
 msg_mayor_bail_amount: '城主保释金: '
 msg_king_bail_amount: '国家领导赎金： '
@@ -1190,7 +1190,7 @@ msg_you_cannot_kick_yourself: '你不能踢出自己。'
 msg_you_cannot_kick_this_resident: '你不能踢出 %s，他是城主或助手。'
 msg_err_plot_belongs_to_group_plot_fs2: '地皮: %s属于地皮组，请使用 /plot group fs [价格] 设置地皮价格'
 msg_err_plot_belongs_to_group_plot_nfs: '地皮: %s属于地皮组，请使用 /plot group nfs 停售'
-msg_err_admin_controlled_pvp_prevents_you_from_changing_pvp: '管理员控制的%s设置阻止你将pvp状态改为%s。'
+msg_err_admin_controlled_pvp_prevents_you_from_changing_pvp: '管理员控制的%s设置阻止你将PVP状态改为%s。'
 msg_err_you_aren't currently jailed: '你未被监禁。'
 msg_err_you_are_not_allowed_to_create_the_other_side_of_this_portal: '你不能在这里创建传送门的另一端。'
 msg_already_ally: '你的国家已与%s结盟。'
@@ -1330,7 +1330,7 @@ towny_prices_type_single: '            <dark_green>%s: <green>%s'
 towny_prices_type_double: '            <dark_green>%s: <green>%s <dark_gray>| <dark_green>%s: <green>%s'
 towny_prices_nationname: '<red>国家：<gold>%s'
 towny_prices_nation_tax: '<red>    [税收] <dark_green>城镇：<green>%s <dark_gray>| <dark_green>和平：<green>%s'
-msg_town_destroyed_by_nation_tax: '<aqua>被占领的城镇%s因无力上缴国税而倒闭。'
+msg_town_destroyed_by_nation_tax: '<aqua>被占领的城镇 %s 因无力上缴国税而倒闭。'
 msg_town_destroyed_by_nation_tax_multiple: '<aqua>以下被占领城镇因无力上缴国税而倒闭： '
 msg_your_town_was_exempt_from_the_nation_tax: '<aqua>你的城镇被免除了国税。'
 #The Build = ---- Destroy = ---- seen in the status screen.
@@ -1367,11 +1367,11 @@ msg_town_merge_err_too_many_outposts: '<red>合并失败：合并后前哨数量
 msg_town_merge_err_not_enough_money: '<red>合并失败：金额不足。(%s/%s)'
 msg_town_merge_err_too_many_purchased_townblocks: '<red>合并失败：城镇区块过多(%d)'
 msg_town_merge_warning: '<red>警告：如果接受与城镇 %s 合并将花费%s。'
-msg_town_merge_debt_warning: '<red>警告：城镇%s目前正负债，在接受后债务也将会继承。'
+msg_town_merge_debt_warning: '<red>警告：城镇 %s 目前正处于负债状态，在接受合并请求后债务也将会被继承。'
 msg_town_merge_cost_breakdown: '<aqua>费用明细：基础费用：%s，城镇区块费用：%s，破产成本：%s，加成区块费用：%s'
 msg_town_merge_failed: '<red>合并失败。'
 msg_town_merge_cancelled: '<red>合并已取消。'
-msg_town_merge_success: '<aqua>%2$s拥有的城镇%1$s已成功地与城镇%3$s合并。'
+msg_town_merge_success: '<aqua>城镇 %s，由%s拥有，已成功地与城镇 %s 合并。'
 #Reasons for withdrawing/depositing for the bankhistory book.
 msg_town_merge_cost_withdraw: '城镇合并金额'
 msg_town_merge_transaction_reason: '城镇合并'
@@ -1677,8 +1677,8 @@ msg_error_town_has_no_enemies: '此城镇没有敌人。'
 msg_baltop_book_format: '%s. %s | %s'
 #Message shown when a confirmation times out.
 msg_confirmation_timed_out: '请求确认已超时。'
-tc_player_channel_sound_muted: '频道已静音'
-tc_player_channel_sound_unmuted: '频道已解除静音'
+tc_player_channel_sound_muted: '频道已禁言'
+tc_player_channel_sound_unmuted: '频道已解除禁言'
 msg_cant_toggle_pvp_outsider_in_plot: '有外来者在你的领地上，你不能切换PVP状态！'
 msg_view_on_web: '<gray>点击前往网页查看。'
 #Shown globally when a town merges with another town.
@@ -1901,7 +1901,7 @@ msg_err_townyobject_x_has_no_town: "%s 不属于任何一个城镇。"
 #Shown when a town doesn't belong to a nation.
 msg_err_townyobject_x_has_no_nation: "%s 不属于任何一个国家。"
 #Shown to admins when they use /plot claimedat on a plot which has no registration date.
-msg_err_townblock_has_no_claimedat_data: "没有关于这个城镇区块声称时间的数据。"
+msg_err_townblock_has_no_claimedat_data: "没有关于这个城镇区块声明时间的数据。"
 #Shown when someone cannot afford something, to tell them what it costs.
 msg_err_you_need_x_to_pay: "你需要 %s 才能支付。"
 #Shown when someone tries to deposit/withdraw 0 amounts.
@@ -1909,7 +1909,7 @@ msg_err_amount_must_be_greater_than_zero: "数量必须大于0。"
 #Message shown when taking over claims is disabled on a server.
 msg_err_taking_over_claims_is_not_enabled: "这个服务器没有开启领地掠夺。"
 #Messages shown when taking over a claim is not allowed because the town is not overclaimed.
-msg_err_this_townblock_cannot_be_taken_over: "这个城镇不能被接管，它所属的城镇不会被过度圈地"
+msg_err_this_townblock_cannot_be_taken_over: "这个城镇区块不能被接管，其所属的城镇未过度圈地。"
 #Message shown when taking over a claim would also set the homeblock because the town has no claims.
 msg_err_you_cannot_make_this_your_homeblock: "你不能声明这里，这会使得这个城镇区块成为中心区块，但这是不允许的。"
 #Message shown when taking over a claim is stopped by another plugin.
@@ -1985,28 +1985,28 @@ msg_resident_lastonline_set: "居民最后在线日期：'%s' 设置为：'%s'�
 msg_err_time_cannot_be_in_the_future: "指定的时间不能是未来"
 #The format used for the /t say and /n say commands.
 town_say_format: "%s说: %s"
-msg_err_floodfill_not_in_wild: "当你站在自定义区域时，你不能使用洪水填充"
+msg_err_floodfill_not_in_wild: "当你站在已声明的城镇区域时，你不能使用自动填充式声明。"
 msg_err_floodfill_out_of_bounds: "声明形状必须完全封闭才能填充"
-msg_err_floodfill_cannot_contain_towns: "洪水填充选区不能包含其他城镇"
+msg_err_floodfill_cannot_contain_towns: "自动填充选区不能包含其他城镇。"
 #Message shown when a resident is an NPC and is not allowed to do something.
 msg_err_resident_is_npc: "你不能对一个NPC居民这么做"
 #Message shown when a resident doesn't own any land and the /res plotlist command is used.
-msg_err_resident_doesnt_own_any_land: "该居民没有拥有任何个人地皮"
+msg_err_resident_doesnt_own_any_land: "该居民不拥有任何个人地皮。"
 msg_unnamed: "未命名"
 msg_err_nation_cannot_sanction_own_town: "你不能制裁一个属于你的国家的城镇"
 msg_err_nation_town_isnt_sanctioned: "你的国家没有对那个城镇进行制裁"
 msg_err_nation_town_already_sanctioned: "你的国家已经制裁了该镇。"
 msg_err_nation_town_sanctioned: "你的国家已经制裁了%s，他们将无法加入你的国家"
 msg_err_nation_town_unsanctioned: "你的国家不再制裁%s"
-msg_err_nation_has_no_sanctioned_towns: "你的国家没有制裁的城镇"
-title_nation_sanctioned_towns: '制裁的城镇'
+msg_err_nation_has_no_sanctioned_towns: "你的国家没有正在制裁的城镇。"
+title_nation_sanctioned_towns: '受制裁的城镇'
 msg_err_cannot_add_sanctioned_town: "你的国家无法添加%s，因为你的国家已经制裁了他们"
 msg_err_cannot_join_nation_sanctioned_town: "你的城镇无法加入%s，这个国家已经制裁了你的城镇"
 msg_err_no_nation_cannot_do: "你不能执行这个操作，因为没有国家被执行"
 msg_err_cannot_nation_spawn_your_town_is_sanctioned: "你的城镇受到了%s的制裁，你无法传送到那里"
 msg_err_cannot_claim_the_following_worldcoords_because_of_unwanted_biome: "以下坐标不能被认领，因为他所在的生物群系无法被认领： %s。"
 msg_err_cannot_claim_the_following_worldcoords_because_of_ocean_biome: "以下坐标不能被认领，因为他所在的海洋群系无法被认领： %s"
-msg_err_cannot_begin_town_in_this_biome: "你不能在这个生物群落中创建一个城镇"
+msg_err_cannot_begin_town_in_this_biome: "你不能在这个生物群系中创建一个城镇。"
 msg_err_cannot_overclaim_this_town_because_they_arent_your_enemy: "你不能领地掠夺这个城镇，因为你的国家不认为对方是一个敌人"
 msg_err_unable_to_command_outside_of_town: '你不能在你的城镇之外使用这个指令'
 msg_err_unable_to_use_bank_outside_bank_plot_no_homeblock: '你不能在银行（Bank）区块之外使用此命令。'
@@ -2057,7 +2057,7 @@ msg_townblock_min_join_days_set_to: "此城镇区块的最小加入天数要求�
 msg_townblock_max_join_days_set_to: "此城镇区块的最大加入天数要求已设置为%s。只有加入时间少于这个天数的玩家才能使用/plot claim。"
 msg_new_resident_spawn_to_town_prompt: "你想传送到你刚刚加入的城镇吗？"
 msg_recieved_refund_for_deleted_object: "你收到了已删除的城镇或国家的银行余额，共计%s。"
-msg_err_you_already_own_this_plot: "你已经拥有这个区块。"
+msg_err_you_already_own_this_plot: "你已经拥有这片地皮。"
 msg_err_you_cannot_delete_this_nation: "你已被阻止删除这个国家。"
 status_district_name_and_size: '城镇区块隶属于区域：%s。该区域共有%s个城镇区块。'
 msg_err_district_name_required: '你必须设置选区名称，请输入/plot district add {name}来命名'
@@ -2101,20 +2101,20 @@ msg_version_build_info: "<dark_green>构建信息： <green>%s</green> 分支 <g
 msg_version_build_info_failed: "<red>无法获取此版本的构建信息。"
 time-future: "以后"
 time-just-now: "刚刚"
-time-a-minute-ago: "1 分钟前"
-time-x-minutes-ago: "%d 分钟前"
-time-an-hour-ago: "1 小时前"
-time-x-hours-ago: "%d 小时前"
+time-a-minute-ago: "1分钟前"
+time-x-minutes-ago: "%d分钟前"
+time-an-hour-ago: "1小时前"
+time-x-hours-ago: "%d小时前"
 time-yesterday: "昨天"
-time-x-days-ago: "%d 天前"
-time-a-year-ago: "1 年前"
-time-x-years-ago: "%d 年前"
+time-x-days-ago: "%d天前"
+time-a-year-ago: "1年前"
+time-x-years-ago: "%d年前"
 #Shown instead of status_lastonline if the player is currently online
 status_onlinesince: "上线时间："
-msg_a_player_spawned_to_your_town_earning_you_x: "玩家 %s 传送到了你的城镇，你赚取了 %s。"
+msg_a_player_spawned_to_your_town_earning_you_x: "玩家 %s 传送到了你的城镇，你赚取了%s。"
 msg_you_have_been_refunded_your_town_cost: "你获得了%s的退款，因为你的城镇成立不足%s小时，且未声明超过%s个城镇区块。"
 msg_nearby_towns: '附近的城镇'
-msg_no_towns_nearby: '未发现附近的城镇。'
+msg_no_towns_nearby: '未在附近区域发现城镇。'
 msg_nearby_town_format: '<green>%s <white>（%s格）'
 msg_nearby_town_nation: ' <aqua>[%s]'
 msg_err_must_specify_days_to_be_conquered: "你必须指定被征服天数，例如：1或更多，或-1（无限期）。"
