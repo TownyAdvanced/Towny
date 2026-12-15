@@ -24,6 +24,7 @@ town_help_9: 'Todays the day!'
 town_help_10: 'Daftar penduduk yang sedang aktif'
 town_help_19: "Tetapkan kotamu untuk dijual, dapat dibeli oleh pemain lain."
 town_help_32: "Memakai /t set ? untuk bantuan."
+town_list_help_4: "Mengeluarkan daftar kota-kota dalam urutan abjad, dengan halaman tertentu."
 town_set_help_1: "Mengatur homeblock kotamu ke tempat anda berdiri."
 mayor_help_3: 'Wilayah yang ingin di ambil tidak berdekatan dengan kota'
 mayor_help_4: 'Ambil wilayah di sekitar mu sampai radius X'
