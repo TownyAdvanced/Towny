@@ -679,7 +679,7 @@ msg_err_negative: '<red>输入数值不能为负。'
 msg_err_input_too_long: '<red>你输入的内容太长了。'
 msg_err_invalid_choice: '<red>无效选择'
 msg_err_invalid_sub: '<red>无效的子命令。'
-msg_err_command_disable: '<red>你没有足够的权限使用这个指令。'
+msg_err_command_disable: '你没有足够的权限使用这个指令。'
 msg_err_plot_preclaim_disable: "<red>你现在不能声明地皮 %s。"
 msg_err_plot_preunclaim_disable: "<red>居民现在不能放弃声明地皮 %s。"
 msg_err_you_dont_have_permission_to_use_colours: "你没有权限在头衔和后缀中使用颜色代码。"
@@ -2073,7 +2073,7 @@ msg_district_already_exists_did_you_want_to_transfer: '该城镇区块已属于�
 msg_plot_was_put_into_district_x: '区块<blue>(%s,%s)<dark_green>已被划入%s区域。'
 msg_err_cannot_remove_from_district_not_enough_adjacent_claims: "你不能将此城镇区块从区域“%s”中移除，因为这会导致该区域的一部分与其余部分分离。"
 map_hover_district: '区域： '
-msg_err_you_cannot_join_town_you_have_not_played_long_enough: "你在服务器上的时间尚不够长，须再等待 %s 后才可加入一座城镇。"
+msg_err_you_cannot_join_town_you_have_not_played_long_enough: "你在服务器上的时间尚不够长，须再等待%s后才能加入一个城镇。"
 msg_your_nation_has_pending_ally_invites: "你的国家收到了来自一个或多个国家的结盟邀请。使用“/n ally received”查看你收到的邀请。"
 msg_your_town_has_pending_nation_invites: "你的城镇收到了来自一个或多个国家的加入邀请。使用“/t invite received”查看你收到的邀请。"
 msg_you_have_pending_town_invites: "你收到了来自一个或多个城镇的加入邀请。使用“/invite list”查看你收到的邀请，或使用“/invite deny all”拒绝所有邀请。"
