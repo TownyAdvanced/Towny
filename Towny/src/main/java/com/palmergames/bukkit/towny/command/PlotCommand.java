@@ -850,7 +850,7 @@ public class PlotCommand extends BaseCommand implements CommandExecutor {
 
 		if (split.length == 2 && split[1].equalsIgnoreCase("all")) {
 			// Start the unclaim task
-			plugin.getScheduler().runAsync(new PlotClaim(plugin, player, resident, null, false, false, false));
+			asyncCommandResult(player, new PlotClaim(plugin, player, resident, null, false, false, false));
 			return;
 		}
 
@@ -866,7 +866,7 @@ public class PlotCommand extends BaseCommand implements CommandExecutor {
 
 			if (!townBlock.hasPlotObjectGroup()) {
 				// Start the unclaim task
-				plugin.getScheduler().runAsync(new PlotClaim(plugin, player, resident, selection, false, false, false));
+				asyncCommandResult(player, new PlotClaim(plugin, player, resident, selection, false, false, false));
 				return;
 			}
 
@@ -2255,7 +2255,7 @@ public class PlotCommand extends BaseCommand implements CommandExecutor {
 						group.getTownBlocks().forEach((tblock) -> coords.add(tblock.getWorldCoord()));
 
 						// Execute the plot claim.
-						plugin.getScheduler().runAsync(new PlotClaim(plugin, player, resident, coords, true, false, true));
+						asyncCommandResult(player, new PlotClaim(plugin, player, resident, coords, true, false, true));
 					})
 					.setTitle(Translatable.of("msg_plot_group_claim_confirmation", group.getTownBlocks().size()).append(" ").append(prettyMoney(group.getPrice())).append(". ").append(Translatable.of("are_you_sure_you_want_to_continue")))
 					.sendTo(player);
@@ -2296,7 +2296,7 @@ public class PlotCommand extends BaseCommand implements CommandExecutor {
 			.sendTo(player);
 		} else {
 			// Start the claim task
-			plugin.getScheduler().runAsync(new PlotClaim(plugin, player, resident, selection, true, false, false));
+			asyncCommandResult(player, new PlotClaim(plugin, player, resident, selection, true, false, false));
 		}
 	}
 		

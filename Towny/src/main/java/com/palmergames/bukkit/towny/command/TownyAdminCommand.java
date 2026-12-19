@@ -1080,7 +1080,7 @@ public class TownyAdminCommand extends BaseCommand implements CommandExecutor {
 		String world = player.getWorld().getName();
 		List<WorldCoord> selection = new ArrayList<>();
 		selection.add(new WorldCoord(world, Coord.parseCoord(player)));
-		plugin.getScheduler().runAsync(new PlotClaim(plugin, player, resOpt.get(), selection, true, true, false));
+		asyncCommandResult(player, new PlotClaim(plugin, player, resOpt.get(), selection, true, true, false));
 	}
 
 	private void parseAdminPlotClaimedAt(Player player) throws TownyException {
@@ -1224,7 +1224,7 @@ public class TownyAdminCommand extends BaseCommand implements CommandExecutor {
 		if (town == null)
 			throw new TownyException(Translatable.of("msg_err_empty_area_selection"));
 
-		plugin.getScheduler().runAsync(new TownClaim(plugin, player, town, selection, false, false, true));
+		asyncCommandResult(player, new TownClaim(plugin, player, town, selection, false, false, true));
 	}
 
 	public void parseAdminResidentCommand(CommandSender sender, String[] split) throws TownyException {
@@ -2368,7 +2368,7 @@ public class TownyAdminCommand extends BaseCommand implements CommandExecutor {
 			selection = AreaSelectionUtil.filterOutTownOwnedBlocks(selection);
 			TownyMessaging.sendDebugMsg("Admin Initiated townClaim: Post-Filter Selection ["+selection.size()+"] " + Arrays.toString(selection.toArray(new WorldCoord[0])));
 			
-			plugin.getScheduler().runAsync(new TownClaim(plugin, player, town, selection, false, true, false));
+			asyncCommandResult(player, new TownClaim(plugin, player, town, selection, false, true, false));
 
 		}
 	}
@@ -3196,7 +3196,7 @@ public class TownyAdminCommand extends BaseCommand implements CommandExecutor {
 		if (plugin.isFolia())
 			TownyMessaging.sendErrorMsg(sender, Translatable.of("msg_setup_command_folia"));
 		
-		sender.sendMessage(Component.text(Translatable.of("msg_setup_full_guide_link").forLocale(sender)).clickEvent(ClickEvent.openUrl("https://github.com/TownyAdvanced/Towny/wiki/Installation")));
+		TownyMessaging.sendMessage(sender, Component.text(Translatable.of("msg_setup_full_guide_link").forLocale(sender)).clickEvent(ClickEvent.openUrl("https://github.com/TownyAdvanced/Towny/wiki/Installation")));
 		
 		if (plugin.isFolia())
 			return;
