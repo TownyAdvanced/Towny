@@ -100,7 +100,7 @@ town_towntrust_help_0: "Belirtilen kasabayı kendi kasabanızda Güvenilir yapar
 town_towntrust_help_1: "Belirtilen kasabayı kendi kasabanızda Güvenilir olmaktan çıkarır"
 town_towntrust_help_2: "Belirtilen kasabada Güvenilir olan kasabaları listeler"
 town_buy_help: "Kasabanın arazi limitini arttırmak için bonus arazi limiti satın alır"
-town_cede_help: "Bulunduğunuz araziyi belirtilen kasabaya devretmeyi belirtilen kasabaya teklif eder"
+town_cede_help: "Bulunduğunuz araziyi belirtilen kasabaya devretmeyi teklif eder"
 mayor_help_3: 'Kasabanıza toprak bağlantısı olmayan bir arazide bir karakol alır'
 mayor_help_4: 'Bulunduğunuz arazi dairenin merkezi olucak şekilde belirttiğiniz yarıçap doğrultusunda bir daire şeklinde arazi alır'
 mayor_help_5: 'Bulunduğunuz arazi dairenin merkezi olucak şekilde mümkün olan maksimum yarıçapta bir daire şeklinde arazi alır'
