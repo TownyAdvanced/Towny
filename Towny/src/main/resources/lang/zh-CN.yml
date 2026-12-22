@@ -849,7 +849,7 @@ you_have_been_invited_to_join: '你被邀请加入 '
 you_have_been_requested_to_ally: '你被要求结盟 '
 this_message_will_expire: '这将在 20 秒内自动过期'
 player_sing: '玩家'
-nation_zone_this_area_under_protection_of: '这部分 %s 已受保护 %s'
+nation_zone_this_area_under_protection_of: '这部分 %s 已受 %s 保护'
 nation_zone_conquered_status_denies_use: "你城镇的被占领状态使你无法使用这块国域。"
 nation_zone_conquered_status_denies_use_2: "你无法使用这块被占领城镇的国域。"
 nation_spawn_not_allowed_for_conquered_towns: "你城镇的被占领状态使你无法传送到你国家的传送点。"
