@@ -3424,6 +3424,10 @@ public class TownySettings {
 		return getBoolean(ConfigNodes.GTOWN_SETTINGS_REFUND_DISBAND_LOW_RESIDENTS);
 	}
 
+	public static boolean isNationProximityOverlap() {
+		return "OVERLAP".equalsIgnoreCase(getString(ConfigNodes.GNATION_SETTINGS_NATION_PROXIMITY_MODE).trim());
+	}
+
 	public static double getNationProximityToCapital() {
 		return getDouble(ConfigNodes.GNATION_SETTINGS_NATION_PROXIMITY_TO_CAPITAL);
 	}
