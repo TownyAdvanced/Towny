@@ -409,12 +409,12 @@ public class NationCommand extends BaseCommand implements CommandExecutor {
 					}
 				default:
 					if (args.length == 1)
-						return filterByStartOrGetTownyStartingWith(TownyCommandAddonAPI.getTabCompletes(CommandType.NATION, nationTabCompletes), args[0], "n");
+						return filterByStartOrGetTownyStartingWith(TownyCommandAddonAPI.getTabCompletes(CommandType.NATION, nationTabCompletes), args[0], "+n");
 					else if (args.length > 1 && TownyCommandAddonAPI.hasCommand(CommandType.NATION, args[0]))
 						return NameUtil.filterByStart(TownyCommandAddonAPI.getAddonCommand(CommandType.NATION, args[0]).getTabCompletion(sender, args), args[args.length-1]);
 			}
 		} else if (args.length == 1) {
-			return filterByStartOrGetTownyStartingWith(nationConsoleTabCompletes, args[0], "n");
+			return filterByStartOrGetTownyStartingWith(nationConsoleTabCompletes, args[0], "+n");
 		}
 
 		return Collections.emptyList();
