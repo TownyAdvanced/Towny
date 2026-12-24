@@ -88,7 +88,7 @@ public class NationUtil {
 
 		for (Nation nation : TownyUniverse.getInstance().getNations()) {
 			if (!nation.isOpen()) continue;
-			boolean tooFar = ProximityUtil.isTownTooFarFromNation(nation.getCapital(), town, nation.getTowns());
+			boolean tooFar = ProximityUtil.isTownTooFarFromNation(town, nation.getCapital(), nation.getTowns());
 			if (fireEvent) {
 				NationRangeAllowTownEvent nrate = new NationRangeAllowTownEvent(nation, town);
 				nrate.setCancelled(tooFar);

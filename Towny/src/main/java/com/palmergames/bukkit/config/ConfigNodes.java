@@ -1083,6 +1083,13 @@ public enum ConfigNodes {
 			"# preventing them from using their host nation's plots while the nation's towns have nation plot perms enabled."),
 	GNATION_SETTINGS_PROXIMITY_ROOT(
 			"global_nation_settings.proximity", "", ""),
+	GNATION_SETTINGS_NATION_PROXIMITY_MODE(
+			"global_nation_settings.proximity.mode",
+			"DEFAULT",
+			"",
+			"# Valid values are: DEFAULT, OVERLAP",
+			"# DEFAULT checks homeblock distance. OVERLAP allows range circles to touch or overlap."
+	),
 	GNATION_SETTINGS_NATION_PROXIMITY_TO_CAPITAL(
 			"global_nation_settings.proximity.nation_proximity_to_capital_city",
 			"0.0",

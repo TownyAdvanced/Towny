@@ -410,7 +410,7 @@ public class ProximityUtil {
 	}
 
 	private static boolean closeEnoughToOtherNationTowns(Town town, Town newCapital, List<Town> townsToCheck, List<Town> validTowns) {
-		double maxDistanceFromOtherTowns = TownySettings.getNationProximityToOtherNationTowns();
+		double maxDistanceFromOtherTowns = getNationTownLinkDistance();
 		double maxDistanceFromTheCapital = TownySettings.getNationProximityAbsoluteMaximum();
 
 		// Other towns in the nation are not giving any proximity buff, only the capital is counted.
@@ -453,11 +453,23 @@ public class ProximityUtil {
 	}
 
 	private static boolean closeEnoughToCapital(Town town, Town newCapital) {
-		return closeEnoughToTown(town, newCapital, TownySettings.getNationProximityToCapital());
+		double capitalRadius = TownySettings.getNationProximityToCapital();
+		if (TownySettings.isNationProximityOverlap() && capitalRadius > 0) {
+			capitalRadius += Math.max(0, TownySettings.getNationProximityToOtherNationTowns());
+			double absoluteMaximum = TownySettings.getNationProximityAbsoluteMaximum();
+			if (absoluteMaximum > 0)
+				capitalRadius = Math.min(capitalRadius, absoluteMaximum);
+		}
+		return closeEnoughToTown(town, newCapital, capitalRadius);
+	}
+
+	private static double getNationTownLinkDistance() {
+		double townRadius = TownySettings.getNationProximityToOtherNationTowns();
+		return TownySettings.isNationProximityOverlap() ? townRadius * 2 : townRadius;
 	}
 
 	private static boolean closeEnoughToOtherNationTowns(Town town, Town newCapital, List<Town> towns) {
-		double maxDistanceFromOtherTowns = TownySettings.getNationProximityToOtherNationTowns();
+		double maxDistanceFromOtherTowns = getNationTownLinkDistance();
 		double maxDistanceFromTheCapital = TownySettings.getNationProximityAbsoluteMaximum();
 
 		// Other towns in the nation are not giving any proximity buff, only the capital is counted.
