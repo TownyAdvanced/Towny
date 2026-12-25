@@ -213,6 +213,9 @@ public class NationCommand extends BaseCommand implements CommandExecutor {
 	private static final Cache<UUID, List<String>> nationJoinTabCompleteCache = CacheBuilder.newBuilder()
 		.expireAfterWrite(Duration.ofMinutes(5))
 		.build();
+	private static final Cache<UUID, List<String>> nationAddTabCompleteCache = CacheBuilder.newBuilder()
+		.expireAfterWrite(Duration.ofMinutes(5))
+		.build();
 
 	@Override
 	public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
@@ -299,7 +302,14 @@ public class NationCommand extends BaseCommand implements CommandExecutor {
 						return getTownyStartingWith(args[2], "n");
 					break;
 				case "add","invite":
-					return getTownyStartingWith(args[args.length - 1], "t");
+					String currArg = args[args.length - 1];
+					if (nation == null) {
+						return getTownyStartingWith(currArg, "t");
+					}
+					List<String> towns = nationAddTabCompleteCache.asMap().computeIfAbsent(nation.getUUID(), k -> NationUtil.getNationAddTabComplete(nation));
+					List<String> filtered = NameUtil.filterByStart(towns, currArg);
+
+					return filtered.isEmpty() ? getTownyStartingWith(currArg, "t") : filtered;
 				case "kick":
 					if (res.hasNation())
 						return NameUtil.filterByStart(NameUtil.getNames(res.getNationOrNull().getTowns()), args[args.length - 1]);
