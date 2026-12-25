@@ -106,4 +106,17 @@ public class NationUtil {
 		return getOpenNationsInRange(town, true)
 			.stream().map(TownyObject::getName).toList();
 	}
+
+	public static List<String> getNationAddTabComplete(Nation nation) {
+		List<Town> towns = new ArrayList<>();
+
+		for (Town town : TownyUniverse.getInstance().getTowns()) {
+			if (town.hasNation()) continue;
+			boolean tooFar = ProximityUtil.isTownTooFarFromNation(nation.getCapital(), town, nation.getTowns());
+			if (!tooFar) {
+				towns.add(town);
+			}
+		}
+		return towns.stream().map(TownyObject::getName).toList();
+	}
 }
