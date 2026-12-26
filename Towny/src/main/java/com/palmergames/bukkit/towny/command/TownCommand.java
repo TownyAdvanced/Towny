@@ -62,6 +62,7 @@ import com.palmergames.bukkit.towny.invites.InviteHandler;
 import com.palmergames.bukkit.towny.invites.InviteReceiver;
 import com.palmergames.bukkit.towny.invites.InviteSender;
 import com.palmergames.bukkit.towny.invites.exceptions.TooManyInvitesException;
+import com.palmergames.bukkit.towny.object.AddonCommand;
 import com.palmergames.bukkit.towny.object.Coord;
 import com.palmergames.bukkit.towny.object.Translatable;
 import com.palmergames.bukkit.towny.object.comparators.ComparatorCaches;
@@ -312,10 +313,15 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 	public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
 		
 		if (!(sender instanceof Player player)) {
-			if (args.length == 1)
-				return filterByStartOrGetTownyStartingWith(townConsoleTabCompletes, args[0], "t");
-			else 
+			if (args.length == 1) {
+				return filterByStartOrGetTownyStartingWith(TownyCommandAddonAPI.getConsoleTabCompletes(CommandType.TOWN, townConsoleTabCompletes), args[0], "t");
+			} else {
+				AddonCommand addon = TownyCommandAddonAPI.getAddonCommand(CommandType.TOWN, args[0]);
+				if (addon != null && addon.allowConsole()) {
+					return addon.getTabCompletion(sender, args);
+				}
 				return Collections.emptyList();
+			}
 		}
 
 		Town town = TownyAPI.getInstance().getTown(player);
@@ -671,7 +677,7 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 		case "reslist" -> townResList(sender, split); 
 		default -> {
 			// Test if this is an addon command
-			if (tryTownAddonCommand(sender, split))
+			if (tryTownAddonCommandForConsole(sender, split))
 				return;
 			// Test if this is a town status screen lookup.
 			if (tryTownStatusScreen(sender, split))
@@ -771,6 +777,15 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 	private boolean tryTownAddonCommand(CommandSender sender, String[] split) {
 		if (TownyCommandAddonAPI.hasCommand(CommandType.TOWN, split[0])) {
 			TownyCommandAddonAPI.getAddonCommand(CommandType.TOWN, split[0]).execute(sender, "town", split);
+			return true;
+		}
+		return false;
+	}
+
+	private boolean tryTownAddonCommandForConsole(CommandSender sender, String[] split) {
+		AddonCommand command = TownyCommandAddonAPI.getAddonCommand(CommandType.TOWN, split[0]);
+		if (command != null && command.allowConsole()) {
+			command.execute(sender, "town", split);
 			return true;
 		}
 		return false;

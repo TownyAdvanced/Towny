@@ -51,6 +51,7 @@ import com.palmergames.bukkit.towny.invites.InviteHandler;
 import com.palmergames.bukkit.towny.invites.InviteReceiver;
 import com.palmergames.bukkit.towny.invites.InviteSender;
 import com.palmergames.bukkit.towny.invites.exceptions.TooManyInvitesException;
+import com.palmergames.bukkit.towny.object.AddonCommand;
 import com.palmergames.bukkit.towny.object.Nation;
 import com.palmergames.bukkit.towny.object.Resident;
 import com.palmergames.bukkit.towny.object.SpawnType;
@@ -419,11 +420,17 @@ public class NationCommand extends BaseCommand implements CommandExecutor {
 					} else if (args.length > 1 && TownyCommandAddonAPI.hasCommand(CommandType.NATION, args[0]))
 						return NameUtil.filterByStart(TownyCommandAddonAPI.getAddonCommand(CommandType.NATION, args[0]).getTabCompletion(sender, args), args[args.length-1]);
 			}
-		} else if (args.length == 1) {
-			return filterByStartOrGetTownyStartingWith(nationConsoleTabCompletes, args[0], "n");
+			return Collections.emptyList();
+		} else {
+			if (args.length == 1) {
+				return filterByStartOrGetTownyStartingWith(TownyCommandAddonAPI.getConsoleTabCompletes(CommandType.NATION, nationConsoleTabCompletes), args[0], "n");
+			}
+			AddonCommand addon = TownyCommandAddonAPI.getAddonCommand(CommandType.NATION, args[0]);
+			if (addon != null && addon.allowConsole()) {
+				return addon.getTabCompletion(sender, args);
+			}
+			return Collections.emptyList();
 		}
-
-		return Collections.emptyList();
 	}
 	
 	static List<String> nationSetTabComplete(CommandSender sender, Nation nation, String[] args) {
@@ -517,10 +524,14 @@ public class NationCommand extends BaseCommand implements CommandExecutor {
 
 		} else {
 			Nation nation = TownyUniverse.getInstance().getNation(split[0]);
-			if (nation != null)
+			if (nation != null) {
 				nationStatusScreen(sender, nation);
-			else 
+			} else {
+				if (tryNationAddonCommandForConsole(sender, split)) {
+					return;
+				}
 				TownyMessaging.sendErrorMsg(sender, Translatable.of("msg_err_not_registered_1", split[0]));
+			}
 		}
 	}
 
@@ -680,7 +691,16 @@ public class NationCommand extends BaseCommand implements CommandExecutor {
 			return true;
 		}
 		return false;
-}
+	}
+
+	private static boolean tryNationAddonCommandForConsole(CommandSender sender, String[] split) {
+		AddonCommand command = TownyCommandAddonAPI.getAddonCommand(CommandType.NATION, split[0]);
+		if (command != null && command.allowConsole()) {
+			command.execute(sender, "nation", split);
+			return true;
+		}
+		return false;
+	}
 
 	private void nationSay(Player player, String[] split) throws TownyException {
 		if (split.length == 0)
