@@ -96,6 +96,17 @@ public class TownyCommandAddonAPI {
         return suggestions;
     }
 
+	public static List<String> getConsoleTabCompletes(@NotNull CommandType commandType, @NotNull List<String> addFrom) {
+		List<String> suggestions = new ArrayList<>(addFrom);
+		Map<String, AddonCommand> commands = addedCommands.getOrDefault(commandType, new HashMap<>());
+		for (Map.Entry<String, AddonCommand> entry : commands.entrySet()) {
+			if (entry.getValue().allowConsole()) {
+				suggestions.add(entry.getKey());
+			}
+		}
+		return suggestions;
+	}
+
     public static Map<CommandType, Map<String, AddonCommand>> getAddedCommands() {
         return new HashMap<>(addedCommands);
     }

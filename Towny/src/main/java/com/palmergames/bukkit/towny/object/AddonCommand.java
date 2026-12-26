@@ -17,6 +17,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class AddonCommand extends Command {
 	private CommandType commandType;
+	private boolean allowConsole = false;
 	private String name;
 	private CommandExecutor commandExecutor;
 	private TabCompleter tabCompleter = new LegacyTabCompleter(this);
@@ -55,6 +56,20 @@ public class AddonCommand extends Command {
 
 	public CommandType getCommandType() {
 		return commandType;
+	}
+
+	/**
+	 * Currently only supported for TOWN & NATION CommandTypes
+	 * @param allowConsole Whether to allow console usage. False by default
+	 * @return This builder, for chaining/easier registration
+	 */
+	public AddonCommand setAllowConsole(boolean allowConsole) {
+		this.allowConsole = allowConsole;
+		return this;
+	}
+
+	public boolean allowConsole() {
+		return allowConsole;
 	}
 
 	public @NotNull String getName() {
