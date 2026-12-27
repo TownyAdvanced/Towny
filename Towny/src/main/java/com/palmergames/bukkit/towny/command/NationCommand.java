@@ -304,7 +304,7 @@ public class NationCommand extends BaseCommand implements CommandExecutor {
 				case "add","invite":
 					String currArg = args[args.length - 1];
 					if (nation == null) {
-						return getTownyStartingWith(currArg, "t");
+						return Collections.emptyList();
 					}
 					List<String> towns = nationAddTabCompleteCache.asMap().computeIfAbsent(nation.getUUID(), k -> NationUtil.getNationAddTabComplete(nation));
 					List<String> filtered = NameUtil.filterByStart(towns, currArg);
