@@ -941,7 +941,7 @@ public class Town extends Government implements TownBlockOwner {
 
 			// Remove the spawn point for this outpost.
 			if (townBlock.isOutpost() || isAnOutpost(townBlock.getCoord())) {
-				removeOutpostSpawn(townBlock.getCoord());
+				removeOutpostSpawn(townBlock.getWorldCoord());
 				townBlock.setOutpost(false);
 				townBlock.save();
 			}
@@ -1077,9 +1077,9 @@ public class Town extends Government implements TownBlockOwner {
 		return Collections.unmodifiableList(this.outpostSpawns);
 	}
 
-	public void removeOutpostSpawn(Coord coord) {
+	public void removeOutpostSpawn(WorldCoord coord) {
 		new ArrayList<>(getAllOutpostSpawns()).stream()
-			.filter(spawn -> Coord.parseCoord(spawn).equals(coord))
+			.filter(spawn -> WorldCoord.parseCoord(spawn).equals(coord))
 			.forEach(spawn -> {
 				removeOutpostSpawn(spawn);
 				TownyUniverse.getInstance().removeSpawnPoint(spawn);
