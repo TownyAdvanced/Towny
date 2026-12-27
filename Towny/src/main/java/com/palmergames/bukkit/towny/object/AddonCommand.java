@@ -17,7 +17,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class AddonCommand extends Command {
 	private CommandType commandType;
-	private boolean allowConsole = false;
+	private boolean allowConsole = true;
 	private String name;
 	private CommandExecutor commandExecutor;
 	private TabCompleter tabCompleter = new LegacyTabCompleter(this);
