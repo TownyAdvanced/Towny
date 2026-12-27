@@ -60,7 +60,7 @@ public class AddonCommand extends Command {
 
 	/**
 	 * Currently only supported for TOWN & NATION CommandTypes
-	 * @param allowConsole Whether to allow console usage. False by default
+	 * @param allowConsole Whether to allow console usage. True by default
 	 * @return This builder, for chaining/easier registration
 	 */
 	public AddonCommand setAllowConsole(boolean allowConsole) {
