@@ -57,7 +57,6 @@ import com.palmergames.bukkit.towny.object.Resident;
 import com.palmergames.bukkit.towny.object.SpawnType;
 import com.palmergames.bukkit.towny.object.Town;
 import com.palmergames.bukkit.towny.object.TownBlock;
-import com.palmergames.bukkit.towny.object.TownyObject;
 import com.palmergames.bukkit.towny.object.Translatable;
 import com.palmergames.bukkit.towny.object.Translator;
 import com.palmergames.bukkit.towny.object.comparators.ComparatorCaches;
@@ -214,6 +213,9 @@ public class NationCommand extends BaseCommand implements CommandExecutor {
 	private static final Cache<UUID, List<String>> nationJoinTabCompleteCache = CacheBuilder.newBuilder()
 		.expireAfterWrite(Duration.ofMinutes(5))
 		.build();
+	private static final Cache<UUID, List<String>> nationAddTabCompleteCache = CacheBuilder.newBuilder()
+		.expireAfterWrite(Duration.ofMinutes(5))
+		.build();
 
 	@Override
 	public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
@@ -300,7 +302,14 @@ public class NationCommand extends BaseCommand implements CommandExecutor {
 						return getTownyStartingWith(args[2], "n");
 					break;
 				case "add","invite":
-					return getTownyStartingWith(args[args.length - 1], "t");
+					String currArg = args[args.length - 1];
+					if (nation == null) {
+						return Collections.emptyList();
+					}
+					List<String> towns = nationAddTabCompleteCache.asMap().computeIfAbsent(nation.getUUID(), k -> NationUtil.getNationAddTabComplete(nation));
+					List<String> filtered = NameUtil.filterByStart(towns, currArg);
+
+					return filtered.isEmpty() ? getTownyStartingWith(currArg, "t") : filtered;
 				case "kick":
 					if (res.hasNation())
 						return NameUtil.filterByStart(NameUtil.getNames(res.getNationOrNull().getTowns()), args[args.length - 1]);
@@ -410,14 +419,9 @@ public class NationCommand extends BaseCommand implements CommandExecutor {
 							return Collections.emptyList();
 					}
 				default:
-					if (args.length == 1) {
-						List<String> nationNames = NameUtil.filterByStart(TownyCommandAddonAPI.getTabCompletes(CommandType.NATION, nationTabCompletes), args[0]);
-						if (nationNames.size() > 0) {
-							return nationNames;
-						} else {
-							return getTownyStartingWith(args[0], "n");
-						}
-					} else if (args.length > 1 && TownyCommandAddonAPI.hasCommand(CommandType.NATION, args[0]))
+					if (args.length == 1)
+						return filterByStartOrGetTownyStartingWith(TownyCommandAddonAPI.getTabCompletes(CommandType.NATION, nationTabCompletes), args[0], "+n");
+					else if (args.length > 1 && TownyCommandAddonAPI.hasCommand(CommandType.NATION, args[0]))
 						return NameUtil.filterByStart(TownyCommandAddonAPI.getAddonCommand(CommandType.NATION, args[0]).getTabCompletion(sender, args), args[args.length-1]);
 			}
 			return Collections.emptyList();

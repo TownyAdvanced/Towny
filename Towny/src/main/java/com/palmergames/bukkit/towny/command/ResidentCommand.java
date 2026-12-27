@@ -212,12 +212,12 @@ public class ResidentCommand extends BaseCommand implements CommandExecutor {
 					}
 				default:
 					if (args.length == 1)
-						return filterByStartOrGetTownyStartingWith(TownyCommandAddonAPI.getTabCompletes(CommandType.RESIDENT, residentTabCompletes), args[0], "r");
+						return filterByStartOrGetTownyStartingWith(TownyCommandAddonAPI.getTabCompletes(CommandType.RESIDENT, residentTabCompletes), args[0], "+r");
 					else if (TownyCommandAddonAPI.hasCommand(CommandType.RESIDENT, args[0]))
 						return NameUtil.filterByStart(TownyCommandAddonAPI.getAddonCommand(CommandType.RESIDENT, args[0]).getTabCompletion(sender, args), args[args.length-1]);
 			}
 		} else if (args.length == 1){
-				return filterByStartOrGetTownyStartingWith(residentConsoleTabCompletes, args[0], "r");
+				return filterByStartOrGetTownyStartingWith(residentConsoleTabCompletes, args[0], "+r");
 		}
 
 		return Collections.emptyList();

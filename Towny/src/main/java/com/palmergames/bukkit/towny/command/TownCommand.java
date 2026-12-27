@@ -549,7 +549,7 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 			break;
 		default:
 			if (args.length == 1)
-				return filterByStartOrGetTownyStartingWith(TownyCommandAddonAPI.getTabCompletes(CommandType.TOWN, townTabCompletes), args[0], "t");
+				return filterByStartOrGetTownyStartingWith(TownyCommandAddonAPI.getTabCompletes(CommandType.TOWN, townTabCompletes), args[0], "+t");
 			else if (TownyCommandAddonAPI.hasCommand(CommandType.TOWN, args[0]))
 				return NameUtil.filterByStart(TownyCommandAddonAPI.getAddonCommand(CommandType.TOWN, args[0]).getTabCompletion(sender, args), args[args.length-1]);
 		}
