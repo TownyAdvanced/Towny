@@ -11175,3 +11175,14 @@ c
   - Bump org.apache.maven:apache-maven from 3.10.0 to 3.10.2.
   - Bump org.mockito:mockito-core from 5.24.0 to 5.25.0.
   - Bump net.milkbowl.vault:VaultUnlockedAPI from 2.15 to 2.20.
+0.103.3.2:
+  - Fix NationKickOutOfRangeTownEvent firing, courtesy of Veyronity with PR 8386.
+  - Make /n add tab completer only show towns within range of nation, courtesy of Veyronity with PR #8384.
+  - Add console-awareness to the TownyCommandAddonAPI, courtesy of Veyronity with PR #8385.
+  - Fixed BookFactory.getPages() behaviour on modern MC versions, courtesy of Schlaumeier5 with PR #8350. (First-Time Contributor!)
+  - Fix tabcompletion not displaying Towny Object names alongside commands.
+  - Fix WorldCoord#equals and Outposts not being world-aware when checking for duplicates.
+  - Bump net.milkbowl.vault:VaultUnlockedAPI from 2.20 to 2.21.
+  - Bump org.apache.maven:apache-maven from 3.10.2 to 3.10.3.
+  - Bump org.apache.maven.plugins:maven-surefire-plugin from 3.6.1 to 3.7.0.
+  - Bump io.github.git-commit-id:git-commit-id-maven-plugin.
