@@ -314,7 +314,7 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 		
 		if (!(sender instanceof Player player)) {
 			if (args.length == 1) {
-				return filterByStartOrGetTownyStartingWith(TownyCommandAddonAPI.getConsoleTabCompletes(CommandType.TOWN, townConsoleTabCompletes), args[0], "t");
+				return filterByStartOrGetTownyStartingWith(TownyCommandAddonAPI.getConsoleTabCompletes(CommandType.TOWN, townConsoleTabCompletes), args[0], "+t");
 			} else {
 				AddonCommand addon = TownyCommandAddonAPI.getAddonCommand(CommandType.TOWN, args[0]);
 				if (addon != null && addon.allowConsole()) {

@@ -427,7 +427,7 @@ public class NationCommand extends BaseCommand implements CommandExecutor {
 			return Collections.emptyList();
 		} else {
 			if (args.length == 1) {
-				return filterByStartOrGetTownyStartingWith(TownyCommandAddonAPI.getConsoleTabCompletes(CommandType.NATION, nationConsoleTabCompletes), args[0], "n");
+				return filterByStartOrGetTownyStartingWith(TownyCommandAddonAPI.getConsoleTabCompletes(CommandType.NATION, nationConsoleTabCompletes), args[0], "+n");
 			}
 			AddonCommand addon = TownyCommandAddonAPI.getAddonCommand(CommandType.NATION, args[0]);
 			if (addon != null && addon.allowConsole()) {
