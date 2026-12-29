@@ -110,6 +110,6 @@ public class TownBlockType {
 	
 	@Override
 	public int hashCode() {
-		return Objects.hash(this.name, this.data);
+		return Objects.hash(this.name);
 	}
 }
