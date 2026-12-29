@@ -10,6 +10,7 @@ import com.palmergames.bukkit.towny.exceptions.CancelledEventException;
 import com.palmergames.bukkit.towny.object.Translatable;
 import com.palmergames.bukkit.towny.object.economy.Account;
 import com.palmergames.bukkit.towny.scheduling.ScheduledTask;
+import com.palmergames.bukkit.towny.command.commandtrackers.RunnableTracker;
 import com.palmergames.bukkit.util.BukkitTools;
 
 import org.bukkit.command.CommandSender;
@@ -155,7 +156,7 @@ public class ConfirmationHandler {
 			paidCost = 0;
 		}
 
-		final Runnable handler = () -> {
+		final Runnable handler = new RunnableTracker(sender, () -> {
 			final boolean success = handlerSupplier.getAsBoolean();
 			
 			if (!success && paidCost > 0) {
@@ -165,7 +166,7 @@ public class ConfirmationHandler {
 					TownyEconomyHandler.economyExecutor().execute(() -> payee.deposit(paidCost, transaction.getLoggedMessage() + " (Refund)"));
 				}
 			}
-		};
+		});
 
 		// Execute handler.
 		if (context.confirmation.isAsync()) {

@@ -3,6 +3,7 @@
 import com.palmergames.bukkit.config.CommentedConfiguration;
 import com.palmergames.bukkit.config.ConfigNodes;
 import com.palmergames.bukkit.config.migration.ConfigMigrator;
+import com.palmergames.bukkit.towny.command.BaseCommand;
 import com.palmergames.bukkit.towny.command.InviteCommand;
 import com.palmergames.bukkit.towny.command.NationCommand;
 import com.palmergames.bukkit.towny.command.PlotCommand;
@@ -50,6 +51,8 @@ import com.palmergames.bukkit.towny.scheduling.TaskScheduler;
 import com.palmergames.bukkit.towny.scheduling.impl.BukkitTaskScheduler;
 import com.palmergames.bukkit.towny.scheduling.impl.PaperTaskScheduler;
 import com.palmergames.bukkit.towny.tasks.OnPlayerLogin;
+import com.palmergames.bukkit.towny.command.commandtrackers.CommandExecutorTracker;
+import com.palmergames.bukkit.towny.command.commandtrackers.CommandTracker;
 import com.palmergames.bukkit.towny.utils.ChangelogReader;
 import com.palmergames.bukkit.towny.utils.ChunkNotificationUtil;
 import com.palmergames.bukkit.towny.utils.MinecraftVersion;
@@ -746,29 +749,38 @@ public class Towny extends JavaPlugin {
 
 	private void registerSpecialCommands() {
 		List<Command> commands = new ArrayList<>(4);
-		commands.add(new AcceptCommand(this, TownySettings.getAcceptCommand()));
-		commands.add(new DenyCommand(this, TownySettings.getDenyCommand()));
-		commands.add(new ConfirmCommand(this, TownySettings.getConfirmCommand()));
-		commands.add(new CancelCommand(this, TownySettings.getCancelCommand()));
+		registerSpecialCommand(commands, new AcceptCommand(this, TownySettings.getAcceptCommand()));
+		registerSpecialCommand(commands, new DenyCommand(this, TownySettings.getDenyCommand()));
+		registerSpecialCommand(commands, new ConfirmCommand(this, TownySettings.getConfirmCommand()));
+		registerSpecialCommand(commands, new CancelCommand(this, TownySettings.getCancelCommand()));
 
 		getServer().getCommandMap().registerAll("towny", commands);
 	}
-	
+
+	private void registerSpecialCommand(List<Command> commands, Command command) {
+		commands.add(new CommandTracker(this, command));
+	}
+
 	private void registerCommands() {
-		getCommand("townyadmin").setExecutor(new TownyAdminCommand(this));
-		getCommand("townyworld").setExecutor(new TownyWorldCommand(this));
-		getCommand("resident").setExecutor(new ResidentCommand(this));
-		getCommand("towny").setExecutor(new TownyCommand(this));
+		registerCommand("townyadmin", new TownyAdminCommand(this));
+		registerCommand("townyworld", new TownyWorldCommand(this));
+		registerCommand("resident", new ResidentCommand(this));
+		registerCommand("towny", new TownyCommand(this));
 
 		CommandExecutor townCommandExecutor = new TownCommand(this);
-		getCommand("town").setExecutor(townCommandExecutor);
-		
+		registerCommand("town", townCommandExecutor);
+
 		// This is needed because the vanilla "/t" tab completer needs to be overridden.
 		getCommand("t").setTabCompleter((TabCompleter)townCommandExecutor);
-		
-		getCommand("nation").setExecutor(new NationCommand(this));
-		getCommand("plot").setExecutor(new PlotCommand(this));
-		getCommand("invite").setExecutor(new InviteCommand(this));
+
+		registerCommand("nation", new NationCommand(this));
+		registerCommand("plot", new PlotCommand(this));
+		registerCommand("invite", new InviteCommand(this));
+	}
+
+	private void registerCommand(String commandName, CommandExecutor commandExecutor)
+	{
+		getCommand(commandName).setExecutor(new CommandExecutorTracker(commandExecutor));
 	}
 
 	private void addMetricsCharts() {
