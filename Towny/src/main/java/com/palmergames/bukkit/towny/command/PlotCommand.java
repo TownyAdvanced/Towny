@@ -696,9 +696,7 @@ public class PlotCommand extends BaseCommand implements CommandExecutor {
 
 		if (TownBlockType.ARENA.equals(townBlockType) && TownySettings.getOutsidersPreventPVPToggle()) {
 			for (Player target : Bukkit.getOnlinePlayers()) {
-				if (!townBlock.getTownOrNull().hasResident(target) && !player.equals(target) && townBlock.getWorldCoord().containsCoordinate(target.getX(), target.getZ()) && !target.getGameMode().isInvulnerable() && player.canSee(target)) {
-					throw new TownyException(Translatable.of("msg_cant_toggle_pvp_outsider_in_plot"));
-				}
+				checkIfTargetPlayerIsInTownBlockAndThrow(player, townBlock, target);
 			}
 		}
 
@@ -1223,9 +1221,7 @@ public class PlotCommand extends BaseCommand implements CommandExecutor {
 
 		if (TownySettings.getOutsidersPreventPVPToggle() && choice.orElse(!townBlock.getPermissions().pvp)) {
 			for (Player target : Bukkit.getOnlinePlayers()) {
-				if (!town.hasResident(target) && !player.equals(target) && townBlock.getWorldCoord().containsCoordinate(target.getX(), target.getZ()) && !target.getGameMode().isInvulnerable() && player.canSee(target)) {
-					throw new TownyException(Translatable.of("msg_cant_toggle_pvp_outsider_in_plot"));
-				}
+				checkIfTargetPlayerIsInTownBlockAndThrow(player, townBlock, target);
 			}
 		}
 
@@ -1945,9 +1941,7 @@ public class PlotCommand extends BaseCommand implements CommandExecutor {
 
 			if (TownBlockType.ARENA.equals(type) && TownySettings.getOutsidersPreventPVPToggle()) {
 				for (Player target : Bukkit.getOnlinePlayers()) {
-					if (!town.hasResident(target) && !player.equals(target) && tb.getWorldCoord().containsCoordinate(target.getX(), target.getZ()) && !target.getGameMode().isInvulnerable() && player.canSee(target)) {
-						throw new TownyException(Translatable.of("msg_cant_toggle_pvp_outsider_in_plot"));
-					}
+					checkIfTargetPlayerIsInTownBlockAndThrow(player, tb, target);
 				}
 			}
 
@@ -2409,5 +2403,18 @@ public class PlotCommand extends BaseCommand implements CommandExecutor {
 			throw new TownyException(Translatable.of("msg_err_plot_not_associated_with_a_district"));
 		
 		return townBlock.getDistrict();
+	}
+
+	private void checkIfTargetPlayerIsInTownBlockAndThrow(Player playerChangingPVP, TownBlock townBlock, Player targetPlayer) throws TownyException {
+		// Test that the player is an outsider, not invulnerable, not hidden, in the same world, and in the same coordinate.
+		if (townBlock.getTownOrNull().hasResident(targetPlayer)
+			|| targetPlayer.getGameMode().isInvulnerable()
+			|| !playerChangingPVP.canSee(targetPlayer)
+			|| !targetPlayer.getWorld().getName().equalsIgnoreCase(townBlock.getWorld().getBukkitWorld().getName())
+			|| !townBlock.getWorldCoord().containsCoordinate(targetPlayer.getX(), targetPlayer.getZ()))
+			return;
+
+		// Player is a valid outsider, in a plot where pvp is being toggled.
+		throw new TownyException(Translatable.of("msg_cant_toggle_pvp_outsider_in_plot"));
 	}
 }
