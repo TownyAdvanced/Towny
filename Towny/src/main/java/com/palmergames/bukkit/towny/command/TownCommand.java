@@ -152,6 +152,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -1842,7 +1843,7 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 			// Set the jail cell if the argument is given.
 			if (split.length == 4 + offset) {
 				cell = MathUtil.getPositiveIntOrThrow(split[3 + offset]);
-				if (!jail.hasJailCell(cell))
+				if (cell != 0 && !jail.hasJailCell(cell - 1))
 					throw new TownyException(Translatable.of("msg_err_that_jail_plot_does_not_have_that_many_cells"));
 			}
 		}
@@ -1914,8 +1915,9 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 	}
 
 	private static boolean checkArgumentsPassedForJail(CommandSender sender, String[] split, int offset) {
+		// Time
+		if (!Pattern.matches("[0-9]+[dhmsDHMS]?", split[1])) return false;
 		try {
-			Integer.parseInt(split[1]); // Hours
 			if (offset == 1 && split.length > 2)
 				Double.parseDouble(split[2]); // Bail
 			if (split.length > 2 + offset)
@@ -1933,7 +1935,7 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 	}
 
 	private static long parseJailDuration(CommandSender sender, String[] split) throws TownyException {
-		long seconds = Math.min(15, TimeTools.getSeconds(split[1]));
+		long seconds = Math.max(15, TimeTools.getSeconds(split[1]));
 		long hours = TimeUnit.SECONDS.toHours(seconds);
 
 		if (hours > TownySettings.getJailedMaxHours()) {

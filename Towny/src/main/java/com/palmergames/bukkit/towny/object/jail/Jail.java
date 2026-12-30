@@ -118,6 +118,13 @@ public class Jail extends Loadable implements Savable {
 		TownyUniverse.getInstance().removeSpawnPoint(spawn);
 		Position pos = jailCellMap.remove(spawn);
 		if (pos != null) {
+			// Prevent cell indices from becoming invalid
+			int idx = jailCells.indexOf(pos);
+			TownyUniverse.getInstance().getJailedResidentMap().stream()
+					.filter(jailee -> jailee.hasJailTown(town.getName()))
+					.filter(jailee -> jailee.getJailCell() > idx)
+					.forEach(jailee -> jailee.setJailCell(jailee.getJailCell() - 1));
+
 			jailCells.remove(pos);
 		}
 	}
