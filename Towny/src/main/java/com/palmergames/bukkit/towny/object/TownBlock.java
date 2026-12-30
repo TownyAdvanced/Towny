@@ -345,9 +345,11 @@ public class TownBlock extends TownyObject {
 		if (getTownOrNull() != null)
 			adjustTownBlockTypeCache(getTownOrNull().getTownBlockTypeCache(), type);
 
+		TownBlockType oldType = this.type;
+
 		this.type = type;
 		
-		BukkitTools.fireEvent(new PlotChangeTypeEvent(this.type, type, this));
+		BukkitTools.fireEvent(new PlotChangeTypeEvent(oldType, type, this));
 
 		switch (type.getName().toLowerCase(Locale.ROOT)) {
 			case "arena":
