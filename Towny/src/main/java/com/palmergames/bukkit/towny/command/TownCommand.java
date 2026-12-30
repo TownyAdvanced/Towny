@@ -1933,7 +1933,7 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 	}
 
 	private static long parseJailDuration(CommandSender sender, String[] split) throws TownyException {
-		long seconds = Math.min(15, TimeTools.getSeconds(split[1]));
+		long seconds = Math.max(15, TimeTools.getSeconds(split[1]));
 		long hours = TimeUnit.SECONDS.toHours(seconds);
 
 		if (hours > TownySettings.getJailedMaxHours()) {
