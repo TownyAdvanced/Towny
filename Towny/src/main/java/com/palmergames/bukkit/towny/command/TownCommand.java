@@ -152,6 +152,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -1914,8 +1915,9 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 	}
 
 	private static boolean checkArgumentsPassedForJail(CommandSender sender, String[] split, int offset) {
+		// Time
+		if (!Pattern.matches("[0-9]+[dhmsDHMS]?", split[1])) return false;
 		try {
-			Integer.parseInt(split[1]); // Hours
 			if (offset == 1 && split.length > 2)
 				Double.parseDouble(split[2]); // Bail
 			if (split.length > 2 + offset)
