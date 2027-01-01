@@ -3704,7 +3704,28 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 		fireTownPreClaimEventOrThrow(player, town, outpost, selection);
 
 		// See if the Town can pay (if required.)
-		vetTheTownCanPayIfRequired(player, town, outpost, selection);
+		double cost = vetTheTownCanPayIfRequired(town, outpost, selection);
+
+		int selectionSize = selection.size();
+		// Ask for confirmation if selection contains multiple plots.
+		if (selectionSize > 1) {
+			Confirmation.runOnAccept(()-> {
+					if (TownyEconomyHandler.isActive()) {
+						// Charge the town for the claim.
+						TownyEconomyHandler.economyExecutor().execute(() ->
+							town.getAccount().withdraw(cost, String.format("Town Claim (%d) by %s", selectionSize, player.getName())));
+					}
+
+					plugin.getScheduler().runAsync(new TownClaim(plugin, player, town, selection, outpost, true, false));
+				})
+				.setTitle(cost > 0
+					? Translatable.of("confirmation_claiming_multiplots_cost", selectionSize, prettyMoney(cost))
+					: Translatable.of("confirmation_claiming_multiplots", selectionSize)
+				)
+				.serious()
+				.sendTo(player);
+			return;
+		}
 
 		// Begin the actual TownClaim task.
 		plugin.getScheduler().runAsync(new TownClaim(plugin, player, town, selection, outpost, true, false));
@@ -3847,7 +3868,7 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 			throw new TownyException(String.format(cancelMessage, blockedClaims, selection.size()));
 	}
 
-	private static void vetTheTownCanPayIfRequired(Player player, Town town, final boolean outpost, final List<WorldCoord> selection) throws TownyException {
+	private static double vetTheTownCanPayIfRequired(Town town, final boolean outpost, final List<WorldCoord> selection) throws TownyException {
 		if (TownyEconomyHandler.isActive()) {
 			Account townAccount = town.getAccount();
 			if (townAccount == null) // This is usually right about the time when admins find out their Economy plugin doesn't work well with Towny. 
@@ -3861,10 +3882,9 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 				throw new TownyException(Translatable.of("msg_no_funds_claim2", selectionSize, prettyMoney(blockCost), prettyMoney(missingAmount), new DecimalFormat("#").format(missingAmount)));
 			}
 
-			// Charge the town for the claim.
-			TownyEconomyHandler.economyExecutor().execute(() ->
-				town.getAccount().withdraw(blockCost, String.format("Town Claim (%d) by %s", selectionSize, player.getName())));
+			return blockCost;
 		}
+		return 0;
 	}
 
 	private static double getSelectionCost(Town town, final boolean outpost, int selectionSize) throws TownyException {
