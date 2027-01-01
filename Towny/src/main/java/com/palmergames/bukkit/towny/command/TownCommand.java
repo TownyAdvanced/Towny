@@ -3709,15 +3709,8 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 		int selectionSize = selection.size();
 		// Ask for confirmation if selection contains multiple plots.
 		if (selectionSize > 1) {
-			Confirmation.runOnAccept(() -> {
-					if (TownyEconomyHandler.isActive()) {
-						// Charge the town for the claim.
-						TownyEconomyHandler.economyExecutor().execute(() ->
-							town.getAccount().withdraw(cost, String.format("Town Claim (%d) by %s", selectionSize, player.getName())));
-					}
-
-					plugin.getScheduler().runAsync(new TownClaim(plugin, player, town, selection, outpost, true, false));
-				})
+			Confirmation.runOnAccept(() -> plugin.getScheduler().runAsync(new TownClaim(plugin, player, town, selection, outpost, true, false)))
+				.setCost(new ConfirmationTransaction(() -> cost, town, String.format("Town Claim (%d) by %s", selectionSize, player.getName())))
 				.setTitle(cost > 0
 					? Translatable.of("confirmation_claiming_multiplots_cost", selectionSize, prettyMoney(cost))
 					: Translatable.of("confirmation_claiming_multiplots", selectionSize)
@@ -3725,6 +3718,12 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 				.serious()
 				.sendTo(player);
 			return;
+		}
+		
+		if (TownyEconomyHandler.isActive()) {
+			// Charge the town for the claim.
+			TownyEconomyHandler.economyExecutor().execute(() ->
+				town.getAccount().withdraw(cost, String.format("Town Claim (%d) by %s", selectionSize, player.getName())));
 		}
 
 		// Begin the actual TownClaim task.
