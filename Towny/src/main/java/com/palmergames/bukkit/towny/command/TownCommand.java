@@ -3709,7 +3709,7 @@ public class TownCommand extends BaseCommand implements CommandExecutor {
 		int selectionSize = selection.size();
 		// Ask for confirmation if selection contains multiple plots.
 		if (selectionSize > 1) {
-			Confirmation.runOnAccept(()-> {
+			Confirmation.runOnAccept(() -> {
 					if (TownyEconomyHandler.isActive()) {
 						// Charge the town for the claim.
 						TownyEconomyHandler.economyExecutor().execute(() ->
